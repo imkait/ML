@@ -91,6 +91,21 @@ body {
     font-size: 1.1rem;
 }
 
+.bridge-section {
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--node-hidden);
+}
+
+.bridge-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+}
+
+.bridge-section a, .next-lesson a {
+    color: var(--node-input);
+    text-underline-offset: 3px;
+}
+
 /* ===========================
    主要內容區
    =========================== */
@@ -269,6 +284,16 @@ input[type="range"]::-moz-range-thumb {
     display: flex;
     gap: 0.75rem;
     margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.button-group button {
+    flex: 1 1 130px;
+}
+
+.button-group button:disabled, input[type="range"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .btn-primary {
@@ -430,6 +455,16 @@ input[type="range"]::-moz-range-thumb {
     color: var(--warning);
 }
 
+.demo-note, .formula-note {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.formula-note {
+    margin-top: 0.75rem;
+}
+
 /* ===========================
    圖例面板
    =========================== */
@@ -540,6 +575,43 @@ input[type="range"]::-moz-range-thumb {
     grid-template-columns: repeat(4, 1fr);
     gap: 1.25rem;
 }
+
+.next-lesson {
+    margin-top: 1.25rem;
+    border-left: 4px solid var(--node-input);
+}
+
+.xor-lesson {
+    margin-top: 1.25rem;
+    border-left: 4px solid var(--node-hidden);
+}
+
+.xor-lesson a {
+    color: var(--node-input);
+    text-underline-offset: 3px;
+}
+
+.xor-diagram-wrap { margin: 1.25rem 0; overflow-x: auto; }
+.xor-diagram { display: block; width: 100%; min-width: 700px; height: auto; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: rgba(15, 23, 42, 0.55); }
+.xor-wires line { stroke: #7584af; stroke-width: 2.5; }
+.xor-node { stroke-width: 3; }
+.xor-input { fill: #0e6679; stroke: var(--node-input); }
+.xor-hidden-node { fill: #5a4b91; stroke: var(--node-hidden); }
+.xor-output { fill: #7c355f; stroke: var(--node-output); }
+.xor-layer-label { fill: var(--text-primary); font: 700 20px 'Noto Sans TC', sans-serif; }
+.xor-node-text { fill: white; font: 700 23px 'Noto Sans TC', sans-serif; }
+.xor-node-caption { fill: #cbd5e1; font: 16px 'Noto Sans TC', sans-serif; }
+.xor-diagram-wrap figcaption { margin-top: 0.5rem; color: var(--text-secondary); font-size: 0.82rem; }
+.xor-table-wrap { overflow-x: auto; margin-bottom: 1rem; }
+.xor-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 0.85rem; }
+.xor-table caption { color: var(--node-hidden); font-weight: 700; text-align: left; margin-bottom: 0.5rem; }
+.xor-table th, .xor-table td { padding: 0.55rem; border-bottom: 1px solid var(--glass-border); }
+.xor-table th { color: var(--text-primary); background: var(--glass); }
+.xor-table td { color: var(--text-secondary); }
+.xor-table td:last-child { color: var(--node-output); font-weight: 700; }
+.xor-details { margin-top: 0.85rem; color: var(--text-secondary); font-size: 0.85rem; }
+.xor-details summary { color: var(--node-input); cursor: pointer; }
+.xor-details p { margin-top: 0.65rem; overflow-wrap: anywhere; }
 
 /* 比較列表 */
 .compare-list {

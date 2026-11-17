@@ -38,6 +38,7 @@ let state = {
     isAnimating: false,
     selectedNode: null,
     hoveredNode: null,
+    inputValues: [0.25, 0.50, 0.75],
 };
 
 // ===========================
@@ -85,12 +86,15 @@ function initControls() {
     const hiddenValue = document.getElementById('hiddenValue');
     const forwardBtn = document.getElementById('forwardBtn');
     const resetBtn = document.getElementById('resetBtn');
+    const inputBtn = document.getElementById('inputBtn');
 
     // 隱藏層節點數滑桿
     hiddenSlider.addEventListener('input', (e) => {
+        if (state.isAnimating) return;
         state.hiddenNodes = parseInt(e.target.value);
         hiddenValue.textContent = state.hiddenNodes;
         initNetwork();
+        showNodeInfo(null);
         render();
     });
 
@@ -103,9 +107,22 @@ function initControls() {
 
     // 重置權重按鈕
     resetBtn.addEventListener('click', () => {
+        if (state.isAnimating) return;
         initNetwork();
         render();
         showNodeInfo(null);
+    });
+
+    inputBtn.addEventListener('click', () => {
+        if (state.isAnimating) return;
+        state.inputValues = state.inputValues.map(() => Number(Math.random().toFixed(2)));
+        state.nodes.forEach(node => {
+            node.value = node.layer === 0 ? state.inputValues[node.index] : 0;
+            node.computed = false;
+            node.activated = false;
+        });
+        showNodeInfo(state.selectedNode);
+        render();
     });
 }
 
@@ -141,9 +158,10 @@ function initNetwork() {
                 layer: l,
                 index: i,
                 globalIndex: nodeIndex,
-                value: l === 0 ? Math.random().toFixed(2) : 0,
+                value: l === 0 ? state.inputValues[i] : 0,
                 bias: l > 0 ? (Math.random() * 2 - 1).toFixed(2) : 0,
                 activated: false,
+                computed: false,
             });
             nodeIndex++;
         }
@@ -151,6 +169,8 @@ function initNetwork() {
 
     // 建立權重矩陣
     initWeights(layers);
+    state.selectedNode = null;
+    state.hoveredNode = null;
 }
 
 /**
@@ -270,7 +290,7 @@ function showNodeInfo(node) {
              </div>`;
     html += `<div class="detail-row">
                 <span class="detail-label">輸出值</span>
-                <span class="detail-value ${colorClass}">${parseFloat(node.value).toFixed(4)}</span>
+                <span class="detail-value ${colorClass}">${node.layer === 0 || node.computed ? parseFloat(node.value).toFixed(4) : '尚未計算'}</span>
              </div>`;
 
     if (node.layer > 0) {
@@ -293,16 +313,19 @@ function showNodeInfo(node) {
  */
 function runForwardPropagation() {
     state.isAnimating = true;
+    document.getElementById('hiddenSlider').disabled = true;
+    document.getElementById('inputBtn').disabled = true;
+    document.getElementById('resetBtn').disabled = true;
 
     // 重置所有節點狀態
     state.nodes.forEach(node => {
         node.activated = false;
-        if (node.layer === 0) {
-            node.value = Math.random().toFixed(2);
-        } else {
+        if (node.layer > 0) {
             node.value = 0;
+            node.computed = false;
         }
     });
+    showNodeInfo(state.selectedNode);
 
     // 動畫流程
     animateLayer(0);
@@ -330,6 +353,9 @@ function animateLayer(layerIndex) {
         // 動畫結束
         setTimeout(() => {
             state.isAnimating = false;
+            document.getElementById('hiddenSlider').disabled = false;
+            document.getElementById('inputBtn').disabled = false;
+            document.getElementById('resetBtn').disabled = false;
             render();
         }, CONFIG.ANIMATION_DURATION / 3);
     }
@@ -355,7 +381,9 @@ function calculateNextLayer(currentLayer) {
         });
 
         nextNode.value = sigmoid(sum).toFixed(4);
+        nextNode.computed = true;
     });
+    showNodeInfo(state.selectedNode);
 }
 
 // ===========================
@@ -469,7 +497,7 @@ function drawNodes() {
         state.ctx.textAlign = 'center';
         state.ctx.textBaseline = 'middle';
 
-        const displayValue = parseFloat(node.value).toFixed(2);
+        const displayValue = node.layer === 0 || node.computed ? parseFloat(node.value).toFixed(2) : '—';
         state.ctx.fillText(displayValue, node.x, node.y);
     });
 }
@@ -499,7 +527,7 @@ function drawLabels() {
  */
 function drawCalculationFormula() {
     // 只有選中隱藏層或輸出層節點時才顯示
-    if (!state.selectedNode || state.selectedNode.layer === 0) {
+    if (!state.selectedNode || state.selectedNode.layer === 0 || !state.selectedNode.computed) {
         return;
     }
 

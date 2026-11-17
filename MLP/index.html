@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>多層感知器 (MLP) 互動教學</title>
-    <meta name="description" content="透過互動式視覺化學習多重感知器神經網路的基本概念">
+    <meta name="description" content="從單一感知器的線性限制出發，透過互動式前向傳播理解多層感知器、隱藏層與非線性激活函數。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -17,16 +17,23 @@
         <!-- 頁首區塊 -->
         <header class="header">
             <h1>🧠 多層感知器 (MLP)</h1>
-            <p class="subtitle">互動式深度學習基礎教學</p>
+            <p class="subtitle">從單一感知器的判斷，走向多個神經元合作</p>
         </header>
+
+        <section class="card bridge-section" aria-labelledby="bridge-title">
+            <h2 id="bridge-title">接續上一課：為什麼要加上隱藏層？</h2>
+            <p><a href="../Perceptron/index.html">單一感知器</a>先算 z = Σ(wᵢxᵢ) + b，再用階梯函數輸出 0 或 1；它只能畫出一條直線，因此無法單獨解決 XOR。</p>
+            <p>上一課的 w₁、w₂ 和 b 都是<strong>模型參數</strong>：權重決定各輸入的影響，偏差調整判斷門檻。MLP 讓每條連線各有權重、每個隱藏與輸出神經元各有偏差，再把多個神經元的輸出送往下一層。</p>
+            <p>隱藏層配合<strong>非線性激活函數</strong>，才能組合出不只一條直線的判斷邊界。本頁使用平滑的 Sigmoid，輸出是 0 到 1 之間的數值，而非上一課的二元判斷。</p>
+        </section>
 
         <!-- 主要內容區 -->
         <main class="main-content">
             <!-- 左側：視覺化區域 -->
             <section class="visualization-section">
                 <div class="canvas-container">
-                    <canvas id="networkCanvas" width="700" height="400"></canvas>
-                    <div class="canvas-hint">👆 點擊節點查看詳細資訊 | 懸停連線查看權重</div>
+                    <canvas id="networkCanvas" width="700" height="400" role="img" aria-label="三個輸入節點、可調整的隱藏層與兩個輸出節點組成的多層感知器示意圖"></canvas>
+                    <div class="canvas-hint">👆 點擊節點查看數值與計算過程</div>
                 </div>
                 <!-- 圖例說明（横向佈局） -->
                 <div class="legend-bar">
@@ -74,8 +81,10 @@
 
                     <div class="button-group">
                         <button id="forwardBtn" class="btn-primary">▶️ 前向傳播</button>
-                        <button id="resetBtn" class="btn-reset">🔄 重置權重</button>
+                        <button id="inputBtn" class="btn-reset">🎲 更換輸入</button>
+                        <button id="resetBtn" class="btn-reset">🔄 重置參數</button>
                     </div>
+                    <p class="demo-note">此圖是 3 個輸入、1 個隱藏層、2 個輸出的<strong>未訓練示意網路</strong>。更換輸入、重置參數或調整節點數後，再按「前向傳播」觀察結果；重複計算不會更新參數，也不代表已學會 XOR。</p>
                 </div>
 
                 <!-- 節點資訊 -->
@@ -91,7 +100,7 @@
                     <h3>📐 神經元計算</h3>
                     <div class="formula-content">
                         <div class="formula-label">加權和：</div>
-                        <div class="formula">z = Σ(wᵢ × xᵢ) + b</div>
+                        <div class="formula">z = Σ(wᵢ × aᵢ) + b</div>
                     </div>
                     <div class="formula-content formula-full">
                         <div class="formula-label">激活輸出：</div>
@@ -101,9 +110,9 @@
                         <span class="usage-label">使用激活函數：</span>
                         <span class="usage-value">Sigmoid</span>
                     </div>
+                    <p class="formula-note">第一個隱藏層的 aᵢ 就是輸入 xᵢ；之後的 aᵢ 是前一層神經元的輸出。</p>
                 </div>
 
-    </div>
     </aside>
     </main>
 
@@ -114,7 +123,7 @@
             <div class="card info-card">
                 <h3>🧠 什麼是多層感知器？</h3>
                 <p>多層感知器 (MLP) 是一種<strong>前饋神經網路</strong>，由多個神經元層組成。</p>
-                <p>資料從輸入層流向輸出層，經過一或多個<em>隱藏層</em>進行非線性轉換。</p>
+                <p>本頁的資料依序經過輸入層、單一隱藏層與輸出層；每條連線都有權重，隱藏與輸出節點各有偏差值。</p>
             </div>
 
             <!-- 網路結構 -->
@@ -130,8 +139,8 @@
             <!-- 前向傳播 -->
             <div class="card gradient-card">
                 <h3>➡️ 前向傳播</h3>
-                <p>每個神經元接收前一層的<strong>所有</strong>輸出，進行加權和計算。</p>
-                <p>透過<strong>激活函數</strong>轉換後，傳遞給下一層。</p>
+                <p>本頁每個隱藏與輸出神經元都接收前一層的<strong>所有</strong>輸出，先算 z = Σ(wᵢaᵢ) + b，再算 a = Sigmoid(z)。</p>
+                <p>輸入層只傳遞數值，不執行這項計算；按下按鈕可依序觀察兩次轉換。</p>
             </div>
 
             <!-- 學習建議 -->
@@ -139,10 +148,47 @@
                 <h3>💡 學習建議</h3>
                 <ul class="tips-list">
                     <li><strong>調整節點數</strong>：觀察網路結構變化</li>
-                    <li><strong>執行前向傳播</strong>：理解資料流動</li>
+                    <li><strong>執行前向傳播</strong>：同一組輸入、權重與偏差值會得到相同輸出</li>
                     <li><strong>點擊節點</strong>：查看計算細節</li>
                 </ul>
             </div>
+        </div>
+        <section class="card xor-lesson" aria-labelledby="xor-title">
+            <h3 id="xor-title">🧩 為什麼 MLP 能處理 XOR？</h3>
+            <p>在<a href="../Perceptron/index.html">單一感知器</a>中，XOR 的兩個正例位於對角線兩端，一條直線無法把它們與另外兩點分開。加入隱藏層後，可以先辨識兩個較簡單的條件，再把條件組合起來。</p>
+            <figure class="xor-diagram-wrap">
+                <svg class="xor-diagram" viewBox="0 0 900 320" role="img" aria-labelledby="xor-diagram-title xor-diagram-desc">
+                    <title id="xor-diagram-title">能表示 XOR 的兩輸入、兩隱藏神經元、一輸出神經元網路</title>
+                    <desc id="xor-diagram-desc">輸入 x1 與 x2 分別連到兩個隱藏神經元。h1 判斷 OR，h2 判斷 NAND；兩者再連到輸出神經元，組合成 XOR。</desc>
+                    <defs><marker id="xor-arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7584af"/></marker></defs>
+                    <text class="xor-layer-label" x="145" y="35" text-anchor="middle">輸入層</text>
+                    <text class="xor-layer-label" x="450" y="35" text-anchor="middle">隱藏層</text>
+                    <text class="xor-layer-label" x="755" y="35" text-anchor="middle">輸出層</text>
+                    <g class="xor-wires" marker-end="url(#xor-arrowhead)">
+                        <line x1="179" y1="105" x2="406" y2="105"/><line x1="176" y1="115" x2="409" y2="216"/>
+                        <line x1="176" y1="216" x2="409" y2="115"/><line x1="179" y1="225" x2="406" y2="225"/>
+                        <line x1="489" y1="116" x2="711" y2="161"/><line x1="489" y1="214" x2="711" y2="169"/>
+                    </g>
+                    <circle class="xor-node xor-input" cx="145" cy="105" r="34"/><circle class="xor-node xor-input" cx="145" cy="225" r="34"/>
+                    <circle class="xor-node xor-hidden-node" cx="450" cy="105" r="39"/><circle class="xor-node xor-hidden-node" cx="450" cy="225" r="39"/>
+                    <circle class="xor-node xor-output" cx="755" cy="165" r="44"/>
+                    <text class="xor-node-text" x="145" y="112" text-anchor="middle">x₁</text><text class="xor-node-text" x="145" y="232" text-anchor="middle">x₂</text>
+                    <text class="xor-node-text" x="450" y="112" text-anchor="middle">h₁</text><text class="xor-node-text" x="450" y="232" text-anchor="middle">h₂</text>
+                    <text class="xor-node-text" x="755" y="172" text-anchor="middle">y</text>
+                    <text class="xor-node-caption" x="450" y="166" text-anchor="middle">OR：至少一個為 1</text>
+                    <text class="xor-node-caption" x="450" y="287" text-anchor="middle">NAND：不是兩個都為 1</text>
+                    <text class="xor-node-caption" x="755" y="231" text-anchor="middle">AND 組合 → XOR</text>
+                </svg>
+                <figcaption>兩個輸入都送到兩個隱藏神經元；輸出神經元結合 h₁ 與 h₂。圖中省略各連線權重與偏差值。</figcaption>
+            </figure>
+            <div class="xor-table-wrap"><table class="xor-table"><caption>XOR = (x₁ OR x₂) AND (x₁ NAND x₂)</caption><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">至少一個為 1</th><th scope="col">不是兩個都為 1</th><th scope="col">XOR 輸出</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+            <p>這是理解網路結構的邏輯示意。使用階梯函數時，可精確得到上表的 0 或 1；若使用本頁畫布的 Sigmoid，神經元輸出的是接近 0 或 1 的連續數值。兩者都需要<strong>非線性激活</strong>，才能讓多層網路形成非直線的判斷邊界。</p>
+            <details class="xor-details"><summary>查看一組可計算的階梯函數參數</summary><p>沿用感知器頁面的 H(z)：z ≥ 0 時輸出 1，否則輸出 0。令 h₁ = H(x₁ + x₂ − 0.5)，其權重為 (1, 1)、偏差為 −0.5，可算出 OR；令 h₂ = H(−x₁ − x₂ + 1.5)，其權重為 (−1, −1)、偏差為 1.5，可算出 NAND。輸出 y = H(h₁ + h₂ − 1.5)，權重為 (1, 1)、偏差為 −1.5，將兩個條件做 AND。四種輸入 (0,0)、(0,1)、(1,0)、(1,1) 的 y 依序為 <strong>0、1、1、0</strong>，正是 XOR。這組參數用來證明網路能表示 XOR；階梯函數無法直接用一般反向傳播的梯度來訓練，上方畫布仍使用 Sigmoid 與隨機參數。</p></details>
+        </section>
+        <div class="card next-lesson">
+            <h3>接下來：網路如何學習？</h3>
+            <p>前向傳播只負責算出預測。要讓 MLP 學會任務，還需要比較預測與目標的差距，再利用反向傳播調整各層權重；上一課的感知器更新規則不能直接套到這個多層 Sigmoid 網路。</p>
+            <a href="../Backprop/index.html">繼續學習反向傳播 →</a>
         </div>
     </section>
 

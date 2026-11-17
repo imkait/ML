@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="拖動閾值，觀察真陽性、偽陽性、漏判與誤判如何變化。">
+  <title>分類閾值與取捨｜楠梓高中 AI 互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-assets/style.css">
+  <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+</head>
+<body data-topic="Threshold">
+  <div class="shell">
+    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
+    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>分類閾值與取捨</h1><p class="lead">拖動閾值，觀察真陽性、偽陽性、漏判與誤判如何變化。</p></header>
+    <main>
+      <div class="layout">
+        <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
+        <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
+      </div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>模型分數需要透過閾值轉成二元決策；不同閾值會改變混淆矩陣。</li><li>選擇閾值要考量錯誤成本，並使用驗證資料決定，最後才用測試資料評估。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>找出較重視召回率與較重視精確率的兩個閾值。</p><p class="note"><strong>閱讀結果前：</strong>固定樣本的指標可能出現階梯變化；不是每次調整閾值都會改變結果。</p></section></div>
+    </main>
+    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+  </div>
+  <script id="lesson-config" type="application/json">{"id":"Threshold","title":"分類閾值與取捨","mode":"threshold","lead":"拖動閾值，觀察真陽性、偽陽性、漏判與誤判如何變化。","concepts":["模型分數需要透過閾值轉成二元決策；不同閾值會改變混淆矩陣。","選擇閾值要考量錯誤成本，並使用驗證資料決定，最後才用測試資料評估。"],"task":"找出較重視召回率與較重視精確率的兩個閾值。","caution":"固定樣本的指標可能出現階梯變化；不是每次調整閾值都會改變結果。"}</script>
+  <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+</body>
+</html>

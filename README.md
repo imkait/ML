@@ -4,6 +4,8 @@
 
 🔗 **線上教學網站入口**：[https://imkait.github.io/ML](https://imkait.github.io/ML)
 
+🗺️ **課堂教學路線**：[AI 學習地圖](aimap/index.html) — 依初學者的學習順序列出 48 個主題，每個主題都有獨立教材頁，並附課堂任務與離堂檢核。
+
 ## 🌟 專案特色
 
 - **純前端實作**：使用基礎 HTML, CSS, JavaScript 構建，無需複雜的後端環境設定。
@@ -56,6 +58,17 @@
 
 ### 8. 強化學習 (Reinforcement Learning)
 - **[Q-Learning](RLearning/index.html)** - 訓練智能體 (Agent) 在網格世界中持續探索並尋找抵達目標的最佳路徑。
+
+### AI 學習地圖新增的 20 個互動主題
+- **AI 與任務**：[AI 類型](AIOverview/index.html)、[任務類型](TaskTypes/index.html)、[AI 系統流程](AIPipeline/index.html)
+- **資料基礎**：[樣本、特徵與標籤](DataBasics/index.html)、[資料蒐集與標註](DataCollection/index.html)、[資料品質](DataQuality/index.html)
+- **評估**：[分類閾值](Threshold/index.html)、[類別不平衡](Imbalance/index.html)、[模型公平性](Fairness/index.html)、[MAE 與 MSE](RegressionMetrics/index.html)
+- **模型與影像**：[分類與分群](ClassificationVsClustering/index.html)、[像素與影像資料](Pixels/index.html)
+- **生成式 AI**：[提示語與查證](PromptVerification/index.html)、[幻覺與限制](Hallucination/index.html)
+- **強化學習**：[智能體、環境與獎勵](RLBasics/index.html)、[探索與利用](ExploreExploit/index.html)
+- **專題與責任**：[問題與資料倫理](ProjectEthics/index.html)、[模型選擇](ModelSelection/index.html)、[隱私、著作權與公平性](PrivacyCopyrightFairness/index.html)、[部署後監測](Monitoring/index.html)
+
+這 20 個獨立頁面由 `lesson-assets/roadmap-topics.json` 與 `scripts/build_roadmap_lessons.js` 產生，互動邏輯位於 `lesson-assets/roadmap-lessons.js`。修改頁面文字時請編輯 JSON，然後執行 `node scripts/build_roadmap_lessons.js`；直接修改產生的 HTML 會在下次產生時被覆蓋。
 
 ## 🚀 如何在本地端使用
 這是一個純靜態網頁應用，不依賴任何特定的程式語言後端環境：

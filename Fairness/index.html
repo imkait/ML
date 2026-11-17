@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="比較群組樣本比例與漏報率，看見整體準確率可能掩蓋的差異。">
+  <title>群組偏差與模型公平性｜楠梓高中 AI 互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-assets/style.css">
+  <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+</head>
+<body data-lesson="Fairness">
+  <div class="shell">
+    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
+    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>群組偏差與模型公平性</h1><p class="lead">比較群組樣本比例與漏報率，看見整體準確率可能掩蓋的差異。</p></header>
+    <main>
+      <div class="layout">
+        <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
+        <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><div class="control"><label for="groupB">B 組樣本比例 (%)<output id="groupBValue">30</output></label><input id="groupB" type="range" min="10" max="80" value="30"></div>
+<div class="control"><label for="shift">B 組分數偏移 (%)<output id="shiftValue">-15</output></label><input id="shift" type="range" min="-30" max="20" value="-15"></div>
+<div class="control"><label for="fairThreshold">分類閾值 (%)<output id="fairThresholdValue">50</output></label><input id="fairThreshold" type="range" min="10" max="90" value="50"></div></div></aside>
+      </div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>整體表現良好，不代表每個群組都有相近的錯誤率。</li><li>公平性有多種定義，應先釐清情境、群組與錯誤成本，再選擇評估方式。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>調整 B 組分數與比例，觀察整體與分組指標是否一致。</p><p class="note"><strong>閱讀結果前：</strong>群組與分數皆為教學模擬；不能由此推論任何真實群體的能力。</p></section></div>
+    </main>
+    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+  </div>
+  
+  <script src="../lesson-assets/lessons.js" defer></script>
+</body>
+</html>

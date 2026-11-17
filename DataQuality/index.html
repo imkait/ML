@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="清理一張小資料表，觀察缺失值與重複資料如何影響統計。">
+  <title>缺失值、重複資料與抽樣偏差｜楠梓高中 AI 互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-assets/style.css">
+  <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+</head>
+<body data-topic="DataQuality">
+  <div class="shell">
+    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
+    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>缺失值、重複資料與抽樣偏差</h1><p class="lead">清理一張小資料表，觀察缺失值與重複資料如何影響統計。</p></header>
+    <main>
+      <div class="layout">
+        <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
+        <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
+      </div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>缺失資料需要先查原因，再決定補值、刪除或保留缺失訊號。</li><li>重複資料可能讓某些樣本被過度代表；抽樣偏差無法只靠補值或去重解決。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>切換補值與去重方式，比較平均值和群組比例。</p><p class="note"><strong>閱讀結果前：</strong>示範只用小資料表；實務上須記錄處理規則並避免用測試資料估計補值。</p></section></div>
+    </main>
+    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+  </div>
+  <script id="lesson-config" type="application/json">{"id":"DataQuality","title":"缺失值、重複資料與抽樣偏差","mode":"quality","lead":"清理一張小資料表，觀察缺失值與重複資料如何影響統計。","concepts":["缺失資料需要先查原因，再決定補值、刪除或保留缺失訊號。","重複資料可能讓某些樣本被過度代表；抽樣偏差無法只靠補值或去重解決。"],"task":"切換補值與去重方式，比較平均值和群組比例。","caution":"示範只用小資料表；實務上須記錄處理規則並避免用測試資料估計補值。"}</script>
+  <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+</body>
+</html>
