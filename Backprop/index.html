@@ -1,25 +1,381 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="透過互動示範學習反向傳播與鏈式法則">
-<title>反向傳播與鏈式法則｜楠梓高中 AI 互動教學</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../lesson-assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="透過雙層神經元計算圖、分段回傳動畫、鏈式法則拆解與損失函數座標圖，直觀理解反向傳播。">
+  <title>反向傳播與鏈式法則｜互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body data-lesson="Backprop">
-<div class="shell">
-<nav class="topline"><a class="home" href="../index.html">← 返回課程首頁</a><span>高雄市立楠梓高中 · AI 互動教學</span></nav>
-<header class="hero"><span class="eyebrow">Interactive lesson / Backpropagation</span><h1>反向傳播與鏈式法則</h1><p class="lead">用一個 Sigmoid 神經元，看見預測、誤差與權重更新如何串在一起。</p></header>
-<main>
-<div class="layout">
-<section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動觀察</h2><div id="stage" aria-live="polite"></div><div id="insight" class="callout"></div></section>
-<aside class="card"><h2>調整參數</h2><div class="controls"><div class="control"><label for="x">輸入 x<output id="xValue">1</output></label><input id="x" type="range" min="-2" max="2" value="1" step="0.1"></div><div class="control"><label for="w">權重 w<output id="wValue">0.8</output></label><input id="w" type="range" min="-3" max="3" value="0.8" step="0.001"></div><div class="control"><label for="target">目標 y<output id="targetValue">1</output></label><input id="target" type="range" min="0" max="1" value="1" step="1"></div><div class="control"><label for="rate">學習率<output id="rateValue">0.2</output></label><input id="rate" type="range" min="0.01" max="1" value="0.2" step="0.01"></div><div class="buttons"><button class="button primary" id="update" type="button">更新一次權重</button><button class="button" id="reset" type="button">重設</button></div></div></aside>
-</div>
-<div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>前向傳播：z = wx + b，a = sigmoid(z)，損失 L = ½(a − y)²。</li><li>反向傳播：dL/dw = (a − y) × a(1 − a) × x。更新方向與梯度相反。</li></ul></section><section class="card"><h2>閱讀圖表前</h2><p class="note">這是單一神經元的教學例子；多層網路會把鏈式法則逐層往回傳。</p><p>延伸閱讀：<a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial" target="_blank" rel="noopener noreferrer">官方教學文件 ↗</a></p></section></div>
-</main><footer class="footer">教學示範以理解原理為目標。數值與結果請依各頁註記解讀。</footer>
-</div><script src="../lesson-assets/lessons.js" defer></script>
-</body></html>
+
+<body>
+  <div class="container">
+    <!-- 頁首區塊：延續 Perceptron(01) 與 MLP(02) 課程脈絡 -->
+    <header class="header">
+      <div class="eyebrow">DEEP LEARNING FOUNDATIONS · 03</div>
+      <h1>反向傳播與<span>鏈式法則</span></h1>
+      <p class="subtitle">用一個雙層小網路，親眼看見預測誤差如何從輸出端「往回分攤責任」給每一層權重。</p>
+      <nav class="quick-nav" aria-label="本頁導覽">
+        <a href="#concepts">為什麼能往回傳</a>
+        <a href="#playground">計算圖互動實驗</a>
+        <a href="#analysis">損失座標圖與紀錄</a>
+        <a href="#next">關鍵整理</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 三步驟學習路線條 -->
+      <section class="intro-strip" aria-label="反向傳播三步驟">
+        <div><span class="step">01</span><strong>前向傳播</strong><small>往右算出預測 ŷ 與誤差 L</small></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="step">02</span><strong>誤差回傳</strong><small>沿箭頭往左乘出各層梯度</small></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="step">03</span><strong>更新權重</strong><small>往損失下降的方向修正 w₁、w₂</small></div>
+      </section>
+
+      <!-- 觀念預備區 -->
+      <section id="concepts" class="parameter-section" aria-labelledby="concept-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">INTUITION BEFORE MATH</span>
+            <h2 id="concept-title">把鏈式法則想成「連鎖影響倍率」</h2>
+          </div>
+          <p>承接 <a href="../MLP/index.html" class="inline-link">多層感知器 (MLP)</a>，看懂模型如何自己學出權重</p>
+        </div>
+
+        <div class="parameter-grid">
+          <article class="card">
+            <h3>1. 為什麼要接兩層？</h3>
+            <p>如果只有一個神經元，誤差直接對應單一權重。加上隱藏層 <code>h</code> 之後，<code>w₁</code> 的好壞會透過 <code>w₂</code> 間接影響最終輸出，這時才需要把誤差<strong>往回傳遞</strong>。</p>
+          </article>
+          <article class="card">
+            <h3>2. 鏈式法則 = 把沿途倍率相乘</h3>
+            <p>想像一連串齒輪：動一下 <code>w₁</code> 會帶動 <code>h</code>、再透過 <code>w₂</code> 帶動 <code>ŷ</code>、最後改變誤差 <code>L</code>。把每一關的「倍率（導數）」相乘，就是總梯度。</p>
+          </article>
+          <article class="card">
+            <h3>3. 為什麼要「減掉」學習率 × 梯度？</h3>
+            <p>梯度是斜率。梯度為正代表「往右會讓誤差變大」，所以權重要往左減；梯度為負代表「往右會讓誤差變小」，減掉負數就變成往右加，永遠朝山谷低處走。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 第一個互動面板：雙層計算圖與鏈式法則實驗室 -->
+      <section id="playground" class="playground" aria-labelledby="play-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">INTERACTIVE BACKPROP LAB</span>
+            <h2 id="play-title">雙向計算圖：正向算結果，反向算責任</h2>
+          </div>
+          <p>按「示範誤差回傳」看梯度從右往左流動，或直接調整參數與訓練。</p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- 左側：雙向計算圖 + 鏈式法則逐步拆解 -->
+          <div class="lab-left">
+            <div class="card diagram-card">
+              <div class="card-heading">
+                <h3>計算圖與訊號流向</h3>
+                <span id="stageStatusPill" class="pill">即時前向 + 反向狀態</span>
+              </div>
+
+              <svg class="compute-graph" viewBox="0 0 760 320" role="img" aria-labelledby="graph-title graph-desc">
+                <title id="graph-title">雙層網路的前向傳播與反向傳播計算圖</title>
+                <desc id="graph-desc">輸入 x 經過權重 w1 與偏差 b1 得到隱藏層 h，再經過權重 w2 與偏差 b2 得到輸出 yHat 與損失 L。上方箭頭表示向右前向運算，下方箭頭表示向左回傳梯度。</desc>
+                <defs>
+                  <marker id="arrowFwd" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#22d3ee" />
+                  </marker>
+                  <marker id="arrowBwd" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                    <path d="M0,0 L8,4 L0,8 Z" fill="#fb923c" />
+                  </marker>
+                  <linearGradient id="hiddenGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#a78bfa" />
+                    <stop offset="1" stop-color="#6366f1" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 上方：前向傳播軌道（向右） -->
+                <text class="rail-title fwd" x="28" y="34">前向傳播（計算預測與誤差）</text>
+                <line class="rail-line fwd" x1="210" y1="30" x2="725" y2="30" marker-end="url(#arrowFwd)" />
+
+                <!-- 下方：反向傳播軌道（向左） -->
+                <text class="rail-title bwd" x="732" y="295" text-anchor="end">反向傳播（從右往左乘出責任）</text>
+                <line class="rail-line bwd" x1="510" y1="291" x2="35" y2="291" marker-end="url(#arrowBwd)" />
+
+                <!-- 中央主連接線 -->
+                <line id="connXToW1" class="main-wire" x1="88" y1="150" x2="136" y2="150" />
+                <line id="connW1ToH" class="main-wire" x1="236" y1="150" x2="278" y2="150" />
+                <line id="connHToW2" class="main-wire" x1="346" y1="150" x2="388" y2="150" />
+                <line id="connW2ToY" class="main-wire" x1="488" y1="150" x2="530" y2="150" />
+                <line id="connYToL" class="main-wire" x1="598" y1="150" x2="646" y2="150" />
+
+                <!-- 節點：輸入 x -->
+                <g class="graph-node">
+                  <circle class="node-input" cx="58" cy="150" r="30" />
+                  <text class="node-sub" x="58" y="139" text-anchor="middle">輸入 x</text>
+                  <text id="svgX" class="node-main" x="58" y="162" text-anchor="middle">2.00</text>
+                </g>
+
+                <!-- 第一層參數模組 w1, b1（可點擊） -->
+                <g id="groupW1" class="graph-param focusable selected" data-focus="w1" tabindex="0" role="button" aria-label="檢視第一層權重 w1">
+                  <rect class="param-box" x="136" y="114" width="100" height="72" rx="12" />
+                  <text class="param-title" x="186" y="136" text-anchor="middle">第一層</text>
+                  <text id="svgW1" class="param-val" x="186" y="156" text-anchor="middle">w₁ = 1.50</text>
+                  <text id="svgB1" class="param-bias" x="186" y="175" text-anchor="middle">b₁ = 0.00</text>
+                </g>
+
+                <!-- 節點：隱藏層 h -->
+                <g id="groupH" class="graph-node">
+                  <circle class="node-hidden" cx="312" cy="150" r="34" />
+                  <text class="node-sub" x="312" y="138" text-anchor="middle">隱藏 h</text>
+                  <text id="svgH" class="node-main" x="312" y="162" text-anchor="middle">3.00</text>
+                  <text id="svgZ1" class="fwd-badge" x="312" y="88" text-anchor="middle">z₁ = 3.00</text>
+                  <text id="svgDhDz1" class="fwd-sub" x="312" y="104" text-anchor="middle">f'(z₁) = 1.00</text>
+                </g>
+
+                <!-- 第二層參數模組 w2, b2（可點擊） -->
+                <g id="groupW2" class="graph-param focusable" data-focus="w2" tabindex="0" role="button" aria-label="檢視第二層權重 w2">
+                  <rect class="param-box" x="388" y="114" width="100" height="72" rx="12" />
+                  <text class="param-title" x="438" y="136" text-anchor="middle">第二層</text>
+                  <text id="svgW2" class="param-val" x="438" y="156" text-anchor="middle">w₂ = 1.00</text>
+                  <text id="svgB2" class="param-bias" x="438" y="175" text-anchor="middle">b₂ = 0.00</text>
+                </g>
+
+                <!-- 節點：預測輸出 yHat -->
+                <g id="groupY" class="graph-node">
+                  <circle class="node-output" cx="564" cy="150" r="34" />
+                  <text class="node-sub" x="564" y="138" text-anchor="middle">預測 ŷ</text>
+                  <text id="svgYHat" class="node-main" x="564" y="162" text-anchor="middle">3.00</text>
+                  <text id="svgZ2" class="fwd-badge" x="564" y="88" text-anchor="middle">z₂ = 3.00</text>
+                  <text id="svgDyDz2" class="fwd-sub" x="564" y="104" text-anchor="middle">g'(z₂) = 1.00</text>
+                </g>
+
+                <!-- 節點：損失函數 L -->
+                <g id="groupLoss" class="graph-node">
+                  <circle class="node-loss" cx="690" cy="150" r="44" />
+                  <text class="node-sub" x="690" y="133" text-anchor="middle">損失 Loss</text>
+                  <text id="svgLoss" class="node-main" x="690" y="156" text-anchor="middle">8.000</text>
+                  <text id="svgTarget" class="loss-target" x="690" y="177" text-anchor="middle">目標 y = 7.0</text>
+                </g>
+
+                <!-- 反向梯度回傳標示（從右往左） -->
+                <g id="bwdStage1" class="bwd-callout">
+                  <rect x="572" y="206" width="144" height="44" rx="9" />
+                  <text class="bwd-label" x="644" y="223" text-anchor="middle">① 輸出誤差 ∂L/∂ŷ</text>
+                  <text id="svgDLdy" class="bwd-val" x="644" y="241" text-anchor="middle">−4.000</text>
+                </g>
+
+                <g id="bwdStage2" class="bwd-callout">
+                  <rect x="372" y="206" width="136" height="44" rx="9" />
+                  <text class="bwd-label" x="440" y="223" text-anchor="middle">② w₂ 梯度 ∂L/∂w₂</text>
+                  <text id="svgDLdw2" class="bwd-val" x="440" y="241" text-anchor="middle">−12.000</text>
+                </g>
+
+                <g id="bwdStage3" class="bwd-callout">
+                  <rect x="242" y="206" width="118" height="44" rx="9" />
+                  <text class="bwd-label" x="301" y="223" text-anchor="middle">③ 傳回 h: ∂L/∂h</text>
+                  <text id="svgDLdh" class="bwd-val" x="301" y="241" text-anchor="middle">−4.000</text>
+                </g>
+
+                <g id="bwdStage4" class="bwd-callout">
+                  <rect x="92" y="206" width="136" height="44" rx="9" />
+                  <text class="bwd-label" x="160" y="223" text-anchor="middle">④ w₁ 梯度 ∂L/∂w₁</text>
+                  <text id="svgDLdw1" class="bwd-val" x="160" y="241" text-anchor="middle">−8.000</text>
+                </g>
+              </svg>
+
+              <div class="symbol-legend" aria-label="符號說明">
+                <span><code>z₁, z₂</code> 加權和（w·輸入 + b）</span>
+                <span><code>f(z₁)</code> 隱藏層激活函數</span>
+                <span><code>g(z₂)</code> 輸出層激活函數（直覺模式為 g(z₂) = z₂）</span>
+                <span><code>L = ½(ŷ − y)²</code> 損失（乘 ½ 可在微分時約掉次方 2）</span>
+              </div>
+
+              <div class="demo-bar">
+                <button type="button" id="demoBackpropBtn" class="secondary-button">🎬 示範誤差往回傳（4 步動畫）</button>
+                <span id="demoMessage" class="demo-message" role="status" aria-live="polite">點擊上方按鈕，觀察誤差如何從 Loss 一關關乘回 w₁。</span>
+              </div>
+            </div>
+
+            <!-- 鏈式法則算式拆解卡 -->
+            <div class="card math-card" aria-live="polite">
+              <div class="card-heading">
+                <h3>把數字代入公式（前向損失 → 反向鏈式法則）</h3>
+                <span class="pill muted">即時數值代入</span>
+              </div>
+
+              <div class="chain-grid">
+                <div class="chain-box forward-box">
+                  <div class="chain-title">前向計算與損失 <code>L = ½(ŷ − y)²</code></div>
+                  <div id="forwardFormula" class="chain-formula"></div>
+                  <div id="lossFormula" class="chain-update loss-line"></div>
+                </div>
+
+                <div id="chainCardW2" class="chain-box">
+                  <div class="chain-title">第二層權重 <code>w₂</code> 的梯度與更新</div>
+                  <div id="chainFormulaW2" class="chain-formula"></div>
+                  <div id="chainUpdateW2" class="chain-update"></div>
+                </div>
+
+                <div id="chainCardW1" class="chain-box active">
+                  <div class="chain-title">第一層權重 <code>w₁</code> 的梯度與更新（必須乘過 w₂ 傳回來）</div>
+                  <div id="chainFormulaW1" class="chain-formula"></div>
+                  <div id="chainUpdateW1" class="chain-update"></div>
+                </div>
+              </div>
+
+              <p id="gradientInsight" class="fine-print"></p>
+            </div>
+          </div>
+
+          <!-- 右側：實驗控制台 -->
+          <aside class="card controls" aria-label="反向傳播控制台">
+            <div class="card-heading">
+              <h3>實驗控制台</h3>
+              <span class="pill">可操作</span>
+            </div>
+
+            <label class="field-label" for="modeSelect">計算模式（激活函數）</label>
+            <select id="modeSelect">
+              <option value="relu-linear">直覺模式｜隱藏層 ReLU + 線性輸出（好心算）</option>
+              <option value="sigmoid">Sigmoid 模式｜雙層 Sigmoid（銜接 MLP）</option>
+            </select>
+            <p id="modeHint" class="control-hint">ReLU 在 z₁ &gt; 0 時導數為 1，最容易直接心算驗證鏈式法則。</p>
+
+            <div class="action-stack">
+              <button type="button" id="stepBtn" class="primary-button">▶ 更新一次權重（1 步）</button>
+              <div class="action-row">
+                <button type="button" id="train10Btn" class="secondary-button">⚡ 訓練 10 步</button>
+                <button type="button" id="resetBtn" class="secondary-button">↺ 重設參數</button>
+              </div>
+            </div>
+
+            <div class="control-divider"></div>
+            <h4>資料與學習率</h4>
+            <div class="slider-row">
+              <label for="inputX">輸入 x <output id="inputXValue">2.00</output></label>
+              <input id="inputX" type="range" min="-4" max="4" step="0.5" value="2">
+            </div>
+            <div class="slider-row">
+              <label for="targetY">目標答案 y <output id="targetYValue">7.00</output></label>
+              <input id="targetY" type="range" min="-10" max="15" step="0.5" value="7">
+            </div>
+            <div class="slider-row">
+              <label for="learningRate">學習率 η <output id="learningRateValue">0.05</output></label>
+              <input id="learningRate" type="range" min="0.01" max="1" step="0.01" value="0.05">
+            </div>
+
+            <div class="control-divider"></div>
+            <h4>兩層網路參數（也可點擊圖中第一／第二層）</h4>
+            <div class="slider-row">
+              <label for="w1Slider">第一層權重 w₁ <output id="w1SliderValue">1.50</output></label>
+              <input id="w1Slider" type="range" min="-5" max="5" step="0.05" value="1.5">
+            </div>
+            <div class="slider-row">
+              <label for="w2Slider">第二層權重 w₂ <output id="w2SliderValue">1.00</output></label>
+              <input id="w2Slider" type="range" min="-5" max="5" step="0.05" value="1">
+            </div>
+
+            <details class="bias-details">
+              <summary>進階調整偏差值（b₁、b₂）</summary>
+              <div class="slider-row">
+                <label for="b1Slider">隱藏層偏差 b₁ <output id="b1SliderValue">0.00</output></label>
+                <input id="b1Slider" type="range" min="-5" max="5" step="0.05" value="0">
+              </div>
+              <div class="slider-row">
+                <label for="b2Slider">輸出層偏差 b₂ <output id="b2SliderValue">0.00</output></label>
+                <input id="b2Slider" type="range" min="-5" max="5" step="0.05" value="0">
+              </div>
+            </details>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 第二區塊：損失座標圖與訓練紀錄 -->
+      <section id="analysis" class="analysis-grid" aria-label="損失函數座標圖與訓練歷史紀錄">
+        <div class="card boundary-card">
+          <div class="card-heading">
+            <h3>看見損失山坡與下降軌跡（座標圖）</h3>
+            <div class="space-tabs" role="tablist" aria-label="座標圖切換">
+              <button type="button" id="plotW1Btn" class="space-tab active" data-plot="w1" role="tab" aria-selected="true">L(w₁) 曲線</button>
+              <button type="button" id="plotW2Btn" class="space-tab" data-plot="w2" role="tab" aria-selected="false">L(w₂) 曲線</button>
+              <button type="button" id="plotHistoryBtn" class="space-tab" data-plot="history" role="tab" aria-selected="false">Loss 下降紀錄</button>
+            </div>
+          </div>
+
+          <p id="plotCaption" class="card-intro">曲線表示固定其他參數時，調整 w₁ 對誤差 L 的影響；金色圓點是現在的位置，箭頭指向下一步更新方向。</p>
+          <div class="plot-canvas-wrap">
+            <canvas id="lossCanvas" width="520" height="290" role="img" aria-label="損失函數與權重關係座標圖"></canvas>
+          </div>
+          <p id="plotReadout" class="fine-print" aria-live="polite"></p>
+        </div>
+
+        <div class="card history-card">
+          <div class="card-heading">
+            <h3>每一次更新，誤差有變小嗎？</h3>
+            <span id="stepCountPill" class="pill">第 0 步</span>
+          </div>
+          <p class="card-intro">按下「更新一次權重」或「訓練 10 步」，觀察預測值 ŷ 如何一步步逼近目標 y。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>步數</th>
+                  <th>w₁</th>
+                  <th>w₂</th>
+                  <th>預測 ŷ</th>
+                  <th>損失 L</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 觀念整理與課程導引 -->
+      <section id="next" class="next-section" aria-labelledby="next-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">KEY TAKEAWAYS</span>
+            <h2 id="next-title">學完反向傳播，記得這三個核心畫面</h2>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="card info-card">
+            <span class="info-number">01</span>
+            <h3>橋樑權重決定誤差分攤</h3>
+            <p>如果 <code>w₂ = 0</code>，代表 <code>h</code> 與輸出之間斷線了，那麼 <code>∂L/∂w₁</code> 也會變成 0；權重越大，分攤回前一層的責任越多。</p>
+          </article>
+          <article class="card info-card">
+            <span class="info-number">02</span>
+            <h3>小心梯度歸零與梯度消失</h3>
+            <p>切換到「直覺模式」把 <code>w₁</code> 調到負數使 <code>z₁ ≤ 0</code>，會發現 ReLU 導數變成 0；切到「Sigmoid 模式」把權重調很大，會看到 <code>σ'(z)</code> 接近 0，兩種情況都會讓更新變慢或停住。</p>
+          </article>
+          <article class="card info-card">
+            <span class="info-number">03</span>
+            <h3>學習率 η 控制步伐大小</h3>
+            <p>太小會走得非常慢；太大可能會直接跨過山谷最低點、讓損失反彈震盪。可以拉高學習率觀察座標圖與紀錄表！</p>
+            <a href="../GradientDescent/index.html">複習梯度下降與學習率 →</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+      <span>🎓 高雄市立楠梓高中互動式機器學習教學平台｜反向傳播與鏈式法則</span>
+      <div class="footer-links">
+        <a href="../MLP/index.html">← 上一課：多層感知器 (MLP)</a>
+        <a href="../index.html">返回課程首頁</a>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

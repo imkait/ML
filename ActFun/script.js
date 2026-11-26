@@ -124,11 +124,106 @@ let state = {
 // 初始化
 // ===========================
 document.addEventListener('DOMContentLoaded', () => {
+    initActivationDemo();
     initCanvas();
     initControls();
     updateFunctionInfo();
     render();
 });
+
+function initActivationDemo() {
+    const activation = document.getElementById('demoActivation');
+    const layer = document.getElementById('demoLayer');
+    const input = document.getElementById('demoInput');
+    const inputValue = document.getElementById('demoInputValue');
+    const calculation = document.getElementById('demoCalculation');
+    const explanation = document.getElementById('demoExplanation');
+    const ctx = document.getElementById('activationDemoCanvas').getContext('2d');
+    const plotX = (x) => 46 + (x + 3) * 79;
+    const plotY = (y) => 220 - (y + 6) * 13.5;
+    const format = (number) => String(Number(number.toFixed(1))).replace('-', '−');
+    const layers = [
+        { weight: 1, bias: 1, subscript: '₁', bends: [-1], shape: 'x = −1 前維持 0，之後開始上升。' },
+        { weight: -2, bias: 3, subscript: '₂', bends: [-1, 0.5], shape: 'x = −1 前維持 3，之後下降，到 x = 0.5 降至 0。' },
+        { weight: 1, bias: -1, subscript: '₃', bends: [-1, 0], shape: 'x = −1 前維持 2，之後下降，到 x = 0 降至 0。' },
+    ];
+
+    function forward(x, useRelu) {
+        let value = x;
+        return layers.map(({ weight, bias }) => {
+            const z = value * weight + bias;
+            const h = useRelu ? ACTIVATION_FUNCTIONS.relu.func(z) : z;
+            const step = { input: value, z, h };
+            value = h;
+            return step;
+        });
+    }
+
+    function drawLine(points, color, width, dash = []) {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
+        ctx.moveTo(plotX(points[0][0]), plotY(points[0][1]));
+        for (const [x, y] of points.slice(1)) {
+            ctx.lineTo(plotX(x), plotY(y));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    function updateDemo() {
+        const useRelu = activation.value === 'relu';
+        const layerIndex = Number(layer.value);
+        const { subscript, bends, shape } = layers[layerIndex];
+        const x = Number(input.value);
+        const steps = forward(x, useRelu);
+        const y = steps[layerIndex].h;
+
+        inputValue.textContent = format(x);
+        const lines = steps.map(({ input: layerInput, z, h }, index) => {
+            const { weight, bias, subscript: digit } = layers[index];
+            const biasTerm = bias < 0 ? `− ${-bias}` : `+ ${bias}`;
+            const operation = useRelu ? `ReLU(${format(z)})` : `z${digit}`;
+            const weightTerm = weight < 0 ? `(${format(weight)})` : format(weight);
+            return `第 ${index + 1} 層 z${digit} = (${format(layerInput)}) × ${weightTerm} ${biasTerm} = ${format(z)}\nh${digit} = ${operation} = ${format(h)}`;
+        });
+        lines.push(`輸出 y = (${format(steps[2].h)}) × 1 + 0 = ${format(steps[2].h)}`);
+        calculation.textContent = lines.join('\n');
+        explanation.textContent = useRelu
+            ? `隱藏層 ${layerIndex + 1} 的輸出在 ${shape}`
+            : '每層都直接傳遞加權結果，圖上的實線和虛線重合。';
+
+        ctx.clearRect(0, 0, 480, 280);
+        ctx.font = '16px sans-serif';
+        ctx.fillStyle = '#cbd5e1';
+        ctx.textAlign = 'center';
+        for (let tick = -3; tick <= 2; tick++) {
+            drawLine([[tick, -6], [tick, 8]], tick === 0 ? '#64748b' : '#334155', 1);
+            ctx.fillText(format(tick), plotX(tick), 245);
+        }
+        ctx.textAlign = 'right';
+        for (let tick = -6; tick <= 8; tick += 2) {
+            drawLine([[-3, tick], [2, tick]], tick === 0 ? '#64748b' : '#334155', 1);
+            ctx.fillText(format(tick), 36, plotY(tick) + 5);
+        }
+        ctx.fillText(`輸出 h${subscript}`, 91, 22);
+        ctx.fillText('輸入 x', 441, 269);
+
+        const curve = (inputs, activate) => inputs.map((sample) => [sample, forward(sample, activate)[layerIndex].h]);
+        drawLine(curve(useRelu ? [-3, ...bends, 2] : [-3, 2], useRelu), '#22d3ee', 4);
+        drawLine(curve([-3, 2], false), '#94a3b8', 2, [7, 5]);
+        ctx.beginPath();
+        ctx.fillStyle = '#fbbf24';
+        ctx.arc(plotX(x), plotY(y), 6, 0, 2 * Math.PI);
+        ctx.fill();
+    }
+
+    activation.addEventListener('change', updateDemo);
+    layer.addEventListener('change', updateDemo);
+    input.addEventListener('input', updateDemo);
+    updateDemo();
+}
 
 /**
  * 初始化 Canvas

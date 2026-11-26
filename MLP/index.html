@@ -2,204 +2,414 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>多層感知器 (MLP) 互動教學</title>
-    <meta name="description" content="從單一感知器的線性限制出發，透過互動式前向傳播理解多層感知器、隱藏層與非線性激活函數。">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多層感知器 (MLP) 互動教學｜解開 XOR 問題</title>
+  <meta name="description" content="承接單一感知器的線性限制，透過 XOR 互動實驗室、即時算式與決策邊界座標圖，理解多層感知器如何以隱藏層組合非線性邊界。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-    <div class="container">
-        <!-- 頁首區塊 -->
-        <header class="header">
-            <h1>🧠 多層感知器 (MLP)</h1>
-            <p class="subtitle">從單一感知器的判斷，走向多個神經元合作</p>
-        </header>
+  <div class="container">
+    <!-- 頁首區塊：延續 Perceptron 的課程脈絡 -->
+    <header class="header">
+      <div class="eyebrow">DEEP LEARNING FOUNDATIONS · 02</div>
+      <h1>多層感知器 <span>(MLP)</span></h1>
+      <p class="subtitle">用隱藏層組合兩條直線邊界，親手解開單一感知器無法處理的 XOR 問題。</p>
+      <nav class="quick-nav" aria-label="本頁導覽">
+        <a href="#bridge">為何需要隱藏層</a>
+        <a href="#playground">XOR 互動實驗</a>
+        <a href="#analysis">真值表與座標圖</a>
+        <a href="#forward-lab">自訂層數前向傳播</a>
+        <a href="#next">走向反向傳播</a>
+      </nav>
+    </header>
 
-        <section class="card bridge-section" aria-labelledby="bridge-title">
-            <h2 id="bridge-title">接續上一課：為什麼要加上隱藏層？</h2>
-            <p><a href="../Perceptron/index.html">單一感知器</a>先算 z = Σ(wᵢxᵢ) + b，再用階梯函數輸出 0 或 1；它只能畫出一條直線，因此無法單獨解決 XOR。</p>
-            <p>上一課的 w₁、w₂ 和 b 都是<strong>模型參數</strong>：權重決定各輸入的影響，偏差調整判斷門檻。MLP 讓每條連線各有權重、每個隱藏與輸出神經元各有偏差，再把多個神經元的輸出送往下一層。</p>
-            <p>隱藏層配合<strong>非線性激活函數</strong>，才能組合出不只一條直線的判斷邊界。本頁使用平滑的 Sigmoid，輸出是 0 到 1 之間的數值，而非上一課的二元判斷。</p>
-        </section>
+    <main>
+      <!-- 三步驟學習路線條 -->
+      <section class="intro-strip" aria-label="學習路線">
+        <div><span class="step">01</span><strong>接收輸入</strong><small>x₁、x₂ 是原始座標</small></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="step">02</span><strong>隱藏層轉換</strong><small>h₁、h₂ 各自劃出一條直線</small></div>
+        <span class="strip-arrow" aria-hidden="true">→</span>
+        <div><span class="step">03</span><strong>輸出層組合</strong><small>y 合併成非線性決策區域</small></div>
+      </section>
 
-        <!-- 主要內容區 -->
-        <main class="main-content">
-            <!-- 左側：視覺化區域 -->
-            <section class="visualization-section">
-                <div class="canvas-container">
-                    <canvas id="networkCanvas" width="700" height="400" role="img" aria-label="三個輸入節點、可調整的隱藏層與兩個輸出節點組成的多層感知器示意圖"></canvas>
-                    <div class="canvas-hint">👆 點擊節點查看數值與計算過程</div>
+      <!-- 觀念銜接區：承接上一課 Perceptron -->
+      <section id="bridge" class="parameter-section" aria-labelledby="bridge-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">FROM PERCEPTRON TO MLP</span>
+            <h2 id="bridge-title">接續上一課：為什麼加上隱藏層就能解開 XOR？</h2>
+          </div>
+          <p>對照 <a href="../Perceptron/index.html" class="inline-link">單一感知器</a> 只能畫一條直線的限制</p>
+        </div>
+
+        <div class="parameter-grid">
+          <article class="card">
+            <h3>輸入 x₁、x₂：對角線上的兩類資料</h3>
+            <p>XOR 的答案在 <code>(0, 1)</code> 與 <code>(1, 0)</code> 為 1，在 <code>(0, 0)</code> 與 <code>(1, 1)</code> 為 0。兩類點位於對角兩端，單一直線永遠無法一次分開。</p>
+          </article>
+          <article class="card">
+            <h3>隱藏層 h₁、h₂：先各自學會簡單條件</h3>
+            <p>每個隱藏神經元就像一個小感知器。令 <strong>h₁ 判斷 OR</strong>（至少一個為 1）、<strong>h₂ 判斷 AND</strong>（兩個都為 1），就能在座標平面劃出兩條平行邊界。</p>
+          </article>
+          <article class="card">
+            <h3>輸出層 y 與非線性激活：把條件組起來</h3>
+            <p>輸出神經元接收 <code>(h₁, h₂)</code>，對 h₁ 給予正權重、對 h₂ 給予負權重（<code>h₁ ∧ ¬h₂</code>），就能扣掉 <code>(1, 1)</code>、只保留中間帶狀區域輸出 1。少了<strong>非線性激活函數</strong>，兩層線性計算仍只會退化成一條直線。</p>
+          </article>
+        </div>
+
+        <p class="parameter-example">
+          <strong>直覺拆解：</strong><code>XOR(x₁, x₂) = (x₁ OR x₂) 且非 (x₁ AND x₂)</code>。先用 h₁ 找出「至少一個為 1」，再用 h₂ 標出「兩個都為 1」並在輸出層扣掉它！點擊下方 <strong>h₁、h₂、y</strong> 可調整權重與偏差並觀察座標圖變化。
+        </p>
+      </section>
+
+      <!-- 第一個互動面板：XOR 互動實驗室 -->
+      <section id="playground" class="playground" aria-labelledby="play-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">INTERACTIVE XOR LAB</span>
+            <h2 id="play-title">親手操作 XOR 多層感知器</h2>
+          </div>
+          <p>切換輸入、點選神經元並微調參數，觀察訊號與決策區域變化。</p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- 左側：網路訊號流向圖 + 即時算式 -->
+          <div class="lab-left">
+            <div class="card diagram-card">
+              <div class="card-heading">
+                <h3>訊號如何流過隱藏層</h3>
+                <span class="pill">2 → 2 → 1 網路</span>
+              </div>
+
+              <svg class="neuron-diagram" viewBox="0 0 680 330" role="img" aria-labelledby="diagram-title diagram-desc">
+                <title id="diagram-title">兩輸入、兩隱藏神經元、一輸出神經元的多層感知器架構圖</title>
+                <desc id="diagram-desc">輸入 x1、x2 經權重 w 傳送到隱藏神經元 h1 與 h2，再經權重 v 匯集到輸出神經元 y。點擊 h1、h2 或 y 可編輯該神經元參數。</desc>
+                <defs>
+                  <linearGradient id="hiddenGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#a78bfa" />
+                    <stop offset="1" stop-color="#6366f1" />
+                  </linearGradient>
+                  <linearGradient id="outputGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#f472b6" />
+                    <stop offset="1" stop-color="#db2777" />
+                  </linearGradient>
+                </defs>
+
+                <!-- 層別標題 -->
+                <text class="layer-caption" x="90" y="25" text-anchor="middle">輸入層</text>
+                <text class="layer-caption" x="340" y="25" text-anchor="middle">隱藏層（點擊可選取）</text>
+                <text class="layer-caption" x="580" y="25" text-anchor="middle">輸出層</text>
+
+                <!-- 連線：輸入層 → 隱藏層 -->
+                <line id="xorWireX1H1" class="wire" x1="118" y1="95" x2="304" y2="95" />
+                <line id="xorWireX1H2" class="wire" x1="115" y1="108" x2="307" y2="222" />
+                <line id="xorWireX2H1" class="wire" x1="115" y1="222" x2="307" y2="108" />
+                <line id="xorWireX2H2" class="wire" x1="118" y1="235" x2="304" y2="235" />
+
+                <!-- 連線：隱藏層 → 輸出層 -->
+                <line id="xorWireH1Y" class="wire" x1="376" y1="104" x2="541" y2="155" />
+                <line id="xorWireH2Y" class="wire" x1="376" y1="226" x2="541" y2="175" />
+
+                <!-- 輸入節點 -->
+                <circle class="input-node" cx="90" cy="95" r="28" />
+                <text id="svgX1" class="node-text" x="90" y="103" text-anchor="middle">1</text>
+                <text class="node-caption" x="90" y="142" text-anchor="middle">輸入 x₁</text>
+
+                <circle class="input-node" cx="90" cy="235" r="28" />
+                <text id="svgX2" class="node-text" x="90" y="243" text-anchor="middle">1</text>
+                <text class="node-caption" x="90" y="282" text-anchor="middle">輸入 x₂</text>
+
+                <!-- 權重標籤：輸入 → 隱藏 -->
+                <text id="svgW11" class="weight-label" x="210" y="82" text-anchor="middle">w₁₁ = 1.0</text>
+                <text id="svgW12" class="weight-label" x="180" y="133" text-anchor="middle">w₁₂ = 1.0</text>
+                <text id="svgW21" class="weight-label" x="180" y="207" text-anchor="middle">w₂₁ = 1.0</text>
+                <text id="svgW22" class="weight-label" x="210" y="258" text-anchor="middle">w₂₂ = 1.0</text>
+
+                <!-- 權重標籤：隱藏 → 輸出 -->
+                <text id="svgV1" class="weight-label" x="462" y="114" text-anchor="middle">v₁ = 1.0</text>
+                <text id="svgV2" class="weight-label" x="462" y="227" text-anchor="middle">v₂ = −1.0</text>
+
+                <!-- 隱藏節點 h1（可點擊選取） -->
+                <g id="nodeH1Group" class="svg-neuron-btn selected" data-neuron="h1" tabindex="0" role="button" aria-label="選取隱藏神經元 h1">
+                  <circle class="node-glow" cx="340" cy="95" r="44" />
+                  <circle class="neuron-node" cx="340" cy="95" r="36" />
+                  <text class="neuron-tag" x="340" y="85" text-anchor="middle">h₁</text>
+                  <text id="svgH1" class="neuron-val" x="340" y="109" text-anchor="middle">1</text>
+                  <text id="svgB1" class="bias-label" x="340" y="150" text-anchor="middle">b₁ = −0.5</text>
+                </g>
+
+                <!-- 隱藏節點 h2（可點擊選取） -->
+                <g id="nodeH2Group" class="svg-neuron-btn" data-neuron="h2" tabindex="0" role="button" aria-label="選取隱藏神經元 h2">
+                  <circle class="node-glow" cx="340" cy="235" r="44" />
+                  <circle class="neuron-node" cx="340" cy="235" r="36" />
+                  <text class="neuron-tag" x="340" y="225" text-anchor="middle">h₂</text>
+                  <text id="svgH2" class="neuron-val" x="340" y="249" text-anchor="middle">1</text>
+                  <text id="svgB2" class="bias-label" x="340" y="290" text-anchor="middle">b₂ = −1.5</text>
+                </g>
+
+                <!-- 輸出節點 y（可點擊選取） -->
+                <g id="nodeYGroup" class="svg-neuron-btn" data-neuron="y" tabindex="0" role="button" aria-label="選取輸出神經元 y">
+                  <circle class="node-glow output-glow" cx="580" cy="165" r="48" />
+                  <circle id="xorOutputCircle" class="output-node" cx="580" cy="165" r="40" />
+                  <text class="neuron-tag" x="580" y="153" text-anchor="middle">輸出 y</text>
+                  <text id="svgY" class="neuron-val" x="580" y="180" text-anchor="middle">0</text>
+                  <text id="svgBY" class="bias-label" x="580" y="225" text-anchor="middle">b_y = −0.5</text>
+                </g>
+              </svg>
+
+              <div class="legend">
+                <span><i class="legend-dot cyan"></i>輸入層 (x₁, x₂)</span>
+                <span><i class="legend-dot violet"></i>隱藏層 (h₁, h₂)</span>
+                <span><i class="legend-dot pink"></i>輸出層 (y)</span>
+                <span><i class="legend-line pos"></i>正權重</span>
+                <span><i class="legend-line neg"></i>負權重</span>
+              </div>
+            </div>
+
+            <!-- 即時公式計算卡 -->
+            <div class="card math-card" aria-live="polite">
+              <div class="card-heading">
+                <h3>把數字代入兩層公式</h3>
+                <span class="pill muted">即時前向運算</span>
+              </div>
+
+              <div class="math-steps">
+                <div id="mathBlockH1" class="math-step active">
+                  <div class="math-step-title">隱藏神經元 h₁</div>
+                  <div id="mathFormulaH1" class="math-formula">z₁ = 1.0×1 + 1.0×1 + (−0.5) = 1.5 → H(1.5) = <strong>1</strong></div>
                 </div>
-                <!-- 圖例說明（横向佈局） -->
-                <div class="legend-bar">
-                    <div class="legend-item">
-                        <span class="legend-dot input"></span>
-                        <span>輸入層</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-dot hidden"></span>
-                        <span>隱藏層</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-dot output"></span>
-                        <span>輸出層</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-line positive"></span>
-                        <span>正權重</span>
-                    </div>
-                    <div class="legend-item">
-                        <span class="legend-line negative"></span>
-                        <span>負權重</span>
-                    </div>
+                <div id="mathBlockH2" class="math-step">
+                  <div class="math-step-title">隱藏神經元 h₂</div>
+                  <div id="mathFormulaH2" class="math-formula">z₂ = −1.0×1 + (−1.0)×1 + 1.5 = −0.5 → H(−0.5) = <strong>0</strong></div>
                 </div>
-            </section>
-
-            <!-- 右側：控制面板與資訊顯示 -->
-            <aside class="control-section">
-                <!-- 網路設定 -->
-                <div class="card control-panel">
-                    <h3>⚙️ 網路結構</h3>
-
-                    <!-- 隱藏層節點數 -->
-                    <div class="slider-container">
-                        <label for="hiddenSlider">
-                            <span class="label-text">隱藏層節點數</span>
-                            <span class="k-value" id="hiddenValue">4</span>
-                        </label>
-                        <input type="range" id="hiddenSlider" min="2" max="6" value="4" step="1">
-                        <div class="slider-labels">
-                            <span>2</span>
-                            <span>6</span>
-                        </div>
-                    </div>
-
-                    <div class="button-group">
-                        <button id="forwardBtn" class="btn-primary">▶️ 前向傳播</button>
-                        <button id="inputBtn" class="btn-reset">🎲 更換輸入</button>
-                        <button id="resetBtn" class="btn-reset">🔄 重置參數</button>
-                    </div>
-                    <p class="demo-note">此圖是 3 個輸入、1 個隱藏層、2 個輸出的<strong>未訓練示意網路</strong>。更換輸入、重置參數或調整節點數後，再按「前向傳播」觀察結果；重複計算不會更新參數，也不代表已學會 XOR。</p>
+                <div id="mathBlockY" class="math-step">
+                  <div class="math-step-title">輸出神經元 y（結合 h₁ 與 h₂）</div>
+                  <div id="mathFormulaY" class="math-formula">z_y = 1.0×1 + 1.0×0 + (−1.5) = −0.5 → H(−0.5) = <strong>0</strong></div>
                 </div>
+              </div>
 
-                <!-- 節點資訊 -->
-                <div class="card value-panel">
-                    <h3>📊 節點資訊</h3>
-                    <div id="nodeInfo" class="node-info">
-                        <p class="info-hint">點擊任意節點查看詳細資訊</p>
-                    </div>
-                </div>
+              <div class="result-row">
+                <span id="decisionText">目前預測值 ŷ = 0（目標 XOR = 0）</span>
+                <strong id="resultBadge" class="result-badge off">0 · 未啟動</strong>
+              </div>
+            </div>
+          </div>
 
-                <!-- 計算公式 -->
-                <div class="card formula-panel">
-                    <h3>📐 神經元計算</h3>
-                    <div class="formula-content">
-                        <div class="formula-label">加權和：</div>
-                        <div class="formula">z = Σ(wᵢ × aᵢ) + b</div>
-                    </div>
-                    <div class="formula-content formula-full">
-                        <div class="formula-label">激活輸出：</div>
-                        <div class="formula formula-small">a = σ(z) = 1/(1+e⁻ᶻ)</div>
-                    </div>
-                    <div class="usage-info">
-                        <span class="usage-label">使用激活函數：</span>
-                        <span class="usage-value">Sigmoid</span>
-                    </div>
-                    <p class="formula-note">第一個隱藏層的 aᵢ 就是輸入 xᵢ；之後的 aᵢ 是前一層神經元的輸出。</p>
-                </div>
+          <!-- 右側：實驗控制台 -->
+          <aside class="card controls" aria-label="XOR 多層感知器控制台">
+            <div class="card-heading">
+              <h3>實驗控制台</h3>
+              <span class="pill">可操作</span>
+            </div>
 
-    </aside>
-    </main>
+            <label class="field-label" for="xorPreset">邏輯任務與參數預設</label>
+            <select id="xorPreset">
+              <option value="xor-standard">XOR（OR + AND：扣掉同時為 1）</option>
+              <option value="xor-or-nand">XOR（另一解：OR + NAND → AND）</option>
+              <option value="xor-xnor">XNOR（反互斥或：同號為 1）</option>
+              <option value="xor-challenge">XOR 待調參數（練習讓 h₂ 學會 AND）</option>
+            </select>
+            <p id="presetHint" class="control-hint">h₁ 負責 OR、h₂ 負責 AND，輸出層 y 用負權重 v₂ 扣掉 (1, 1)。</p>
 
-    <!-- 下方：教學說明區 -->
-    <section class="info-section">
+            <label class="field-label" for="activationMode">激活函數</label>
+            <select id="activationMode">
+              <option value="step">階梯函數 H(z)｜z ≥ 0 → 1（邊界銳利）</option>
+              <option value="sigmoid">Sigmoid σ(z)｜平滑機率 0~1（可微）</option>
+            </select>
+            <p id="activationHint" class="control-hint">階梯函數延續上一課設定；切換 Sigmoid 時將自動套用對應尺度權重。</p>
+
+            <div class="control-divider"></div>
+            <h4>選擇輸入</h4>
+            <div class="toggle-grid">
+              <button type="button" id="input1" class="toggle on" aria-pressed="true">x₁ <strong>1</strong></button>
+              <button type="button" id="input2" class="toggle on" aria-pressed="true">x₂ <strong>1</strong></button>
+            </div>
+            <p class="control-hint">點擊按鈕或下方真值表列、座標點，切換 0 與 1。</p>
+
+            <div class="control-divider"></div>
+            <h4>調整神經元參數（也可直接點左側網路圖）</h4>
+            <div class="neuron-tabs" role="tablist" aria-label="選擇要調整的神經元">
+              <button type="button" class="neuron-tab active" data-neuron="h1" role="tab" aria-selected="true">隱藏 h₁</button>
+              <button type="button" class="neuron-tab" data-neuron="h2" role="tab" aria-selected="false">隱藏 h₂</button>
+              <button type="button" class="neuron-tab" data-neuron="y" role="tab" aria-selected="false">輸出 y</button>
+            </div>
+            <p id="editorRoleHint" class="control-hint">目前編輯：隱藏神經元 h₁（控制第一條決策直線）</p>
+
+            <div class="slider-row">
+              <label for="paramW1"><span id="paramW1Label">權重 w₁₁ (x₁ → h₁)</span><output id="paramW1Value">1.0</output></label>
+              <input id="paramW1" type="range" min="-10" max="10" step="0.5" value="1">
+            </div>
+            <div class="slider-row">
+              <label for="paramW2"><span id="paramW2Label">權重 w₂₁ (x₂ → h₁)</span><output id="paramW2Value">1.0</output></label>
+              <input id="paramW2" type="range" min="-10" max="10" step="0.5" value="1">
+            </div>
+            <div class="slider-row">
+              <label for="paramB"><span id="paramBLabel">偏差值 b₁</span><output id="paramBValue">−0.5</output></label>
+              <input id="paramB" type="range" min="-10" max="10" step="0.5" value="-0.5">
+            </div>
+
+            <button type="button" id="resetXorBtn" class="secondary-button">重設此預設參數</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 真值表與決策邊界座標圖 -->
+      <section id="analysis" class="analysis-grid" aria-label="XOR 真值表與決策邊界座標圖">
+        <div class="card truth-card">
+          <div class="card-heading">
+            <h3>四種輸入，答對幾題？</h3>
+            <span id="accuracy" class="pill">4 / 4 正確</span>
+          </div>
+          <p class="card-intro">點擊任一列送進上方實驗面板。可同時看見隱藏層 h₁、h₂ 如何幫輸出層把關。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>x₁</th>
+                  <th>x₂</th>
+                  <th>h₁</th>
+                  <th>h₂</th>
+                  <th>目標</th>
+                  <th>預測 ŷ</th>
+                  <th>結果</th>
+                </tr>
+              </thead>
+              <tbody id="truthBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card boundary-card">
+          <div class="card-heading">
+            <h3>看見決策邊界（座標圖）</h3>
+            <div class="space-tabs" role="tablist" aria-label="座標圖空間視角">
+              <button type="button" id="spaceInputBtn" class="space-tab active" data-space="input" role="tab" aria-selected="true">輸入空間 (x₁, x₂)</button>
+              <button type="button" id="spaceHiddenBtn" class="space-tab" data-space="hidden" role="tab" aria-selected="false">隱藏空間 (h₁, h₂)</button>
+            </div>
+          </div>
+
+          <p id="boundaryPlotCaption" class="card-intro">著色區代表模型輸出為 1 的區域；虛線顯示 h₁ 與 h₂ 的兩條直線邊界。可直接點擊座標點。</p>
+
+          <div class="plot-toolbar">
+            <label id="hiddenLinesToggleWrap" class="checkbox-label">
+              <input type="checkbox" id="toggleHiddenLines" checked>
+              <span>疊加顯示 h₁ / h₂ 直線邊界</span>
+            </label>
+            <div class="plot-legend-inline">
+              <span><i class="dot-sample one"></i>輸出 1</span>
+              <span><i class="dot-sample zero"></i>輸出 0</span>
+              <span><i class="dot-sample selected"></i>目前選取</span>
+            </div>
+          </div>
+
+          <div class="plot-canvas-wrap">
+            <canvas id="boundaryCanvas" width="460" height="310" role="img" aria-label="多層感知器在二維座標上的決策邊界與四筆 XOR 資料點"></canvas>
+          </div>
+          <p id="boundaryReadout" class="fine-print" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- 第二個互動面板：保留自由調整隱藏層結構與前向傳播動畫 -->
+      <section id="forward-lab" class="forward-lab-section" aria-labelledby="forward-lab-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">EXTENDED EXPLORATION</span>
+            <h2 id="forward-lab-title">進階探索：自訂隱藏層節點數與前向傳播</h2>
+          </div>
+          <p>將架構擴展到更多節點，觀察訊號逐層傳遞與隨機權重計算細節。</p>
+        </div>
+
+        <div class="main-content">
+          <!-- 左側：通用 MLP Canvas 視覺化 -->
+          <div class="visualization-section">
+            <div class="canvas-container">
+              <canvas id="networkCanvas" width="700" height="380" role="img" aria-label="三個輸入節點、可調整的隱藏層與兩個輸出節點組成的多層感知器示意圖"></canvas>
+              <div class="canvas-hint">👆 點擊節點查看數值與計算過程</div>
+            </div>
+            <div class="legend-bar">
+              <div class="legend-item"><span class="legend-dot input"></span><span>輸入層</span></div>
+              <div class="legend-item"><span class="legend-dot hidden"></span><span>隱藏層</span></div>
+              <div class="legend-item"><span class="legend-dot output"></span><span>輸出層</span></div>
+              <div class="legend-item"><span class="legend-line positive"></span><span>正權重</span></div>
+              <div class="legend-item"><span class="legend-line negative"></span><span>負權重</span></div>
+            </div>
+          </div>
+
+          <!-- 右側：通用結構控制 -->
+          <aside class="control-section">
+            <div class="card control-panel">
+              <h3>⚙️ 網路結構</h3>
+              <div class="slider-container">
+                <label for="hiddenSlider">
+                  <span class="label-text">隱藏層節點數</span>
+                  <span class="k-value" id="hiddenValue">4</span>
+                </label>
+                <input type="range" id="hiddenSlider" min="2" max="6" value="4" step="1">
+                <div class="slider-labels"><span>2</span><span>6</span></div>
+              </div>
+              <div class="button-group">
+                <button type="button" id="forwardBtn" class="btn-primary">▶️ 前向傳播</button>
+                <button type="button" id="inputBtn" class="btn-reset">🎲 更換輸入</button>
+                <button type="button" id="resetBtn" class="btn-reset">🔄 重置參數</button>
+              </div>
+              <p class="demo-note">此圖為 3 輸入、1 隱藏層、2 輸出的<strong>隨機參數網路</strong>，用來觀察前向傳播動畫與任意層寬的連線方式。</p>
+            </div>
+
+            <div class="card value-panel">
+              <h3>📊 節點資訊</h3>
+              <div id="nodeInfo" class="node-info">
+                <p class="info-hint">點擊任意節點查看詳細資訊</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 下方：觀念整理與下一課 -->
+      <section id="next" class="next-section" aria-labelledby="next-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">KEY TAKEAWAYS</span>
+            <h2 id="next-title">從 XOR 看見多層神經網路的核心威力</h2>
+          </div>
+        </div>
         <div class="info-grid">
-            <!-- 什麼是 MLP -->
-            <div class="card info-card">
-                <h3>🧠 什麼是多層感知器？</h3>
-                <p>多層感知器 (MLP) 是一種<strong>前饋神經網路</strong>，由多個神經元層組成。</p>
-                <p>本頁的資料依序經過輸入層、單一隱藏層與輸出層；每條連線都有權重，隱藏與輸出節點各有偏差值。</p>
-            </div>
-
-            <!-- 網路結構 -->
-            <div class="card compare-card">
-                <h3>🏗️ 網路結構</h3>
-                <ul class="compare-list">
-                    <li><strong>輸入層</strong>：接收原始特徵資料</li>
-                    <li><strong>隱藏層</strong>：學習特徵的非線性組合</li>
-                    <li><strong>輸出層</strong>：產生最終預測結果</li>
-                </ul>
-            </div>
-
-            <!-- 前向傳播 -->
-            <div class="card gradient-card">
-                <h3>➡️ 前向傳播</h3>
-                <p>本頁每個隱藏與輸出神經元都接收前一層的<strong>所有</strong>輸出，先算 z = Σ(wᵢaᵢ) + b，再算 a = Sigmoid(z)。</p>
-                <p>輸入層只傳遞數值，不執行這項計算；按下按鈕可依序觀察兩次轉換。</p>
-            </div>
-
-            <!-- 學習建議 -->
-            <div class="card tips-card">
-                <h3>💡 學習建議</h3>
-                <ul class="tips-list">
-                    <li><strong>調整節點數</strong>：觀察網路結構變化</li>
-                    <li><strong>執行前向傳播</strong>：同一組輸入、權重與偏差值會得到相同輸出</li>
-                    <li><strong>點擊節點</strong>：查看計算細節</li>
-                </ul>
-            </div>
-        </div>
-        <section class="card xor-lesson" aria-labelledby="xor-title">
-            <h3 id="xor-title">🧩 為什麼 MLP 能處理 XOR？</h3>
-            <p>在<a href="../Perceptron/index.html">單一感知器</a>中，XOR 的兩個正例位於對角線兩端，一條直線無法把它們與另外兩點分開。加入隱藏層後，可以先辨識兩個較簡單的條件，再把條件組合起來。</p>
-            <figure class="xor-diagram-wrap">
-                <svg class="xor-diagram" viewBox="0 0 900 320" role="img" aria-labelledby="xor-diagram-title xor-diagram-desc">
-                    <title id="xor-diagram-title">能表示 XOR 的兩輸入、兩隱藏神經元、一輸出神經元網路</title>
-                    <desc id="xor-diagram-desc">輸入 x1 與 x2 分別連到兩個隱藏神經元。h1 判斷 OR，h2 判斷 NAND；兩者再連到輸出神經元，組合成 XOR。</desc>
-                    <defs><marker id="xor-arrowhead" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7584af"/></marker></defs>
-                    <text class="xor-layer-label" x="145" y="35" text-anchor="middle">輸入層</text>
-                    <text class="xor-layer-label" x="450" y="35" text-anchor="middle">隱藏層</text>
-                    <text class="xor-layer-label" x="755" y="35" text-anchor="middle">輸出層</text>
-                    <g class="xor-wires" marker-end="url(#xor-arrowhead)">
-                        <line x1="179" y1="105" x2="406" y2="105"/><line x1="176" y1="115" x2="409" y2="216"/>
-                        <line x1="176" y1="216" x2="409" y2="115"/><line x1="179" y1="225" x2="406" y2="225"/>
-                        <line x1="489" y1="116" x2="711" y2="161"/><line x1="489" y1="214" x2="711" y2="169"/>
-                    </g>
-                    <circle class="xor-node xor-input" cx="145" cy="105" r="34"/><circle class="xor-node xor-input" cx="145" cy="225" r="34"/>
-                    <circle class="xor-node xor-hidden-node" cx="450" cy="105" r="39"/><circle class="xor-node xor-hidden-node" cx="450" cy="225" r="39"/>
-                    <circle class="xor-node xor-output" cx="755" cy="165" r="44"/>
-                    <text class="xor-node-text" x="145" y="112" text-anchor="middle">x₁</text><text class="xor-node-text" x="145" y="232" text-anchor="middle">x₂</text>
-                    <text class="xor-node-text" x="450" y="112" text-anchor="middle">h₁</text><text class="xor-node-text" x="450" y="232" text-anchor="middle">h₂</text>
-                    <text class="xor-node-text" x="755" y="172" text-anchor="middle">y</text>
-                    <text class="xor-node-caption" x="450" y="166" text-anchor="middle">OR：至少一個為 1</text>
-                    <text class="xor-node-caption" x="450" y="287" text-anchor="middle">NAND：不是兩個都為 1</text>
-                    <text class="xor-node-caption" x="755" y="231" text-anchor="middle">AND 組合 → XOR</text>
-                </svg>
-                <figcaption>兩個輸入都送到兩個隱藏神經元；輸出神經元結合 h₁ 與 h₂。圖中省略各連線權重與偏差值。</figcaption>
-            </figure>
-            <div class="xor-table-wrap"><table class="xor-table"><caption>XOR = (x₁ OR x₂) AND (x₁ NAND x₂)</caption><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">至少一個為 1</th><th scope="col">不是兩個都為 1</th><th scope="col">XOR 輸出</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
-            <p>這是理解網路結構的邏輯示意。使用階梯函數時，可精確得到上表的 0 或 1；若使用本頁畫布的 Sigmoid，神經元輸出的是接近 0 或 1 的連續數值。兩者都需要<strong>非線性激活</strong>，才能讓多層網路形成非直線的判斷邊界。</p>
-            <details class="xor-details"><summary>查看一組可計算的階梯函數參數</summary><p>沿用感知器頁面的 H(z)：z ≥ 0 時輸出 1，否則輸出 0。令 h₁ = H(x₁ + x₂ − 0.5)，其權重為 (1, 1)、偏差為 −0.5，可算出 OR；令 h₂ = H(−x₁ − x₂ + 1.5)，其權重為 (−1, −1)、偏差為 1.5，可算出 NAND。輸出 y = H(h₁ + h₂ − 1.5)，權重為 (1, 1)、偏差為 −1.5，將兩個條件做 AND。四種輸入 (0,0)、(0,1)、(1,0)、(1,1) 的 y 依序為 <strong>0、1、1、0</strong>，正是 XOR。這組參數用來證明網路能表示 XOR；階梯函數無法直接用一般反向傳播的梯度來訓練，上方畫布仍使用 Sigmoid 與隨機參數。</p></details>
-        </section>
-        <div class="card next-lesson">
-            <h3>接下來：網路如何學習？</h3>
-            <p>前向傳播只負責算出預測。要讓 MLP 學會任務，還需要比較預測與目標的差距，再利用反向傳播調整各層權重；上一課的感知器更新規則不能直接套到這個多層 Sigmoid 網路。</p>
+          <article class="card info-card">
+            <span class="info-number">01</span>
+            <h3>兩條直線的組合</h3>
+            <p>隱藏層每個神經元各自決定一條直線半平面；輸出層把它們做交集或聯集，就能圍出非線性區域。</p>
+          </article>
+          <article class="card info-card">
+            <span class="info-number">02</span>
+            <h3>特徵空間的折疊</h3>
+            <p>切換上方座標圖到「隱藏空間 (h₁, h₂)」，可以看到原本交叉對角的點被重新映射到能用一條直線分開的位置。</p>
+          </article>
+          <article class="card info-card">
+            <span class="info-number">03</span>
+            <h3>下一步：自動學習權重</h3>
+            <p>我們剛剛是手動填入參數；實務上會搭配 Sigmoid 等可微激活函數與<strong>反向傳播</strong>，讓模型自己找出這組權重。</p>
             <a href="../Backprop/index.html">繼續學習反向傳播 →</a>
+          </article>
         </div>
-    </section>
+      </section>
+    </main>
 
     <!-- 頁尾 -->
     <footer class="footer">
-        <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-        <a href="../index.html" class="back-home">🏠 返回主畫面</a>
+      <span>🎓 高雄市立楠梓高中互動式機器學習教學平台｜多層感知器 (MLP)</span>
+      <div class="footer-links">
+        <a href="../Perceptron/index.html">← 上一課：感知器</a>
+        <a href="../index.html">返回課程首頁</a>
+      </div>
     </footer>
-    </div>
-
-    <script src="script.js"></script>
+  </div>
 </body>
 
 </html>

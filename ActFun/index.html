@@ -20,6 +20,50 @@
             <p class="subtitle">互動式深度學習基礎教學</p>
         </header>
 
+        <section class="card activation-demo" aria-labelledby="activation-demo-title">
+            <h2 id="activation-demo-title">三個隱藏層：有無激活的比較</h2>
+            <p>輸入 x 依序通過三個隱藏層，再到輸出層。每個隱藏層有一個神經元，先用 <strong>y = xw + b</strong> 算出激活前的值 z，再決定把 z 直接傳下去，或先用 ReLU 得到 h。兩種模式使用相同的權重和偏差。</p>
+            <ol class="demo-layer-formulas">
+                <li>隱藏層 1（w = 1，b = 1）：z₁ = x × 1 + 1 → h₁</li>
+                <li>隱藏層 2（w = −2，b = 3）：z₂ = h₁ × (−2) + 3 → h₂</li>
+                <li>隱藏層 3（w = 1，b = −1）：z₃ = h₂ × 1 − 1 → h₃</li>
+            </ol>
+            <p>輸出層直接讀出第三個隱藏層的結果，y = h₃ × 1 + 0。</p>
+            <div class="activation-demo-grid">
+                <figure>
+                    <canvas id="activationDemoCanvas" width="480" height="280" role="img" aria-label="比較指定隱藏層在有無 ReLU 時的輸出"></canvas>
+                    <figcaption><span class="demo-reference">灰色虛線</span>是直接傳遞的結果，<span class="demo-current">青色實線</span>是目前設定的結果。</figcaption>
+                </figure>
+                <div class="activation-demo-controls">
+                    <label for="demoActivation">三個隱藏層的設定</label>
+                    <select id="demoActivation" class="func-select">
+                        <option value="identity">三層都直接傳遞（h = z）</option>
+                        <option value="relu" selected>三層都用 ReLU（h = max(0, z)）</option>
+                    </select>
+                    <label for="demoLayer">圖上顯示的隱藏層</label>
+                    <select id="demoLayer" class="func-select">
+                        <option value="0">隱藏層 1 · h₁</option>
+                        <option value="1">隱藏層 2 · h₂</option>
+                        <option value="2" selected>隱藏層 3 · h₃（同最終輸出）</option>
+                    </select>
+                    <label for="demoInput">輸入 x <output id="demoInputValue" for="demoInput">−2</output></label>
+                    <input id="demoInput" type="range" min="-3" max="2" step="0.1" value="-2">
+                    <p class="formula" id="demoCalculation" aria-live="polite"></p>
+                    <p id="demoExplanation"></p>
+                </div>
+            </div>
+            <p><strong class="demo-reference">三層都沒有激活</strong>時，每層把算出的 z 直接當作輸出 h。下面各式先寫出該層收到的輸入，再代入並化簡為原始輸入 x 的算式。</p>
+            <ol class="demo-layer-formulas">
+                <li>隱藏層 1 接收 x：h₁ = z₁ = x × 1 + 1 = x + 1</li>
+                <li>隱藏層 2 接收 h₁：h₂ = z₂ = h₁ × (−2) + 3 = (x + 1) × (−2) + 3 = 1 − 2x</li>
+                <li>隱藏層 3 接收 h₂：h₃ = z₃ = h₂ × 1 − 1 = (1 − 2x) × 1 − 1 = −2x</li>
+            </ol>
+            <p>輸出層得到 y = h₃ × 1 + 0 = −2x。每一層對原始輸入 x 的圖形都是<strong class="demo-reference">直線</strong>。這種乘上權重再加偏差的運算叫做<strong class="demo-reference">仿射變換</strong>，疊加多層仍能合併成一次仿射變換。</p>
+            <p><strong class="demo-current">三層都用 ReLU</strong> 時，逐層得到 h₁ = ReLU(x + 1)、h₂ = ReLU(−2h₁ + 3)、h₃ = ReLU(h₂ − 1)。當 x ≤ −1，第一層固定輸出 0，因此最終輸出固定為 2。越過 <strong class="demo-bend">x = −1</strong> 後，第二層的負權重讓最終輸出開始下降。到了 <strong class="demo-bend">x = 0</strong>，第三層把輸出截在 0，圖形再次變成水平。</p>
+            <p class="demo-takeaway"><strong>加入激活函數，讓神經網路從線性變成非線性</strong></p>
+            <p>單一<a href="../Perceptron/index.html">感知器</a>的階梯輸出也具備非線性，但它仍只沿著一條直線分開兩類。<a href="../MLP/index.html">多層感知器</a>能把多個隱藏神經元的非線性輸出組合起來，表示像 XOR 這樣無法用單一直線分開的分類。</p>
+        </section>
+
         <!-- 主要內容區 -->
         <main class="main-content">
             <!-- 左側：視覺化區域 -->
