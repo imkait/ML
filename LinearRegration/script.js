@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initStatusGrid();     // 根據 degree 初始化狀態面板格位
 
     generateRandomData();
+    updateStatusPanel();
     render();
 });
 
@@ -107,13 +108,9 @@ function initControls() {
     // Degree 下拉選單
     const degreeSelect = document.getElementById('polyDegree');
     degreeSelect.addEventListener('change', (e) => {
-        const newDegree = parseInt(e.target.value);
-        if (newDegree !== state.degree) {
-            state.degree = newDegree;
-            resetTraining(); // 切換模型複雜度應重置訓練
-            updateWeightsArray();
-            initStatusGrid();
-        }
+        state.degree = Number(e.target.value);
+        state.predictionPoint = null;
+        resetTraining();
     });
 
     // 按鈕
@@ -197,15 +194,8 @@ function initStatusGrid() {
 
     let weightsHtml = '';
 
-    for (let i = state.degree; i >= 0; i--) {
-        // 顯示 w_i 
-        // 為了讓使用者容易理解，我們標示對應的項次
-        // w0 -> Bias
-        // w1 -> x
-        // w2 -> x^2
-        let label = `w<sub>${i}</sub> (x<sup>${i}</sup>)`;
-        if (i === 0) label = `w<sub>0</sub> (Bias)`;
-        if (i === 1) label = `w<sub>1</sub> (x)`;
+    for (let i = state.weights.length - 1; i >= 0; i--) {
+        const label = `w<sub>${i}</sub> (${termLabel(i) || 'Bias'})`;
 
         weightsHtml += `
             <div class="status-item">
@@ -238,6 +228,7 @@ function setMode(newMode) {
 function resetTraining() {
     stopTraining();
     resetTrainingVars();
+    initStatusGrid();
     render();
     updateStatusPanel();
 }
@@ -252,12 +243,20 @@ function resetTrainingVars() {
 /**
  * 預測函數 y = f(x)
  */
+function features(x) {
+    return Array.from({ length: state.degree + 1 }, (_, i) => x ** i);
+}
+
+function weightedSum(weights, inputs) {
+    return weights.reduce((sum, w, i) => sum + w * inputs[i], 0);
+}
+
 function predict(x) {
-    let y = 0;
-    for (let i = 0; i < state.weights.length; i++) {
-        y += state.weights[i] * Math.pow(x, i);
-    }
-    return y;
+    return weightedSum(state.weights, features(x));
+}
+
+function termLabel(i) {
+    return ['', 'x', 'x²', 'x³'][i];
 }
 
 function generateRandomData() {
@@ -308,11 +307,7 @@ function generateRandomData() {
     for (let i = 0; i < numPoints; i++) {
         const x = Math.random();
 
-        // 計算 True y
-        let y = 0;
-        for (let d = 0; d < trueWeights.length; d++) {
-            y += trueWeights[d] * Math.pow(x, d);
-        }
+        let y = weightedSum(trueWeights, features(x));
 
         // 加入雜訊 (使用 state.noiseLevel)
         const noise = (Math.random() * 2 - 1) * state.noiseLevel;
@@ -389,27 +384,10 @@ function trainStep() {
     let gradients = new Array(state.weights.length).fill(0);
 
     state.points.forEach(p => {
-        const x = p.x;
-        const y = p.y;
-
-        // Prediction
-        const guess = predict(x);
-        const error = y - guess; // (y - y_hat)
-
-        // Gradient for MSE = (1/n) * sum( (y - y_hat)^2 )
-        // d(Loss)/dw_i = (2/n) * sum( (y - y_hat) * (-x^i) )
-        //              = (-2/n) * sum( error * x^i )
-
-        // Update rule: w_i = w_i - lr * gradient
-        //                  = w_i - lr * (-2/n * sum...)
-        //                  = w_i + lr * (2/n) * sum( error * x^i )
-
-        // 這裡省略常數 2，因為可以被 learning rate 吸收
-
-        for (let i = 0; i < state.weights.length; i++) {
-            // gradient contribution from this point
-            // term = error * x^i
-            gradients[i] += error * Math.pow(x, i);
+        const inputs = features(p.x);
+        const error = p.y - weightedSum(state.weights, inputs);
+        for (let i = 0; i < inputs.length; i++) {
+            gradients[i] += error * inputs[i];
         }
     });
 
@@ -652,7 +630,7 @@ function updateStatusPanel() {
     document.getElementById('stepValue').textContent = state.step;
 
     // update weights
-    for (let i = 0; i <= state.degree; i++) {
+    for (let i = 0; i < state.weights.length; i++) {
         const el = document.getElementById(`wValue${i}`);
         if (el) {
             el.textContent = state.weights[i].toFixed(4);
@@ -675,22 +653,11 @@ function updateEquationDisplay() {
     const terms = [];
 
     // 從高次項到低次項排列（更易讀）
-    for (let i = state.degree; i >= 0; i--) {
+    for (let i = state.weights.length - 1; i >= 0; i--) {
         const w = state.weights[i];
         const absW = Math.abs(w).toFixed(3);
 
-        let term = '';
-
-        if (i === 0) {
-            // 常數項
-            term = absW;
-        } else if (i === 1) {
-            // x 項
-            term = `${absW}x`;
-        } else {
-            // x^n 項
-            term = `${absW}x\u00B2`.replace('²', superscriptNum(i));
-        }
+        let term = absW + termLabel(i);
 
         // 處理符號
         if (terms.length === 0) {
@@ -706,12 +673,4 @@ function updateEquationDisplay() {
 
     equation += terms.join('');
     equationEl.textContent = equation;
-}
-
-/**
- * 將數字轉換為上標字元
- */
-function superscriptNum(n) {
-    const superscripts = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
-    return String(n).split('').map(d => superscripts[parseInt(d)]).join('');
 }

@@ -141,3 +141,6 @@ body {
 @media (max-width: 1024px) { .main-content { grid-template-columns: 1fr; } .control-section { display: grid; grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 768px) { .container { padding: 1rem; } .header h1 { font-size: 1.75rem; } .control-section { grid-template-columns: 1fr; } .info-grid { grid-template-columns: 1fr; } .animation-controls { flex-wrap: wrap; } }
 @media (max-width: 480px) { .header h1 { font-size: 1.5rem; } .button-group { flex-direction: column; } }
+
+.lesson-video-section { margin-top: 2rem; }
+.lesson-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 1rem 0; border: 0; }

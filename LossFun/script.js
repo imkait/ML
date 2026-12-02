@@ -66,44 +66,14 @@ const LOSS_FUNCTIONS = {
         yHatRange: [0.01, 0.99],
         lossRange: [0, 5],
     },
-    huber: {
-        name: 'Huber Loss',
-        formula: 'L = ½(y-ŷ)² if |y-ŷ|≤δ, else δ|y-ŷ|-½δ²',
-        formulaFull: 'L = (1/n) Σᵢ Lδ(yᵢ, ŷᵢ)',
-        usage: '迴歸（對異常值穩健）',
-        hasParam: true,
-        paramName: 'δ',
-        func: (y, yHat, delta = 1) => {
-            const diff = Math.abs(y - yHat);
-            if (diff <= delta) {
-                return 0.5 * Math.pow(diff, 2);
-            } else {
-                return delta * diff - 0.5 * Math.pow(delta, 2);
-            }
-        },
-        yRange: [-2, 2],
-        lossRange: [0, 4],
-    },
-    hinge: {
-        name: 'Hinge Loss',
-        formula: 'L = max(0, 1 - y·ŷ)',
-        formulaFull: 'L = (1/n) Σᵢ max(0, 1 - yᵢ·ŷᵢ)',
-        usage: 'SVM 分類（y ∈ {-1, 1}）',
-        func: (y, yHat) => {
-            // For SVM, y should be -1 or 1
-            return Math.max(0, 1 - y * yHat);
-        },
-        yRange: [-1, 1],
-        yOptions: [-1, 1],
-        lossRange: [0, 4],
-    },
+
 };
 
 // 狀態管理
 let state = {
     currentFunc: 'mse',
     y: 1,
-    delta: 1,
+    prediction: 0,
     mouseX: null,
     mouseY: null,
     canvas: null,
@@ -135,16 +105,13 @@ function initCanvas() {
     state.canvas.height = rect.height * dpr;
     state.ctx.scale(dpr, dpr);
 
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
-
     // 儲存實際繪圖尺寸
     CONFIG.CANVAS_WIDTH = rect.width;
     CONFIG.CANVAS_HEIGHT = rect.height;
 
     // 滑鼠事件
     state.canvas.addEventListener('mousemove', handleMouseMove);
-    state.canvas.addEventListener('mouseleave', handleMouseLeave);
+
 }
 
 /**
@@ -154,15 +121,18 @@ function initControls() {
     const funcSelect = document.getElementById('funcSelect');
     const ySlider = document.getElementById('ySlider');
     const yValue = document.getElementById('yValue');
-    const deltaSlider = document.getElementById('deltaSlider');
-    const deltaValue = document.getElementById('deltaValue');
     const resetBtn = document.getElementById('resetBtn');
+
+    const predictionSlider = document.getElementById('predictionSlider');
+    predictionSlider.addEventListener('input', () => {
+        state.prediction = Number(predictionSlider.value);
+        render();
+    });
 
     // 函數選擇
     funcSelect.addEventListener('change', (e) => {
         state.currentFunc = e.target.value;
         updateYSliderRange();
-        updateDeltaVisibility();
         updateFunctionInfo();
         render();
     });
@@ -175,28 +145,18 @@ function initControls() {
         render();
     });
 
-    // delta 滑桿
-    deltaSlider.addEventListener('input', (e) => {
-        state.delta = parseFloat(e.target.value);
-        deltaValue.textContent = state.delta.toFixed(2);
-        render();
-    });
-
     // 重置按鈕
     resetBtn.addEventListener('click', () => {
         state.y = 1;
-        state.delta = 1;
+        state.prediction = state.currentFunc === 'bce' ? 0.5 : 0;
         ySlider.value = 1;
         yValue.textContent = '1.00';
-        deltaSlider.value = 1;
-        deltaValue.textContent = '1.00';
         document.getElementById('displayY').textContent = '1.00';
         render();
     });
 
     // 初始化
     updateYSliderRange();
-    updateDeltaVisibility();
 }
 
 /**
@@ -208,14 +168,11 @@ function updateYSliderRange() {
     const yValue = document.getElementById('yValue');
     const sliderLabels = ySlider.parentElement.querySelector('.slider-labels');
 
-    if (funcDef.yOptions) {
-        // Hinge Loss: y 只能是 -1 或 1
-        ySlider.min = -1;
-        ySlider.max = 1;
-        ySlider.step = 2;
-        state.y = 1;
-        ySlider.value = 1;
-        sliderLabels.innerHTML = '<span>-1</span><span>1</span>';
+    if (state.currentFunc === 'bce') {
+        ySlider.min = 0; ySlider.max = 1; ySlider.step = 1;
+        state.y = Math.round(Math.max(0, Math.min(1, state.y)));
+        ySlider.value = state.y;
+        sliderLabels.innerHTML = '<span>0</span><span>1</span>';
     } else if (funcDef.yRange) {
         ySlider.min = funcDef.yRange[0];
         ySlider.max = funcDef.yRange[1];
@@ -231,20 +188,6 @@ function updateYSliderRange() {
 
     yValue.textContent = state.y.toFixed(2);
     document.getElementById('displayY').textContent = state.y.toFixed(2);
-}
-
-/**
- * 更新 delta 參數可見性
- */
-function updateDeltaVisibility() {
-    const funcDef = LOSS_FUNCTIONS[state.currentFunc];
-    const deltaContainer = document.getElementById('deltaContainer');
-
-    if (funcDef.hasParam) {
-        deltaContainer.classList.remove('hidden');
-    } else {
-        deltaContainer.classList.add('hidden');
-    }
 }
 
 /**
@@ -303,19 +246,8 @@ function screenToMath(screenX, screenY) {
  */
 function handleMouseMove(event) {
     const rect = state.canvas.getBoundingClientRect();
-    state.mouseX = event.clientX - rect.left;
-    state.mouseY = event.clientY - rect.top;
-
-    updateValueDisplay();
-    render();
-}
-
-/**
- * 處理滑鼠離開
- */
-function handleMouseLeave() {
-    state.mouseX = null;
-    state.mouseY = null;
+    const position = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    state.prediction = Number((CONFIG.Y_HAT_MIN + position * (CONFIG.Y_HAT_MAX - CONFIG.Y_HAT_MIN)).toFixed(2));
     render();
 }
 
@@ -328,7 +260,7 @@ function updateValueDisplay() {
     const math = screenToMath(state.mouseX, state.mouseY);
     const funcDef = LOSS_FUNCTIONS[state.currentFunc];
 
-    const loss = funcDef.func(state.y, math.yHat, state.delta);
+    const loss = funcDef.func(state.y, math.yHat);
 
     document.getElementById('displayYHat').textContent = math.yHat.toFixed(2);
     document.getElementById('displayLoss').textContent = loss.toFixed(4);
@@ -342,6 +274,25 @@ function updateValueDisplay() {
  * 主渲染函數
  */
 function render() {
+    const slider = document.getElementById('predictionSlider');
+    slider.min = CONFIG.Y_HAT_MIN;
+    slider.max = CONFIG.Y_HAT_MAX;
+    slider.value = state.prediction;
+    state.prediction = Number(slider.value);
+    state.mouseX = mathToScreen(state.prediction, 0).x;
+    const def = LOSS_FUNCTIONS[state.currentFunc];
+    CONFIG.LOSS_MAX = Math.max(def.lossRange[1], Math.ceil(Math.max(
+        def.func(state.y, CONFIG.Y_HAT_MIN),
+        def.func(state.y, CONFIG.Y_HAT_MAX)
+   )));
+    const distance = Math.abs(state.prediction - state.y);
+    const regression = state.currentFunc !== 'bce';
+    document.getElementById('predictionLabel').textContent = regression ? '調整預測值 ŷ' :
+        '調整預測為類別 1 的機率';
+    document.getElementById('lossFeedback').textContent = regression ?
+        `同一筆預測相差 ${distance.toFixed(2)}。絕對損失為 ${distance.toFixed(2)}，平方損失為 ${(distance ** 2).toFixed(2)}。` :
+        `真實類別為 ${state.y}，模型給正確類別的機率是 ${(state.y ? state.prediction : 1 - state.prediction).toFixed(2)}。這個機率越高，交叉熵越小。`;
+    updateValueDisplay();
     clearCanvas();
     drawGrid();
     drawAxes();
@@ -440,7 +391,7 @@ function drawAxes() {
     // X 軸標籤（ŷ 值）
     for (let yHat = Math.ceil(CONFIG.Y_HAT_MIN); yHat <= CONFIG.Y_HAT_MAX; yHat++) {
         const screen = mathToScreen(yHat, 0);
-        state.ctx.fillText(yHat.toString(), screen.x, xAxisY + 5);
+        state.ctx.fillText(yHat.toString(), screen.x, xAxisY - 20);
     }
 
     // Y 軸標籤（Loss 值）
@@ -455,7 +406,7 @@ function drawAxes() {
     state.ctx.font = '14px Noto Sans TC';
     state.ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
     state.ctx.textAlign = 'center';
-    state.ctx.fillText('預測值 ŷ', CONFIG.CANVAS_WIDTH / 2, CONFIG.CANVAS_HEIGHT - 10);
+    state.ctx.fillText('預測值 ŷ', CONFIG.CANVAS_WIDTH / 2, CONFIG.CANVAS_HEIGHT - 38);
 
     state.ctx.save();
     state.ctx.translate(20, CONFIG.CANVAS_HEIGHT / 2);
@@ -470,8 +421,7 @@ function drawAxes() {
 function drawYLine() {
     const funcDef = LOSS_FUNCTIONS[state.currentFunc];
 
-    // 只在 MSE、MAE、Huber 時畫真實值線
-    if (['mse', 'mae', 'huber'].includes(state.currentFunc)) {
+    if (state.currentFunc !== 'bce') {
         if (state.y >= CONFIG.Y_HAT_MIN && state.y <= CONFIG.Y_HAT_MAX) {
             const screen = mathToScreen(state.y, 0);
 
@@ -514,7 +464,7 @@ function drawCurve() {
     let first = true;
 
     for (let yHat = CONFIG.Y_HAT_MIN; yHat <= CONFIG.Y_HAT_MAX; yHat += step) {
-        const loss = funcDef.func(state.y, yHat, state.delta);
+        const loss = funcDef.func(state.y, yHat);
         const screen = mathToScreen(yHat, loss);
 
         // 限制在畫布範圍內
@@ -542,7 +492,7 @@ function drawCrosshair() {
 
     const math = screenToMath(state.mouseX, state.mouseY);
     const funcDef = LOSS_FUNCTIONS[state.currentFunc];
-    const loss = funcDef.func(state.y, math.yHat, state.delta);
+    const loss = funcDef.func(state.y, math.yHat);
     const lossScreen = mathToScreen(math.yHat, loss);
 
     // 垂直虛線

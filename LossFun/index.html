@@ -17,21 +17,26 @@
         <!-- 頁首區塊 -->
         <header class="header">
             <h1>📉 損失函數 (Loss Functions)</h1>
-            <p class="subtitle">互動式機器學習基礎教學</p>
+            <p class="subtitle">從一次預測的誤差，到整組資料的平均損失</p>
         </header>
 
+        <section class="explore-intro">
+            <h2>猜錯同樣的距離，損失會一樣嗎？</h2>
+            <p>先固定真實值為 1，把預測值從 0 移到 −1。誤差距離從 1 變成 2，猜猜平方損失和絕對損失各會變成多少。</p>
+        </section>
         <!-- 主要內容區 -->
         <main class="main-content">
             <!-- 左側：視覺化區域 -->
             <section class="visualization-section">
                 <div class="canvas-container">
                     <canvas id="lossCanvas" width="600" height="400"></canvas>
-                    <div class="canvas-hint">👆 滑鼠移動查看損失值</div>
+
                 </div>
 
                 <!-- 當前數值顯示 (移至畫布下方) -->
                 <div class="card value-panel">
-                    <h3>📊 當前數值</h3>
+                    <label for="predictionSlider"><strong id="predictionLabel">調整預測值 ŷ</strong></label>
+                    <input id="predictionSlider" type="range" min="-2" max="2" step="0.01" value="0">
                     <div class="value-items">
                         <div class="value-item">
                             <span class="value-label">真實值 y</span>
@@ -46,6 +51,7 @@
                             <span class="value-number highlight-primary" id="displayLoss">0.00</span>
                         </div>
                     </div>
+                    <p id="lossFeedback" class="loss-feedback"></p>
                 </div>
             </section>
 
@@ -60,8 +66,6 @@
                             <option value="mse" selected>MSE (均方誤差)</option>
                             <option value="mae">MAE (平均絕對誤差)</option>
                             <option value="bce">Binary Cross-Entropy</option>
-                            <option value="huber">Huber Loss</option>
-                            <option value="hinge">Hinge Loss</option>
                         </select>
                     </div>
 
@@ -75,19 +79,6 @@
                         <div class="slider-labels">
                             <span>-2</span>
                             <span>2</span>
-                        </div>
-                    </div>
-
-                    <!-- Huber delta 參數 -->
-                    <div id="deltaContainer" class="slider-container hidden">
-                        <label for="deltaSlider">
-                            <span class="label-text">δ (delta) 值</span>
-                            <span class="k-value" id="deltaValue">1.00</span>
-                        </label>
-                        <input type="range" id="deltaSlider" min="0.1" max="2" value="1" step="0.1">
-                        <div class="slider-labels">
-                            <span>0.1</span>
-                            <span>2.0</span>
                         </div>
                     </div>
 
@@ -117,6 +108,23 @@
             </aside>
         </main>
 
+        <section class="card training-lab" aria-labelledby="trainingTitle">
+            <h2 id="trainingTitle">線性回歸如何降低均方誤差？</h2>
+            <p>模型用全部資料的均方誤差更新迴歸線。拖曳步數，追蹤金色樣本（x = 2，y = 2.3）：左圖虛線是預測誤差，右圖金點是這筆預測在損失曲線上的位置。</p>
+            <div class="training-charts">
+                <figure><figcaption>資料點與預測線 ŷ = wx + b</figcaption>
+                    <canvas id="fitPlot" width="600" height="300" aria-label="資料點與目前步數的迴歸線" role="img"></canvas>
+                </figure>
+                <figure><figcaption>單筆平方損失 L = (ŷ − y)² · 金色虛線為切線</figcaption>
+                    <canvas id="sampleLossPlot" width="600" height="300" aria-label="當步預測值在平方損失曲線上的位置與切線" role="img"></canvas>
+                </figure>
+            </div>
+            <label for="trainingStep">訓練步數 <output id="stepNumber">0 / 40</output></label>
+            <input id="trainingStep" type="range" min="0" max="40" value="0">
+            <button type="button" id="playTraining" class="btn-reset">播放訓練</button>
+            <p id="trainingReadout"></p>
+        </section>
+
         <!-- 下方：教學說明區 -->
         <section class="info-section">
             <div class="info-grid">
@@ -133,7 +141,6 @@
                     <ul class="compare-list">
                         <li><strong>迴歸問題</strong>：預測連續數值，使用 MSE、MAE</li>
                         <li><strong>二元分類</strong>：預測機率，使用 Binary Cross-Entropy</li>
-                        <li><strong>SVM 分類</strong>：最大化邊界，使用 Hinge Loss</li>
                     </ul>
                 </div>
 
@@ -141,20 +148,28 @@
                 <div class="card gradient-card">
                     <h3>📊 MSE vs MAE</h3>
                     <p><strong>MSE</strong>：對大誤差敏感，會「懲罰」離群值。</p>
-                    <p><strong>MAE</strong>：對異常值較穩健，但梯度固定。</p>
-                    <p><strong>Huber</strong>：結合兩者優點。</p>
+                    <p><strong>MAE</strong>：對異常值較穩健，在誤差非零時，斜率的絕對值都是 1。</p>
                 </div>
 
                 <!-- 選擇建議 -->
                 <div class="card tips-card">
                     <h3>💡 選擇建議</h3>
                     <ul class="tips-list">
-                        <li><strong>資料乾淨</strong>：MSE 學習較快</li>
-                        <li><strong>有離群值</strong>：MAE 或 Huber</li>
+                        <li><strong>希望加重處理大誤差</strong>：使用 MSE，誤差距離加倍時，平方損失變成四倍</li>
+                        <li><strong>有離群值</strong>：MAE</li>
                         <li><strong>機率輸出</strong>：Cross-Entropy</li>
                     </ul>
                 </div>
             </div>
+        </section>
+
+        <section class="info-section card" aria-labelledby="lessonVideoTitle">
+            <h2 id="lessonVideoTitle">損失函數教學影片</h2>
+            <iframe class="lesson-video" title="損失函數教學影片"
+                src="https://www.youtube.com/embed/5T3f7AaaOeA" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <a href="https://www.youtube.com/watch?v=5T3f7AaaOeA">在 YouTube 觀看影片</a>
         </section>
 
         <!-- 頁尾 -->
@@ -165,6 +180,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="training.js"></script>
 </body>
 
 </html>

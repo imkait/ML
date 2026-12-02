@@ -17,11 +17,120 @@
         <!-- 頁首區塊 -->
         <header class="header">
             <h1>🌳 決策樹 (Decision Tree)</h1>
-            <p class="subtitle">互動式機器學習教學 — 手動加點、逐步建樹、雙向高亮</p>
+            <p class="subtitle">先選一條切線，再用長出來的樹預測新資料。</p>
         </header>
 
-        <!-- 主要內容區 -->
-        <main class="main-content">
+        <main>
+            <section class="split-lab" id="splitLab" aria-labelledby="splitLabTitle">
+                <header class="split-lab-header">
+                    <div>
+                        <h2 id="splitLabTitle">你來切第一刀</h2>
+                        <p>用葉片長度把 8 筆樣本分成 A、B 兩類。哪個切分點能讓分組後的資料最少混在一起？</p>
+                    </div>
+                    <a href="#treeSandbox">前往二維實驗 ↘</a>
+                </header>
+                <ol class="split-steps" aria-label="練習進度">
+                    <li id="splitStepRoot" aria-current="step">1 比較第一刀</li>
+                    <li id="splitStepBranch">2 再分右枝</li>
+                    <li id="splitStepPredict">3 預測新樣本</li>
+                </ol>
+
+                <div class="split-lab-grid">
+                    <div class="split-workbench">
+                        <div id="splitTraining">
+                            <div class="split-task">
+                                <h3 id="splitTaskTitle">根節點的樣本</h3>
+                                <span>葉片長度（公分）</span>
+                            </div>
+                            <div class="split-plot" id="splitPlot">
+                                <ol id="splitSamples" aria-label="節點內的樣本"></ol>
+                            </div>
+                            <label class="split-range-label" for="splitCut">拖曳切分點 <output id="splitCutValue" for="splitCut"></output></label>
+                            <input id="splitCut" type="range" min="1" max="7" value="6" step="1">
+                            <div class="split-counts">
+                                <div><strong>左組 ≤ 切分點</strong><span id="splitLeftCount"></span></div>
+                                <div><strong>右組 ＞ 切分點</strong><span id="splitRightCount"></span></div>
+                            </div>
+                            <div class="split-score">
+                                <span>加權 Gini <small>越低表示兩組整體越純</small></span>
+                                <output id="splitScore" for="splitCut"></output>
+                            </div>
+                            <p class="split-explanation" id="splitWeight"></p>
+                            <button class="split-primary" type="button" id="splitReveal">揭曉決策樹的選擇</button>
+                        </div>
+
+                        <div id="splitPrediction" hidden>
+                            <h3>沿著樹預測</h3>
+                            <label for="splitNewSample">新葉片的長度</label>
+                            <select id="splitNewSample">
+                                <option value="3.2">3.2 公分</option>
+                                <option value="5.8">5.8 公分</option>
+                                <option value="7.2" selected>7.2 公分</option>
+                            </select>
+                            <fieldset id="splitQuestion">
+                                <legend id="splitQuestionText"></legend>
+                                <div class="split-answers">
+                                    <button type="button" id="splitYes">是，走左邊</button>
+                                    <button type="button" id="splitNo">否，走右邊</button>
+                                </div>
+                            </fieldset>
+                            <p class="split-result" id="splitResult" tabindex="-1" hidden></p>
+                        </div>
+                        <p class="split-feedback" id="splitFeedback" role="status"></p>
+                    </div>
+
+                    <div class="split-tree">
+                        <div class="split-task">
+                            <h3>這棵樹怎麼長出來</h3>
+                            <button class="split-reset" type="button" id="splitReset">重來</button>
+                        </div>
+                        <div class="split-node" id="splitRootNode">
+                            <strong id="splitRootRule">根節點</strong>
+                            <span>8 筆 · A 5、B 3</span>
+                        </div>
+                        <div class="split-fork" id="splitRootFork" hidden>
+                            <div>
+                                <p class="split-edge">是</p>
+                                <div class="split-node" id="splitLeafA">
+                                    <strong>預測 A</strong>
+                                    <span>A 4、B 0</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="split-edge">否</p>
+                                <div class="split-node" id="splitBranchNode">
+                                    <strong id="splitBranchRule">右枝</strong>
+                                    <span>A 1、B 3</span>
+                                    <button type="button" id="splitOpenBranch">在右枝再切一刀</button>
+                                </div>
+                                <div class="split-fork" id="splitBranchFork" hidden>
+                                    <div>
+                                        <p class="split-edge">是</p>
+                                        <div class="split-node" id="splitLeafMixed">
+                                            <strong>預測 A</strong>
+                                            <span>A 1、B 1</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="split-edge">否</p>
+                                        <div class="split-node" id="splitLeafB">
+                                            <strong>預測 B</strong>
+                                            <span>A 0、B 2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="split-tree-note" id="splitTreeNote" hidden>這棵示範樹在深度 2 停止。若葉節點的 A、B 樣本數相同，本例固定選 A。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="treeSandbox" class="sandbox-heading" aria-labelledby="treeSandboxTitle">
+                <h2 id="treeSandboxTitle">延伸實驗：在二維平面上建樹</h2>
+                <p>在畫布上加點，觀察決策樹如何在兩個特徵之間選擇切分方向。</p>
+            </section>
+            <div class="main-content">
             <!-- 左側：視覺化區域 -->
             <section class="visualization-section">
                 <!-- 畫布工具列 -->
@@ -152,6 +261,7 @@
                     </div>
                 </div>
             </aside>
+            </div>
         </main>
 
         <!-- 下方：教學說明區 -->
@@ -208,6 +318,15 @@
             </div>
         </section>
 
+        <section class="info-section card" aria-labelledby="lessonVideoTitle">
+            <h2 id="lessonVideoTitle">決策樹教學影片</h2>
+            <iframe class="lesson-video" title="決策樹教學影片"
+                src="https://www.youtube.com/embed/ON8n4k4b37w" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <a href="https://www.youtube.com/watch?v=ON8n4k4b37w">在 YouTube 觀看影片</a>
+        </section>
+
         <!-- 頁尾 -->
         <footer class="footer">
             <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
@@ -216,6 +335,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="split-lab.js"></script>
 </body>
 
 </html>

@@ -465,6 +465,14 @@ input[type="range"]::-moz-range-thumb {
 /* ===========================
    下方教學說明區域
    =========================== */
+.lesson-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1rem 0;
+    border: 0;
+}
+
 .info-section {
     margin-top: 2rem;
 }
@@ -605,3 +613,19 @@ input[type="range"]::-moz-range-thumb {
         flex-direction: column;
     }
 }
+.training-lab { margin-bottom: 2rem; }
+.training-charts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }
+.training-charts canvas { display: block; width: 100%; height: auto; background: #16213e; border-radius: .6rem; }
+.training-charts figcaption { margin-bottom: .5rem; }
+.training-lab #trainingStep { display: block; width: 100%; margin: .7rem 0; }
+.training-lab #trainingReadout { margin-top: .6rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .training-charts { grid-template-columns: 1fr; } }
+
+.explore-intro { margin: 0 0 1.2rem; }
+.explore-intro p, .loss-feedback { color: var(--text-secondary); line-height: 1.7; }
+#predictionSlider { margin: 1.1rem 0 1.4rem; }
+input[type="range"]:focus-visible { outline: 2px solid var(--secondary); outline-offset: 5px; }
+.loss-feedback { margin-top: 1rem; }
+.training-lab { margin-top: 2rem; }
+.canvas-container { height: auto; }
+#lossCanvas { height: clamp(300px, 34vw, 440px); }

@@ -6,3 +6,10 @@
 @media(max-width:700px){.parameter-grid{grid-template-columns:1fr;gap:12px}.parameter-section{margin:0 0 32px}}
 .result-row{justify-content:flex-start;flex-wrap:wrap;gap:6px}
 .activation-node{fill:#253654;stroke:var(--pink);stroke-width:2}.activation-label{fill:#fbcfe8;font-size:15px;font-weight:700}.activation-symbol{fill:#fff;font-size:16px;font-weight:700}.activation-equation{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:-4px 0 15px;color:#e2e8f0;font-size:.88rem}.activation-equation strong{color:#fbcfe8}.activation-equation span{padding:3px 9px;border-radius:6px;background:rgba(244,114,182,.12)}.math-card .fine-print{line-height:1.7}
+
+.lesson-video-section{margin-top:2rem}
+.lesson-video{display:block;width:100%;aspect-ratio:16/9;margin:1rem 0;border:0}
+.lesson-video-section a{color:#a5eff7}
+
+.lesson-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+@media(max-width:700px){.lesson-videos{grid-template-columns:1fr}}

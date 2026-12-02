@@ -679,6 +679,14 @@ input[type="range"]::-moz-range-thumb {
 /* ===========================
    下方教學說明區域
    =========================== */
+.lesson-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    margin: 1rem 0;
+}
+
 .info-section {
     margin-top: 2rem;
 }

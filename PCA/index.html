@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D 主成分分析 (PCA) - 互動教學與視覺化</title>
-    <meta name="description" content="互動式 3D 主成分分析 (PCA) 教學，使用 Three.js 視覺化 3D 數據投影、共變異數與降維概念。">
+    <title>主成分分析（PCA）｜互動教學</title>
+    <meta name="description" content="透過三個特徵的資料，觀察主成分分析（PCA）如何找出變異最大的方向，並將資料投影到平面或直線。">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- 引入 Three.js 與 OrbitControls -->
@@ -17,8 +17,8 @@
     <div class="container">
         <!-- 頁首區塊 -->
         <header class="header">
-            <h1>📊 3D 主成分分析 (PCA) 互動視覺化</h1>
-            <p class="subtitle">在 3D 空間中探索數據的「最大變異方向」與「投影降維」物理意義</p>
+            <h1>📊 主成分分析（PCA）</h1>
+            <p class="subtitle">用三個特徵的資料，觀察主成分方向，以及資料如何投影到二維平面或一維直線。</p>
         </header>
 
         <!-- 主要內容區 -->
@@ -57,7 +57,7 @@
             <aside class="control-section">
                 <!-- 數據生成控制 -->
                 <div class="control-panel">
-                    <h3>🎲 3D 數據生成參數</h3>
+                    <h3>🎲 示範資料設定</h3>
                     <br>
                     <div class="control-item">
                         <label class="control-label" for="distSelect">
@@ -101,7 +101,7 @@
                             <span>當前投影目標狀態</span>
                         </label>
                         <div class="btn-group">
-                            <button id="btnState3D" class="btn btn-tab active">3D 空間</button>
+                            <button id="btnState3D" class="btn btn-tab active">原始資料（3D）</button>
                             <button id="btnState2D" class="btn btn-tab">2D 平面 (PC1+PC2)</button>
                             <button id="btnState1D" class="btn btn-tab">1D 軸線 (PC1)</button>
                         </div>
@@ -143,20 +143,19 @@
             <div class="info-grid">
                 <!-- 概念 -->
                 <div class="info-card">
-                    <h3>💡 什麼是 3D PCA？</h3>
-                    <p><strong>主成分分析 (Principal Component Analysis)</strong>
-                        是一種高維數據降維技術。當數據分佈在 3D 空間時，PCA 可以找出三個互相垂直的座標軸 (<span class="text-success">PC1</span>, <span class="text-primary">PC2</span>, <span class="text-accent">PC3</span>)，使得數據點在這些新軸上的<strong>投影變異數 (Variance) 依序最大</strong>。</p>
+                    <h3>💡 什麼是主成分分析？</h3>
+                    <p><strong>主成分分析（Principal Component Analysis，PCA）</strong>是一種線性降維方法。它找出一組彼此垂直的方向，依資料投影到各方向後的變異量由大到小排列。本頁用三個特徵示範，因此可以在空間中看到三個主成分方向。</p>
                     <ul class="info-list">
-                        <li><strong class="text-success">PC1 (第一主成分)</strong>：數據散佈最廣的「主延伸軸」，變異數最大。</li>
-                        <li><strong class="text-primary">PC2 (第二主成分)</strong>：與 <strong class="text-success">PC1</strong> 垂直，且在該平面內變異數次大的軸。</li>
-                        <li><strong class="text-accent">PC3 (第三主成分)</strong>：與 <strong class="text-success">PC1</strong>, <strong class="text-primary">PC2</strong> 同時垂直的軸，通常代表最無關緊要的「厚度」或雜訊。</li>
+                        <li><strong class="text-success">PC1（第一主成分）</strong>：資料投影後變異量最大的方向。</li>
+                        <li><strong class="text-primary">PC2（第二主成分）</strong>：在所有與 <strong class="text-success">PC1</strong> 垂直的方向中，投影變異量最大。</li>
+                        <li><strong class="text-accent">PC3（第三主成分）</strong>：同時垂直於 <strong class="text-success">PC1</strong> 和 <strong class="text-primary">PC2</strong>，是這個例子中投影變異量最小的方向。</li>
                     </ul>
                 </div>
 
                 <!-- 降維與投影 -->
                 <div class="info-card">
-                    <h3>📐 3D 投影與降維原理</h3>
-                    <p>利用主成分分析，我們可以將 3D 的數據「壓縮」成 2D 或 1D，而只流失最少量的資訊：</p>
+                    <h3>📐 投影與降維原理</h3>
+                    <p>指定保留幾個維度後，PCA 會選擇變異量最大的前幾個主成分。操作上方示範，看看同一組三特徵資料投影到平面或直線後有什麼變化。</p>
                     <ul class="info-list">
                         <li><strong>降維至 2D 平面</strong>：捨棄 <strong class="text-accent">PC3</strong> 軸，將所有數據垂直投影至由 <strong class="text-success">PC1</strong> 與 <strong class="text-primary">PC2</strong> 構成的超平面上。此時，數據點到平面的垂直距離即為<strong>重建誤差 (Reconstruction Error)</strong>。</li>
                         <li><strong>降維至 1D 軸線</strong>：同時捨棄 <strong class="text-primary">PC2</strong> 與 <strong class="text-accent">PC3</strong>，只保留 <strong class="text-success">PC1</strong>。這是最大程度的壓縮。</li>
@@ -176,24 +175,18 @@
             </div>
         </section>
 
-        <!-- 教學影片區 -->
-        <section class="video-section">
-            <h2>🎥 推薦教學影片</h2>
+        <section class="video-section" aria-labelledby="pcaVideoTitle">
+            <h2 id="pcaVideoTitle">PCA 教學影片</h2>
             <div class="video-card">
                 <div class="video-container">
-                    <iframe
-                        width="560"
-                        height="315"
-                        src="https://www.youtube.com/embed/FI0H_HStNJU"
-                        title="PCA Tutorial"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
+                    <iframe src="https://www.youtube.com/embed/J-zMBJ_qQbg"
+                        title="PCA 教學影片" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
                 </div>
                 <div class="video-description">
-                    <h3>主成分分析 (PCA) 教學</h3>
-                    <p>透過這部影片深入了解 PCA 的核心概念、降維原理與實際應用。本教學展示如何利用主成分分析將高維數據轉換到低維空間，同時保留數據中最重要的變異資訊。</p>
+                    <h3>主成分分析（PCA）</h3>
+                    <a href="https://www.youtube.com/watch?v=J-zMBJ_qQbg">在 YouTube 觀看影片</a>
                 </div>
             </div>
         </section>

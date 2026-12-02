@@ -18,7 +18,7 @@
     <div class="container">
         <nav class="topbar" aria-label="主要導覽">
             <a class="brand" href="#top" aria-label="楠梓高中 AI LAB，回到頁首"><img class="brand-logo" src="nths-logo.png" alt="楠梓高中校徽" width="61" height="50"><span>楠梓高中 <small>AI LAB</small></span></a>
-            <div class="topbar-links"><a href="#data">資料入門</a><a href="#supervised">模型演算法</a><a href="#evaluation">模型評估</a><a href="#deep-learning">深度學習</a></div>
+            <div class="topbar-links"><a href="#data">資料入門</a><a href="#supervised">模型演算法</a><a href="#evaluation">模型評估與泛化</a><a href="#deep-learning">深度學習</a></div>
             <a class="topbar-action" href="#course-index">瀏覽課程 <span aria-hidden="true">↗</span></a>
         </nav>
 
@@ -43,7 +43,7 @@
             <div class="overview-stat"><strong>48</strong><span>全站互動主題</span></div>
             <div class="overview-stat"><strong>09</strong><span>學習領域</span></div>
         </div>
-        <nav class="jump-nav" aria-label="課程分類快速連結"><a href="#data">資料預處理</a><a href="#foundations">基礎核心觀念</a><a href="#supervised">監督式學習</a><a href="#unsupervised">非監督式學習</a><a href="#evaluation">模型評估</a><a href="#deep-learning">深度學習</a><a href="#llm">大型語言模型（LLM）</a><a href="#vision">電腦視覺</a><a href="#reinforcement">強化學習</a></nav>
+        <nav class="jump-nav" aria-label="課程分類快速連結"><a href="#data">資料預處理</a><a href="#foundations">基礎核心觀念</a><a href="#supervised">監督式學習</a><a href="#unsupervised">非監督式學習</a><a href="#evaluation">模型評估與泛化</a><a href="#deep-learning">深度學習</a><a href="#llm">大型語言模型（LLM）</a><a href="#vision">電腦視覺</a><a href="#reinforcement">強化學習</a></nav>
 
         <!-- 1. 資料預處理 -->
         <div class="category-section cat-data" id="data">
@@ -97,8 +97,8 @@
                 <a href="DimenRedu/index.html" class="course-card dimen-redu">
                     <div class="card-content">
                         <span class="card-icon">🔭</span>
-                        <h3 class="card-title">資料降維</h3>
-                        <p class="card-subtitle">將高維資料投影到低維，觀察主要變異方向</p>
+                        <h3 class="card-title">降維方法比較：PCA、t-SNE、LDA</h3>
+                        <p class="card-subtitle">比較三種方法如何保留資料變異、呈現鄰近關係或區分類別</p>
                         <div class="card-tags">
                             <span class="tag">資料預處理</span>
                             <span class="tag">降維</span>
@@ -280,7 +280,7 @@
                 <a href="PCA/index.html" class="course-card pca">
                     <div class="card-content">
                         <span class="card-icon">📊</span>
-                        <h3 class="card-title">主成份分析 (PCA)</h3>
+                        <h3 class="card-title">主成分分析（PCA）：投影方向實驗</h3>
                         <p class="card-subtitle">透過旋轉與投影，找出數據變異數最大的方向</p>
                         <div class="card-tags">
                             <span class="tag">降維</span>
@@ -295,9 +295,9 @@
             </section>
         </div>
 
-        <!-- 5. 模型評估與概念 -->
+        <!-- 5. 模型評估與泛化 -->
         <div class="category-section cat-evaluation" id="evaluation">
-            <div class="category-heading"><h2 class="category-title">模型評估與概念 <span>Model Evaluation</span></h2><p class="category-intro">看懂分數，也看懂模型可能犯的錯。</p></div>
+            <div class="category-heading"><h2 class="category-title">模型評估與泛化 <span>Model Evaluation and Generalization</span></h2><p class="category-intro">觀察過擬合與欠擬合，探索正則化如何影響泛化，再用混淆矩陣分析分類錯誤。</p></div>
             <section class="courses-grid">
 
 
@@ -358,28 +358,8 @@
 
         <!-- 6. 深度學習基礎 -->
         <div class="category-section cat-deep" id="deep-learning">
-            <div class="category-heading"><h2 class="category-title">深度學習基礎 <span>Deep Learning Foundations</span></h2><p class="category-intro">從神經元一路走到文字生成。</p></div>
+            <div class="category-heading"><h2 class="category-title">深度學習基礎 <span>Deep Learning Foundations</span></h2><p class="category-intro">從單一神經元出發，理解多層網路如何產生預測、更新權重。</p></div>
             <section class="courses-grid">
-                <!-- 激活函數 -->
-                <a href="ActFun/index.html" class="course-card actfun">
-                    <div class="card-content">
-                        <span class="card-icon">⚡</span>
-                        <h3 class="card-title">激活函數</h3>
-                        <p class="card-subtitle">了解神經網路中常用的激活函數及其特性</p>
-                        <div class="card-tags">
-                            <span class="tag">深度學習</span>
-                            <span class="tag">基礎概念</span>
-                        </div>
-                        <div class="card-arrow">
-                            <span>開始學習</span>
-                            <span class="arrow">→</span>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 損失函數 -->
-                
-
                 <!-- 感知器先備單元 -->
                 <a href="Perceptron/index.html" class="course-card">
                     <div class="card-content">
@@ -389,6 +369,23 @@
                         <div class="card-tags">
                             <span class="tag">神經網路先備</span>
                             <span class="tag">互動實驗</span>
+                        </div>
+                        <div class="card-arrow">
+                            <span>開始學習</span>
+                            <span class="arrow">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 激活函數 -->
+                <a href="ActFun/index.html" class="course-card actfun">
+                    <div class="card-content">
+                        <span class="card-icon">⚡</span>
+                        <h3 class="card-title">激活函數</h3>
+                        <p class="card-subtitle">了解神經網路中常用的激活函數及其特性</p>
+                        <div class="card-tags">
+                            <span class="tag">深度學習</span>
+                            <span class="tag">基礎概念</span>
                         </div>
                         <div class="card-arrow">
                             <span>開始學習</span>
@@ -492,9 +489,9 @@
                 </a>
             </section>
         </div>
-        <!-- 8. 進階視覺模型 -->
+        <!-- 8. 電腦視覺 -->
         <div class="category-section cat-vision" id="vision">
-            <div class="category-heading"><h2 class="category-title">進階視覺模型 <span>Advanced Vision Models</span></h2><p class="category-intro">用卷積與池化觀察影像特徵。</p></div>
+            <div class="category-heading"><h2 class="category-title">電腦視覺 <span>Computer Vision</span></h2><p class="category-intro">觀察卷積神經網路（CNN）如何透過卷積擷取影像特徵，再用池化縮小特徵圖。</p></div>
             <section class="courses-grid">
                 <!-- 卷積神經網路 (CNN) -->
                 <a href="CNN/index.html" class="course-card cnn">

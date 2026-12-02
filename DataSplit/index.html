@@ -13,13 +13,57 @@
 <body data-lesson="DataSplit">
 <div class="shell">
 <nav class="topline"><a class="home" href="../index.html">← 返回課程首頁</a><span>高雄市立楠梓高中 · AI 互動教學</span></nav>
-<header class="hero"><span class="eyebrow">Interactive lesson / Data Split &amp; Leakage</span><h1>資料分割與資料洩漏</h1><p class="lead">資料先分割，才能公平評估模型。試著讓測試資料參與縮放，觀察數值如何改變。</p></header>
+<header class="hero"><span class="eyebrow">Interactive lesson / Data Split &amp; Leakage</span><h1>資料分割與資料洩漏</h1><p class="lead"><strong>資料先分割</strong>，才能公平評估模型。試著讓<strong class="keyword-test">測試資料</strong>參與縮放，觀察數值如何改變。</p></header>
 <main>
 <div class="layout">
 <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動觀察</h2><div id="stage" aria-live="polite"></div><div id="insight" class="callout"></div></section>
-<aside class="card"><h2>調整參數</h2><div class="controls"><div class="control"><label for="train">訓練集比例 (%)<output id="trainValue">60</output></label><input id="train" type="range" min="40" max="80" value="60" step="10"></div><div class="control"><label for="validation">驗證集比例 (%)<output id="validationValue">20</output></label><input id="validation" type="range" min="10" max="30" value="20" step="10"></div><div class="buttons"><button class="button" id="leak" type="button">切換：錯誤地使用全部資料縮放</button></div></div></aside>
+<aside class="card">
+<h2>調整參數</h2>
+<div class="controls">
+<div class="control"><label for="train">訓練集比例 (%)<output id="trainValue">60</output></label><input id="train" type="range" min="40" max="80" value="60" step="10"></div>
+<div class="control"><label for="validation">驗證集比例 (%)<output id="validationValue">20</output></label><input id="validation" type="range" min="10" max="30" value="20" step="10"></div>
+<div class="control">
+<label for="testValue">測試集比例 (%)<output id="testValue" class="keyword-test" for="train validation">20</output></label>
+<small>自動計算（100% − 訓練集比例 − 驗證集比例）</small>
 </div>
-<div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>訓練集用於學習參數；驗證集用於選擇設定；測試集保留到最後做一次評估。</li><li>縮放器的最小值、最大值或平均值只能從訓練集學得，再套用於其他資料。</li></ul></section><section class="card"><h2>閱讀圖表前</h2><p class="note">此頁用固定的 20 筆示意資料，最後一筆是極端值。改變分割比例後，觀察測試集縮放值是否可能超過 1。</p><p>延伸閱讀：<a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">官方教學文件 ↗</a></p></section></div>
+<div class="buttons"><button class="button" id="leak" type="button">切換：錯誤地使用全部資料縮放</button></div>
+</div>
+</aside>
+</div>
+<div class="lesson">
+<section class="card">
+<h2>核心概念</h2>
+<ul>
+<li><strong class="keyword-train">訓練集</strong>用於學習參數與規則；<strong class="keyword-validation">驗證集</strong>用於選擇設定與方法比較；<strong class="keyword-test">測試集</strong>保留到最後做一次評估。</li>
+<li>
+以備考為例，<strong class="keyword-train">訓練集</strong>像<strong class="keyword-train">平時練習</strong>，用來學會解題方法；
+<strong class="keyword-validation">驗證集</strong>像<strong class="keyword-validation">模擬考</strong>，幫你判斷哪種讀書方法更有效；
+<strong class="keyword-test">測試集</strong>像<strong class="keyword-test">正式大考</strong>，留到最後檢驗遇到新題目時的表現。
+</li>
+<li>縮放器的最小值、最大值或平均值只能從<strong class="keyword-train">訓練集</strong>學得，再套用於其他資料。</li>
+</ul>
+<p>延伸閱讀：<a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">官方教學文件 ↗</a></p>
+</section>
+<section class="card">
+<h2>資料洩漏（偷看答案）會有什麼影響？</h2>
+<p class="note">就像<strong>考前看過考卷</strong>，拿到高分也很難判斷自己遇到新題目時能答對多少。當<strong class="keyword-test">測試集</strong>的資訊提前影響資料處理或模型選擇，<strong class="keyword-test">測試分數可能偏高</strong>，讓我們<strong class="keyword-test">高估模型在新資料上的表現</strong>，甚至選到實際使用時表現較差的模型。</p>
+<p class="note">試著切換上方的縮放方式。當<strong class="keyword-test">測試集的極端值 120</strong> 參與計算，它會成為縮放器的最大值，連<strong class="keyword-train">訓練資料的縮放結果</strong>也會跟著改變。這個圖表呈現的是縮放結果，可用來觀察測試集資訊如何提前影響訓練流程。</p>
+</section>
+</div>
+<section class="card lesson-video" aria-labelledby="lesson-video-title">
+<h2 id="lesson-video-title">教學影片</h2>
+<iframe
+    src="https://www.youtube.com/embed/k1QH6mSQvVA"
+    title="資料分割與資料洩漏教材附錄影片"
+    width="560"
+    height="315"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="encrypted-media; picture-in-picture"
+    allowfullscreen>
+</iframe>
+<a class="video-link" href="https://youtu.be/k1QH6mSQvVA" target="_blank" rel="noopener noreferrer">在 YouTube 觀看</a>
+</section>
 </main><footer class="footer">教學示範以理解原理為目標。數值與結果請依各頁註記解讀。</footer>
 </div><script src="../lesson-assets/lessons.js" defer></script>
 </body></html>

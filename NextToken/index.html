@@ -20,6 +20,11 @@
 <aside class="card"><h2>調整參數</h2><div class="controls"><div class="control"><label for="temperature">溫度<output id="temperatureValue">1</output></label><input id="temperature" type="range" min="0.3" max="2" value="1" step="0.1"></div><div class="buttons"><button class="button primary" id="greedy" type="button">選最高機率</button><button class="button" id="sampleToken" type="button">依機率抽樣</button><button class="button" id="resetText" type="button">重新開始</button></div></div></aside>
 </div>
 <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>模型輸出候選 Token 的分數；softmax 轉成總和為 1 的機率。</li><li>溫度較低時分布通常更集中；較高時分布較平坦。抽樣結果仍具有隨機性。</li></ul></section><section class="card"><h2>閱讀圖表前</h2><p class="note">本頁只用小型手工詞表展示生成機制，並非真正的 LLM 或實際 tokenizer。</p><p>延伸閱讀：<a href="https://developers.google.com/machine-learning/crash-course/llm/transformers" target="_blank" rel="noopener noreferrer">官方教學文件 ↗</a></p></section></div>
+<section class="card lesson-video" aria-labelledby="videoTitle">
+<h2 id="videoTitle">預測下一個 Token 教學影片</h2>
+<iframe src="https://www.youtube.com/embed/vrlj-U68J8g" title="預測下一個 Token 教學影片" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<a class="video-link" href="https://www.youtube.com/watch?v=vrlj-U68J8g">在 YouTube 觀看影片</a>
+</section>
 </main><footer class="footer">教學示範以理解原理為目標。數值與結果請依各頁註記解讀。</footer>
 </div><script src="../lesson-assets/lessons.js" defer></script>
 </body></html>

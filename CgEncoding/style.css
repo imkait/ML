@@ -1146,6 +1146,23 @@ body {
     line-height: 1.7;
 }
 
+.lesson-video iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-gradient-start);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+}
+
+.lesson-video a {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--primary-light);
+}
+
 /* ===========================
    頁尾
    =========================== */

@@ -824,6 +824,14 @@ input[type="range"]::-webkit-slider-thumb:hover {
     margin-top: 2rem;
 }
 
+.lesson-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    margin: 1rem 0;
+}
+
 .info-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -981,5 +989,328 @@ input[type="range"]::-webkit-slider-thumb:hover {
 
     .step-controls {
         flex-wrap: wrap;
+    }
+}
+/* 一維切分練習 */
+.split-lab {
+    --lab-mint: #a7f3d0;
+    --lab-amber: #fde68a;
+    margin-bottom: 2rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid #355064;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #173044, #152134 58%);
+}
+
+.split-lab [hidden] {
+    display: none;
+}
+
+.split-lab-header,
+.split-task {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.split-lab-header h2 {
+    color: var(--lab-mint);
+    font-size: clamp(1.55rem, 4vw, 2.15rem);
+}
+
+.split-lab-header p,
+.split-task span,
+.split-explanation,
+.split-feedback,
+.split-tree-note,
+.sandbox-heading p {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+}
+
+.split-lab-header a {
+    color: var(--lab-mint);
+    text-underline-offset: 0.2em;
+}
+
+.split-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.15rem 0;
+    list-style: none;
+}
+
+.split-steps li {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid #40546b;
+    border-radius: 999px;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+}
+
+.split-steps [aria-current="step"] {
+    border-color: #6ee7b7;
+    background: #173f3d;
+    color: var(--lab-mint);
+    font-weight: 700;
+}
+
+.split-lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.split-workbench,
+.split-tree {
+    padding: clamp(0.65rem, 2vw, 1.15rem);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: #101c2d;
+}
+
+.split-task {
+    margin-bottom: 0.65rem;
+}
+
+.split-plot {
+    position: relative;
+    margin-bottom: 0.85rem;
+    padding: 0.9rem 0 0.6rem;
+    border: 1px solid #40546b;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(90deg, #233448 0 var(--cut), #182d40 var(--cut) 100%);
+}
+
+.split-plot::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--cut);
+    border-left: 2px dashed var(--lab-amber);
+    content: "";
+    pointer-events: none;
+}
+
+.split-plot ol {
+    display: flex;
+    list-style: none;
+}
+
+.split-plot li {
+    flex: 1 1 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+}
+
+.split-plot li strong {
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    color: #0f172a;
+    font-size: 0.8rem;
+}
+
+.split-sample-a {
+    background: #fda4af;
+}
+
+.split-sample-b {
+    background: #67e8f9;
+}
+
+.split-range-label,
+.split-score {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+    font-weight: 700;
+}
+
+.split-range-label output,
+.split-score output {
+    color: var(--lab-amber);
+    font-variant-numeric: tabular-nums;
+}
+
+.split-lab input[type="range"] {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    accent-color: var(--lab-amber);
+    cursor: ew-resize;
+}
+
+.split-lab input:disabled {
+    cursor: default;
+}
+
+.split-counts,
+.split-answers,
+.split-fork {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+}
+
+.split-counts {
+    margin: 0.5rem 0 0.7rem;
+}
+
+.split-counts div,
+.split-score {
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--radius-sm);
+    background: #203049;
+}
+
+.split-counts strong,
+.split-counts span,
+.split-score small {
+    display: block;
+}
+
+.split-counts span,
+.split-score small,
+.split-node span {
+    color: #cbd5e1;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.split-score output {
+    font-size: 1.45rem;
+}
+
+.split-explanation {
+    margin-top: 0.35rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.split-lab button,
+.split-lab select {
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid #51647b;
+    border-radius: var(--radius-sm);
+    background: #24364e;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+.split-lab button {
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.split-lab button:hover {
+    border-color: var(--lab-mint);
+}
+
+.split-lab :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--lab-amber);
+    outline-offset: 3px;
+}
+
+.split-lab button.split-primary {
+    margin-top: 0.75rem;
+    border-color: #86efac;
+    background: #86efac;
+    color: #0f2528;
+}
+
+.split-lab button.split-reset {
+    background: transparent;
+}
+
+.split-feedback {
+    margin-top: 0.8rem;
+    border-left: 2px solid #6ee7b7;
+    padding-left: 0.6rem;
+}
+
+.split-node {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.55rem 0.35rem;
+    border: 1px solid #40546b;
+    border-radius: var(--radius-sm);
+    background: #1b2c42;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.split-node strong {
+    font-size: 0.88rem;
+}
+
+.split-node.split-path {
+    border-color: #6ee7b7;
+    background: #173f3d;
+    color: var(--lab-mint);
+}
+
+#splitRootFork {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.split-edge {
+    padding: 0.28rem 0;
+    color: #cbd5e1;
+    text-align: center;
+    font-size: 0.79rem;
+}
+
+.split-edge::before {
+    content: "↓ ";
+}
+
+.split-tree-note {
+    margin-top: 0.7rem;
+}
+
+#splitPrediction select {
+    display: block;
+    width: 100%;
+    margin: 0.25rem 0 0.75rem;
+}
+
+#splitPrediction fieldset {
+    min-width: 0;
+    border: 0;
+}
+
+#splitPrediction legend {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.split-result {
+    padding: 0.6rem;
+    border: 1px solid #6ee7b7;
+    border-radius: var(--radius-sm);
+    color: var(--lab-mint);
+}
+
+.sandbox-heading {
+    margin-bottom: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .split-lab-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

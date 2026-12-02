@@ -893,6 +893,32 @@ body {
     color: var(--primary-light);
 }
 
+.lesson-video {
+    padding: 1rem 1.5rem;
+}
+
+.lesson-video h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+}
+
+.lesson-video iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-gradient-start);
+}
+
+.lesson-video .video-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--primary-light);
+}
+
 /* ===========================
    頁尾
    =========================== */
@@ -927,9 +953,247 @@ body {
     color: var(--primary-light);
 }
 
+/* PCA 3D projection */
+.pca-projection {
+    padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.pca-projection header {
+    margin-bottom: 1rem;
+}
+
+.pca-projection h2 {
+    font-size: 1.23rem;
+    color: #bfdbfe;
+}
+
+.pca-projection header p,
+.pca-projection-status,
+.pca-projection-hint,
+.pca-projection-legend {
+    color: #cbd5e1;
+    font-size: 0.875rem;
+}
+
+.pca-projection header p {
+    margin-top: 0.35rem;
+}
+
+.pca-projection [hidden] {
+    display: none;
+}
+
+.pca-projection-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.43fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.pca-projection-figure {
+    min-width: 0;
+}
+
+.pca-viewport {
+    position: relative;
+    height: clamp(270px, 45vw, 390px);
+    overflow: hidden;
+    background: #101c2f;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+}
+
+.pca-viewport canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+.pca-viewport canvas:active {
+    cursor: grabbing;
+}
+
+.pca-viewport.is-flat canvas {
+    cursor: default;
+    touch-action: auto;
+}
+
+.pca-view-name,
+.pca-axis-label {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    font-size: 0.74rem;
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(16, 28, 47, 0.9);
+}
+
+.pca-view-name {
+    top: 0.65rem;
+    left: 0.65rem;
+    color: #e2e8f0;
+    border: 1px solid var(--glass-border);
+}
+
+.pca-axis-label {
+    transform: translate(-50%, -50%);
+    color: #cbd5e1;
+    white-space: nowrap;
+}
+
+.pca-target-label {
+    color: var(--warning);
+}
+
+.pca-projection-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin-top: 0.65rem;
+}
+
+.pca-projection-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.pca-projection-legend i {
+    display: inline-block;
+    width: 0.52rem;
+    height: 0.52rem;
+}
+
+.pca-source-key {
+    background: var(--color-pca);
+    border-radius: 50%;
+}
+
+.pca-target-key {
+    background: var(--warning);
+    transform: rotate(45deg);
+}
+
+.pca-projection-legend .pca-line-key {
+    width: 0.95rem;
+    height: 0;
+    border-top: 2px dashed #94a3b8;
+}
+
+.pca-projection-controls,
+.pca-projection-controls fieldset {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.pca-projection-controls {
+    gap: 0.85rem;
+    padding: 0.8rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.pca-projection-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.pca-projection-controls button {
+    min-height: 44px;
+    padding: 0.35rem 0.4rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-light);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pca-projection-controls button[aria-pressed="true"] {
+    border-color: var(--color-pca);
+    background: #263f63;
+    color: #dbeafe;
+}
+
+.pca-projection-controls button:focus-visible,
+.pca-projection-controls input:focus-visible {
+    outline: 2px solid var(--warning);
+    outline-offset: 2px;
+}
+
+.pca-projection-controls fieldset {
+    border: 0;
+}
+
+.pca-projection-controls legend {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    font-size: 0.86rem;
+}
+
+.pca-projection-controls fieldset label,
+.pca-variance {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.65rem;
+    color: #cbd5e1;
+    font-size: 0.85rem;
+}
+
+.pca-projection-controls output {
+    color: var(--warning);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.pca-projection-controls input,
+.pca-variance meter {
+    width: 100%;
+    accent-color: var(--warning);
+}
+
+.pca-variance meter {
+    height: 0.65rem;
+    appearance: none;
+}
+
+.pca-variance meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 99px;
+    background: #344359;
+}
+
+.pca-variance meter::-webkit-meter-optimum-value {
+    background: var(--warning);
+    border-radius: 99px;
+}
+
+.pca-variance meter::-moz-meter-bar {
+    background: var(--warning);
+    border-radius: 99px;
+}
+
 /* ===========================
    RWD 響應式設計
    =========================== */
+@media (max-width: 768px) {
+    .pca-projection {
+        padding: 1rem;
+    }
+
+    .pca-projection-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (max-width: 768px) {
     .container {
         padding: 1rem;

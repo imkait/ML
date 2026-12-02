@@ -242,9 +242,9 @@ function normalize(v) {
  * 2. 用冪次迭代法找第一個特徵向量（方差最大的方向）
  * 3. 從 X 中移除該方向的投影（deflation），再求第二個
  *
- * @param {number[][]} X - 已標準化的矩陣 (n×d)
+ * @param {number[][]} X - 已中心化的矩陣 (n×d)
  * @param {number} k - 保留主成分數
- * @returns {{ coords: number[][], varRatio: number[] }}
+ * @returns {{ coords: number[][], varRatio: number[], eigenvectors: number[][] }}
  */
 function runPCA(X, k) {
     const n = X.length;
@@ -295,7 +295,7 @@ function runPCA(X, k) {
     // ④ 計算每個主成分的解釋變異量比例
     const varRatio = eigenvalues.map(ev => ev / totalVar);
 
-    return { coords, varRatio };
+    return { coords, varRatio, eigenvectors };
 }
 
 // ===========================

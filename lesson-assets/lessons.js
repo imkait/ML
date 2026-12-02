@@ -19,16 +19,20 @@ function initDataSplit() {
         const trainPct = +$('train').value;
         $('validation').max = Math.min(30, 90 - trainPct);
         if (+$('validation').value > +$('validation').max) $('validation').value = $('validation').max;
+        const validationPct = +$('validation').value;
         $('validationValue').textContent = $('validation').value;
+        $('testValue').value = 100 - trainPct - validationPct;
         const nTrain = Math.round(values.length * trainPct / 100);
-        const nVal = Math.round(values.length * +$('validation').value / 100);
+        const nVal = Math.round(values.length * validationPct / 100);
         const fit = leak ? values : values.slice(0, nTrain);
         const min = Math.min(...fit), max = Math.max(...fit);
         const scaled = values.at(-1) - min;
         const testScaled = scaled / (max - min);
         $('stage').innerHTML = `<p class="note">依資料順序分割；第 20 筆的 120 是刻意加入的極端值。</p><div class="grid-cells">${values.map((v, i) => `<div class="cell ${i < nTrain ? 'train' : i < nTrain + nVal ? 'validation' : 'test'}">${v}</div>`).join('')}</div><div class="legend"><span>● <b>青綠</b> 訓練 ${nTrain} 筆</span><span>● <b>橘黃</b> 驗證 ${nVal} 筆</span><span>● <b>粉紅</b> 測試 ${values.length - nTrain - nVal} 筆</span></div><div class="results">${metric('縮放器學得最小值', min)}${metric('縮放器學得最大值', max)}${metric('120 的縮放結果', testScaled.toFixed(2))}</div><p class="formula">(120 − ${min}) ÷ (${max} − ${min}) = ${testScaled.toFixed(2)}</p>`;
         $('insight').className = `callout${leak ? ' warn' : ''}`;
-        $('insight').textContent = leak ? '目前是錯誤示範：測試資料的 120 參與了縮放器的擬合。結果看似落在 0–1，卻偷看了測試集。' : '目前做法正確：只用訓練集擬合縮放器。測試值超過訓練範圍時，縮放結果可以大於 1。';
+        $('insight').innerHTML = leak
+            ? '目前是<strong class="keyword-test">錯誤示範</strong>：<strong class="keyword-test">測試資料的 120</strong> 參與了縮放器的擬合。結果看似落在 0–1，卻偷看了測試集。'
+            : '目前做法正確：<strong class="keyword-train">只用訓練集</strong>擬合縮放器。<strong class="keyword-test">測試值</strong>超過訓練範圍時，縮放結果可以<strong>大於 1</strong>。';
         $('leak').textContent = leak ? '切換：只用訓練集縮放' : '切換：錯誤地使用全部資料縮放';
     }
     watchRange('train', render); watchRange('validation', render);

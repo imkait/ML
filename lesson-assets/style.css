@@ -55,6 +55,12 @@ select{width:100%;padding:10px 12px;background:var(--bg);color:var(--text);borde
 .lesson{margin-top:20px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .lesson ul{padding-left:20px;margin:0;color:var(--muted)}
 .lesson li+li{margin-top:8px}
+[data-lesson="DataSplit"] .keyword-train{color:var(--accent)}
+[data-lesson="DataSplit"] .keyword-validation{color:var(--warm)}
+[data-lesson="DataSplit"] .keyword-test{color:var(--bad)}
+.lesson-video{margin-top:20px}
+.lesson-video iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16 / 9;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.lesson-video .video-link{display:inline-block;margin-top:12px}
 .footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 .tokenchoices{display:flex;flex-wrap:wrap;gap:9px}
 .choice{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;text-align:left}

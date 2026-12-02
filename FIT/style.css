@@ -490,6 +490,14 @@ input[type="range"]::-webkit-slider-thumb:hover {
 /* ===========================
    頁尾
    =========================== */
+.lesson-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1rem 0;
+    border: 0;
+}
+
 .footer {
     text-align: center;
     padding: 1.5rem;

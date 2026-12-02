@@ -87,6 +87,56 @@
             </div>
         </section>
 
+        <section class="method-section pca-projection" id="pcaProjection" aria-labelledby="pcaProjectionTitle">
+            <header>
+                <h2 id="pcaProjectionTitle">PCA 互動示範：三個特徵，怎麼投影？</h2>
+                <p>把三個特徵畫成 X₁、X₂、X₃。拖曳圖形換角度，或調整投影方向，看看投影保留了多少變異。</p>
+            </header>
+            <p class="pca-projection-status" id="pcaProjectionStatus" role="status">正在載入 3D 示範…</p>
+            <noscript><p>請啟用 JavaScript 以操作 3D 示範。</p></noscript>
+            <div class="pca-projection-grid" id="pcaProjectionDemo" hidden>
+                <figure class="pca-projection-figure">
+                    <div class="pca-viewport" id="pcaViewport" role="img" aria-label="三特徵散點與正交投影。藍色為原始資料點，琥珀色為投影點，虛線連接同一筆資料。">
+                        <span class="pca-view-name" id="pcaViewName" aria-hidden="true">3D 空間</span>
+                        <span class="pca-axis-label" id="pcaAxisX" aria-hidden="true">X₁</span>
+                        <span class="pca-axis-label" id="pcaAxisY" aria-hidden="true">X₂</span>
+                        <span class="pca-axis-label" id="pcaAxisZ" aria-hidden="true">X₃</span>
+                        <span class="pca-axis-label pca-target-label" id="pcaAxisU" aria-hidden="true">投影方向</span>
+                        <span class="pca-axis-label pca-target-label" id="pcaAxisV" aria-hidden="true" hidden>PC2</span>
+                    </div>
+                    <figcaption class="pca-projection-legend">
+                        <span><i class="pca-source-key" aria-hidden="true"></i>原始點</span>
+                        <span><i class="pca-target-key" aria-hidden="true"></i>投影點</span>
+                        <span><i class="pca-line-key" aria-hidden="true"></i>垂直投影線</span>
+                    </figcaption>
+                </figure>
+
+                <div class="pca-projection-controls">
+                    <div class="pca-projection-modes" role="group" aria-label="投影維度">
+                        <button type="button" id="pcaModeLine" aria-pressed="true">3D → 1D</button>
+                        <button type="button" id="pcaModePlane" aria-pressed="false">3D → 2D</button>
+                    </div>
+
+                    <fieldset id="pcaDirectionControls">
+                        <legend>調整直線方向</legend>
+                        <label for="pcaYaw">方位角 <output id="pcaYawValue" for="pcaYaw">55°</output></label>
+                        <input type="range" id="pcaYaw" min="-180" max="180" value="55">
+                        <label for="pcaPitch">仰角 <output id="pcaPitchValue" for="pcaPitch">18°</output></label>
+                        <input type="range" id="pcaPitch" min="-90" max="90" value="18">
+                        <button type="button" id="pcaAlign">對準 PC1</button>
+                    </fieldset>
+
+                    <div class="pca-variance">
+                        <label for="pcaVarianceMeter">保留的變異量</label>
+                        <output id="pcaVarianceValue" for="pcaYaw pcaPitch">—</output>
+                        <meter id="pcaVarianceMeter" min="0" max="100" value="0"></meter>
+                    </div>
+                    <p class="pca-projection-hint" id="pcaProjectionHint"></p>
+                    <button type="button" id="pcaFlatView" aria-pressed="false">只看投影結果</button>
+                </div>
+            </div>
+        </section>
+
         <!-- ============================
              第二步：選擇資料集
              ============================ -->
@@ -170,6 +220,7 @@
                         <div id="pcaInfo" class="result-info"></div>
                     </div>
                 </div>
+
             </div>
 
             <!-- 方法二：t-SNE -->
@@ -413,6 +464,21 @@
             </div>
         </section>
 
+        <section class="method-section lesson-video" aria-labelledby="lesson-video-title">
+            <h2 id="lesson-video-title">教學影片</h2>
+            <iframe
+                src="https://www.youtube.com/embed/tq0vgIj161U"
+                title="資料降維教材附錄影片"
+                width="560"
+                height="315"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+            <a class="video-link" href="https://youtu.be/tq0vgIj161U" target="_blank" rel="noopener noreferrer">在 YouTube 觀看</a>
+        </section>
+
         <!-- 頁尾 -->
         <footer class="footer">
             <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
@@ -421,6 +487,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script defer src="pca-projection.js"></script>
 </body>
 
 </html>

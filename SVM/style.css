@@ -517,6 +517,10 @@ button:hover {
     padding: 2rem;
 }
 
+.video-card + .video-card {
+    margin-top: 1.5rem;
+}
+
 .video-card:hover {
     border-color: rgba(139, 92, 246, 0.3);
     box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.2);
