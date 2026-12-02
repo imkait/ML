@@ -8,14 +8,16 @@
     <meta name="description" content="互動式學習混淆矩陣 (Confusion Matrix)、Precision、Recall 與 F1-Score 的計算原理">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
     <div class="container">
         <!-- 頁首區塊 -->
-        <header class="header">
-            <h1>📊 混淆矩陣與評估指標</h1>
-            <p class="subtitle">互動式探索分類模型的評估方法</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Confusion Matrix &amp; Evaluation Metrics</span>
+          <h1>混淆矩陣與評估指標</h1>
+          <p class="topic-hero__lead">互動式探索分類模型的評估方法</p>
         </header>
 
         <!-- 主要內容區 -->
@@ -184,23 +186,17 @@
             </div>
         </section>
 
-        <section class="info-section card" aria-labelledby="lessonVideoTitle">
-            <h2 id="lessonVideoTitle">混淆矩陣教學影片</h2>
-            <iframe class="lesson-video" title="混淆矩陣教學影片"
-                src="https://www.youtube.com/embed/jz1lTfrmJmw" loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <a href="https://www.youtube.com/watch?v=jz1lTfrmJmw">在 YouTube 觀看影片</a>
-        </section>
+        <topic-videos id="lessonVideoTitle">
+          <a href="https://www.youtube.com/watch?v=jz1lTfrmJmw" target="_blank" rel="noopener noreferrer">混淆矩陣教學影片</a>
+        </topic-videos>
 
         <!-- 頁尾 -->
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

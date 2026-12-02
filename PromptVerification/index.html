@@ -10,21 +10,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="PromptVerification">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>提示語與生成結果查證</h1><p class="lead">組合提示語，再對照查證清單，練習向模型清楚表達需求。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Prompt Writing &amp; Verification</span>
+      <h1>提示語與生成結果查證</h1>
+      <p class="topic-hero__lead">組合提示語，再對照查證清單，練習向模型清楚表達需求。</p>
+    </header>
     <main>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
       <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>明確的任務、背景、對象與輸出格式有助於取得較合用的回答。</li><li>提示語改善可用性，但不能保證正確；涉及事實的內容仍須查原始資料。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>加入背景、對象與查證要求，比較提示語完整度，再選擇應查核的內容。</p><p class="note"><strong>閱讀結果前：</strong>本頁不呼叫真實語言模型，僅示範提示語設計與查證流程。</p></section></div>
+      <topic-videos id="videoTitle">
+        <a href="https://www.youtube.com/watch?v=Y2HEw4FH9y8" target="_blank" rel="noopener noreferrer">補充影片（一）</a>
+        <a href="https://www.youtube.com/watch?v=ZUAyj-1V3Yc" target="_blank" rel="noopener noreferrer">補充影片（二）</a>
+      </topic-videos>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"PromptVerification","title":"提示語與生成結果查證","mode":"prompt","lead":"組合提示語，再對照查證清單，練習向模型清楚表達需求。","concepts":["明確的任務、背景、對象與輸出格式有助於取得較合用的回答。","提示語改善可用性，但不能保證正確；涉及事實的內容仍須查原始資料。"],"task":"加入背景、對象與查證要求，比較提示語完整度，再選擇應查核的內容。","caution":"本頁不呼叫真實語言模型，僅示範提示語設計與查證流程。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"PromptVerification","englishTitle":"Prompt Writing & Verification","title":"提示語與生成結果查證","mode":"prompt","lead":"組合提示語，再對照查證清單，練習向模型清楚表達需求。","concepts":["明確的任務、背景、對象與輸出格式有助於取得較合用的回答。","提示語改善可用性，但不能保證正確；涉及事實的內容仍須查原始資料。"],"task":"加入背景、對象與查證要求，比較提示語完整度，再選擇應查核的內容。","caution":"本頁不呼叫真實語言模型，僅示範提示語設計與查證流程。","videos":[{"youtubeId":"Y2HEw4FH9y8","title":"補充影片（一）"},{"youtubeId":"ZUAyj-1V3Yc","title":"補充影片（二）"}]}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

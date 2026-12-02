@@ -10,11 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-lesson="Fairness">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>群組偏差與模型公平性</h1><p class="lead">比較群組樣本比例與漏報率，看見整體準確率可能掩蓋的差異。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Group Bias &amp; Model Fairness</span>
+      <h1>群組偏差與模型公平性</h1>
+      <p class="topic-hero__lead">比較群組樣本比例與漏報率，看見整體準確率可能掩蓋的差異。</p>
+    </header>
     <main>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
@@ -24,9 +28,11 @@
       </div>
       <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>整體表現良好，不代表每個群組都有相近的錯誤率。</li><li>公平性有多種定義，應先釐清情境、群組與錯誤成本，再選擇評估方式。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>調整 B 組分數與比例，觀察整體與分組指標是否一致。</p><p class="note"><strong>閱讀結果前：</strong>群組與分數皆為教學模擬；不能由此推論任何真實群體的能力。</p></section></div>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
   
   <script src="../lesson-assets/lessons.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

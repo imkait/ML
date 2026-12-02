@@ -11,14 +11,16 @@
     <!-- 引入 Three.js 與 OrbitControls -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
     <div class="container">
         <!-- 頁首區塊 -->
-        <header class="header">
-            <h1>📊 主成分分析（PCA）</h1>
-            <p class="subtitle">用三個特徵的資料，觀察主成分方向，以及資料如何投影到二維平面或一維直線。</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Principal Component Analysis</span>
+          <h1>主成分分析（PCA）</h1>
+          <p class="topic-hero__lead">用三個特徵的資料，觀察主成分方向，以及資料如何投影到二維平面或一維直線。</p>
         </header>
 
         <!-- 主要內容區 -->
@@ -175,30 +177,17 @@
             </div>
         </section>
 
-        <section class="video-section" aria-labelledby="pcaVideoTitle">
-            <h2 id="pcaVideoTitle">PCA 教學影片</h2>
-            <div class="video-card">
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/J-zMBJ_qQbg"
-                        title="PCA 教學影片" loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-description">
-                    <h3>主成分分析（PCA）</h3>
-                    <a href="https://www.youtube.com/watch?v=J-zMBJ_qQbg">在 YouTube 觀看影片</a>
-                </div>
-            </div>
-        </section>
+        <topic-videos id="pcaVideoTitle">
+          <a href="https://www.youtube.com/watch?v=J-zMBJ_qQbg" target="_blank" rel="noopener noreferrer">主成分分析（PCA）</a>
+        </topic-videos>
 
         <!-- 頁尾 -->
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

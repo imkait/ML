@@ -180,30 +180,6 @@ function confusion(rows, threshold) {
     return {...count,accuracy:(count.tp+count.tn)/rows.length,precision,recall,f1:precision+recall?2*precision*recall/(precision+recall):0};
 }
 
-function initImbalance() {
-    function render() {
-        const nPos=Math.round(200*+$('prevalence').value/100), threshold=+$('threshold').value/100;
-        const random=rng(42);
-        const rows=Array.from({length:200},(_,i)=>({label:i<nPos?1:0,score:i<nPos?.32+.66*random():.04+.67*random()}));
-        const c=confusion(rows,threshold);
-        $('stage').innerHTML=`<div class="results">${metric('Accuracy',percent(c.accuracy))}${metric('Precision',percent(c.precision))}${metric('Recall',percent(c.recall))}${metric('F1',percent(c.f1))}</div><div class="matrix"><div><strong>${c.tp}</strong>TP：真陽性</div><div><strong>${c.fp}</strong>FP：偽陽性</div><div><strong>${c.fn}</strong>FN：偽陰性</div><div><strong>${c.tn}</strong>TN：真陰性</div></div><p class="note">以下分數分布中，青綠為正樣本，藍色為負樣本；白線為閾值。</p><canvas id="scoreChart" width="600" height="180" role="img" aria-label="正負樣本分數分布與分類閾值"></canvas>`;
-        const canvas=$('scoreChart'),ctx=canvas.getContext('2d');
-        ctx.fillStyle='#0d1d30';ctx.fillRect(0,0,600,180);
-        const bins=20, pos=Array(bins).fill(0),neg=Array(bins).fill(0);
-        rows.forEach(r=>{const bin=Math.max(0,Math.min(19,Math.floor(r.score*bins)));(r.label?pos:neg)[bin]++;});
-        const max=Math.max(...pos.map((n,i)=>n+neg[i]),1);
-        for(let i=0;i<bins;i++){
-            const x=i*30+2,nh=neg[i]/max*140,ph=pos[i]/max*140;
-            ctx.fillStyle='#81b8ff';ctx.fillRect(x,156-nh,24,nh);
-            ctx.fillStyle='#5de0c3';ctx.fillRect(x,156-nh-ph,24,ph);
-        }
-        ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(threshold*600,8);ctx.lineTo(threshold*600,160);ctx.stroke();
-        ctx.fillStyle='#b6c7d6';ctx.font='12px sans-serif';ctx.fillText('0',3,175);ctx.fillText('預測分數 → 1',510,175);
-        $('insight').textContent=`正樣本 ${nPos} 筆、負樣本 ${200-nPos} 筆。若全部預測為負類，Accuracy 仍有 ${percent((200-nPos)/200)}，但 Recall 為 0%。`;
-    }
-    watchRange('prevalence',render);watchRange('threshold',render);render();
-}
-
 function initFairness() {
     function groupRows(count, shift, seed) {
         const random=rng(seed), positives=Math.round(count*.3);
@@ -259,5 +235,5 @@ function initNextToken() {
     watchRange('temperature',render);render();
 }
 
-const initializers={DataSplit:initDataSplit,Backprop:initBackprop,Attention:initAttention,RandomForest:initRandomForest,Imbalance:initImbalance,Fairness:initFairness,NextToken:initNextToken};
+const initializers={DataSplit:initDataSplit,Backprop:initBackprop,Attention:initAttention,RandomForest:initRandomForest,Fairness:initFairness,NextToken:initNextToken};
 if(initializers[lesson])initializers[lesson]();

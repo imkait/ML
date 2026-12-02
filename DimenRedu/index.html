@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
@@ -18,9 +19,10 @@
         <!-- ============================
              頁首：標題
              ============================ -->
-        <header class="header">
-            <h1>🔭 Dimensionality Reduction 資料降維</h1>
-            <p class="subtitle">互動式機器學習基礎教學</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Dimensionality Reduction</span>
+          <h1>Dimensionality Reduction 資料降維</h1>
+          <p class="topic-hero__lead">互動式機器學習基礎教學</p>
         </header>
 
         <!-- ============================
@@ -464,30 +466,18 @@
             </div>
         </section>
 
-        <section class="method-section lesson-video" aria-labelledby="lesson-video-title">
-            <h2 id="lesson-video-title">教學影片</h2>
-            <iframe
-                src="https://www.youtube.com/embed/tq0vgIj161U"
-                title="資料降維教材附錄影片"
-                width="560"
-                height="315"
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture"
-                allowfullscreen>
-            </iframe>
-            <a class="video-link" href="https://youtu.be/tq0vgIj161U" target="_blank" rel="noopener noreferrer">在 YouTube 觀看</a>
-        </section>
+        <topic-videos id="lesson-video-title">
+          <a href="https://www.youtube.com/watch?v=tq0vgIj161U" target="_blank" rel="noopener noreferrer">資料降維教材附錄影片</a>
+        </topic-videos>
 
         <!-- 頁尾 -->
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
     <script defer src="pca-projection.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

@@ -9,10 +9,6 @@ button{cursor:pointer}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:.9rem}
 .home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
 .home:hover,.home:focus-visible{border-color:var(--accent);color:var(--accent)}
-.hero{padding:60px 0 34px;max-width:820px}
-.eyebrow{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
-h1{font-size:clamp(2.2rem,5vw,4.3rem);line-height:1.2;letter-spacing:-.04em;margin:12px 0}
-.lead{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);margin:0;max-width:720px}
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:18px;align-items:start}
 .card{background:linear-gradient(155deg,rgba(28,50,75,.96),rgba(17,34,55,.97));border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
 .card h2{font-size:1.23rem;margin:0 0 16px;letter-spacing:.01em}
@@ -58,14 +54,12 @@ select{width:100%;padding:10px 12px;background:var(--bg);color:var(--text);borde
 [data-lesson="DataSplit"] .keyword-train{color:var(--accent)}
 [data-lesson="DataSplit"] .keyword-validation{color:var(--warm)}
 [data-lesson="DataSplit"] .keyword-test{color:var(--bad)}
-.lesson-video{margin-top:20px}
-.lesson-video iframe{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16 / 9;background:var(--bg);border:1px solid var(--line);border-radius:10px}
-.lesson-video .video-link{display:inline-block;margin-top:12px}
 .footer{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 .tokenchoices{display:flex;flex-wrap:wrap;gap:9px}
 .choice{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;text-align:left}
 .choice strong{display:block;color:var(--accent)}
 .choice:hover{border-color:var(--accent)}
 .matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.matrix div{text-align:center;border:1px solid var(--line);border-radius:9px;padding:11px;background:rgba(8,24,42,.5)}.matrix strong{display:block;font-size:1.3rem}
-@media(max-width:820px){.layout,.lesson{grid-template-columns:1fr}.hero{padding:38px 0 26px}.shell{padding:18px 14px 45px}.card{padding:18px}}
+@media(max-width:820px){.layout,.lesson{grid-template-columns:1fr}.shell{padding:18px 14px 45px}.card{padding:18px}}
+.lesson-note { margin: 20px 0 0; color: var(--muted); font-size: .85rem; }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barfill{transition:none}}

@@ -11,15 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
   <div class="container">
     <!-- 頁首區塊：延續 Perceptron(01) 與 MLP(02) 課程脈絡 -->
-    <header class="header">
-      <div class="eyebrow">DEEP LEARNING FOUNDATIONS · 03</div>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Backpropagation · 03</span>
       <h1>反向傳播與<span>鏈式法則</span></h1>
-      <p class="subtitle">用一個雙層小網路，親眼看見預測誤差如何從輸出端「往回分攤責任」給每一層權重。</p>
+      <p class="topic-hero__lead">用一個雙層小網路，親眼看見預測誤差如何從輸出端「往回分攤責任」給每一層權重。</p>
       <nav class="quick-nav" aria-label="本頁導覽">
         <a href="#concepts">為什麼能往回傳</a>
         <a href="#playground">計算圖互動實驗</a>
@@ -367,24 +368,21 @@
       </section>
     </main>
 
-    <section class="card lesson-video-section" aria-labelledby="lessonVideoTitle">
-      <h2 id="lessonVideoTitle">反向傳播教學影片</h2>
-      <iframe class="lesson-video" title="反向傳播教學影片"
-        src="https://www.youtube.com/embed/IACj67K3ZyU" loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-      <a href="https://www.youtube.com/watch?v=IACj67K3ZyU">在 YouTube 觀看影片</a>
-    </section>
+    <topic-videos id="lessonVideoTitle">
+      <a href="https://www.youtube.com/watch?v=IACj67K3ZyU" target="_blank" rel="noopener noreferrer">反向傳播教學影片</a>
+    </topic-videos>
 
     <!-- 頁尾 -->
-    <footer class="footer">
+    <div class="footer">
       <span>🎓 高雄市立楠梓高中互動式機器學習教學平台｜反向傳播與鏈式法則</span>
       <div class="footer-links">
         <a href="../MLP/index.html">← 上一課：多層感知器 (MLP)</a>
-        <a href="../index.html">返回課程首頁</a>
       </div>
-    </footer>
+    </div>
+    <topic-footer></topic-footer>
   </div>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

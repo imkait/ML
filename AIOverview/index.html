@@ -10,21 +10,127 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <style>
+    .term-ai { --term-color: #dcc5ff; }
+    .term-ml { --term-color: var(--blue); }
+    .term-dl { --term-color: var(--accent); }
+    .term-gen { --term-color: var(--warm); }
+    .term-detail { --term-color: #fff0ab; }
+    .keyword { color: var(--term-color); font-weight: 800; }
+    .topic-hero h1 .keyword { white-space: nowrap; }
+    .ai-map { margin: 0 0 18px; }
+    .ai-map__diagram {
+      --inset: clamp(8px, 2vw, 24px);
+      display: grid;
+      isolation: isolate;
+      grid-template-columns: var(--inset) var(--inset) repeat(3, minmax(0, 1fr)) var(--inset);
+      grid-template-rows: auto auto auto auto var(--inset) var(--inset) var(--inset);
+    }
+    .ai-map__boundary {
+      border: 1px solid;
+      border-radius: 12px;
+      z-index: -1;
+    }
+    .ai-map__boundary--ai { grid-area: 1 / 1 / 8 / 7; background: #102338; border-color: #526d86; }
+    .ai-map__boundary--ml { grid-area: 2 / 2 / 7 / 6; background: #183953; border-color: #6391b3; }
+    .ai-map__boundary--dl { grid-area: 3 / 3 / 6 / 5; background: #17464c; border-color: var(--accent); }
+    .ai-map__label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 14px;
+      padding: 10px clamp(8px, 2vw, 20px);
+      margin: 0;
+    }
+    .ai-map__label small { color: var(--muted); font-size: .875rem; }
+    .ai-map__label--ai { grid-area: 1 / 1 / 2 / 7; }
+    .ai-map__label--ml { grid-area: 2 / 2 / 3 / 6; }
+    .ai-map__label--dl { grid-area: 3 / 3 / 4 / 5; }
+    .ai-map__label--gen {
+      grid-area: 4 / 4 / 5 / 6;
+      margin-inline-end: var(--inset);
+      border: 2px dashed var(--warm);
+      border-radius: 10px;
+      background: rgb(255 193 118 / .10);
+    }
+    .ai-map figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+    .ai-definitions { margin-bottom: 18px; }
+    .ai-definitions dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin: 0;
+    }
+    .ai-definitions dl > div {
+      border: 1px solid var(--line);
+      border-block-start: 3px solid var(--term-color);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 14px 16px;
+    }
+    .ai-definitions dd { margin: 5px 0 0; }
+    .ai-definitions dd small { display: block; margin-top: 8px; color: var(--muted); font-size: .875rem; }
+    @media (min-width: 560px) {
+      .ai-definitions dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .ai-definitions dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="AIOverview">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>AI、機器學習、深度學習與生成式 AI</h1><p class="lead">看生活中的系統，判斷最貼近哪一種 AI 技術。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / AI, Machine Learning, Deep Learning &amp; Generative AI</span>
+      <h1><span class="keyword term-ai">AI</span>、<span class="keyword term-ml">機器學習</span>、<span class="keyword term-dl">深度學習</span>與<span class="keyword term-gen">生成式 AI</span></h1>
+      <p class="topic-hero__lead">看生活中的系統，判斷最貼近哪一種 <strong class="keyword term-ai">AI 技術</strong>。</p>
+    </header>
     <main>
+      <figure class="card ai-map" aria-labelledby="aiMapTitle">
+        <h2 id="aiMapTitle">AI 技術關係圖</h2>
+        <div class="ai-map__diagram" aria-hidden="true">
+          <div class="ai-map__boundary ai-map__boundary--ai"></div>
+          <div class="ai-map__boundary ai-map__boundary--ml"></div>
+          <div class="ai-map__boundary ai-map__boundary--dl"></div>
+          <p class="ai-map__label ai-map__label--ai"><strong class="keyword term-ai">人工智慧（AI）</strong><small>包含<strong class="keyword term-detail">規則式系統</strong></small></p>
+          <p class="ai-map__label ai-map__label--ml"><strong class="keyword term-ml">機器學習（ML）</strong><small class="keyword term-detail">從資料學習</small></p>
+          <p class="ai-map__label ai-map__label--dl"><strong class="keyword term-dl">深度學習（DL）</strong><small>使用<strong class="keyword term-detail">多層神經網路</strong></small></p>
+          <p class="ai-map__label ai-map__label--gen"><strong class="keyword term-gen">生成式 AI</strong><small class="keyword term-detail">產生新內容</small></p>
+        </div>
+        <figcaption>從實線框可以看出<strong class="keyword term-ai">人工智慧</strong>包含<strong class="keyword term-ml">機器學習</strong>，其中又包含<strong class="keyword term-dl">深度學習</strong>。虛線框標出<strong class="keyword term-gen">生成式 AI</strong>，它可以用<strong class="keyword term-dl">深度學習</strong>生成圖片，也可以用較早期的<strong class="keyword term-detail">統計模型</strong>生成文字。</figcaption>
+      </figure>
+      <section class="card ai-definitions" aria-labelledby="aiDefinitionsTitle">
+        <h2 id="aiDefinitionsTitle">基本定義</h2>
+        <dl>
+          <div class="term-ai">
+            <dt class="keyword">人工智慧（AI）</dt>
+            <dd>讓電腦執行通常需要人類智能的任務，例如<strong class="keyword term-detail">辨識、推理或規劃</strong>。<small>例如，西洋棋程式搜尋可能的走法，選出有利的一步。</small></dd>
+          </div>
+          <div class="term-ml">
+            <dt class="keyword">機器學習（ML）</dt>
+            <dd>讓電腦<strong class="keyword term-detail">從資料學習</strong>，找出可用來預測或判斷的規律。<small>例如，根據過去的郵件學習辨識垃圾郵件。</small></dd>
+          </div>
+          <div class="term-dl">
+            <dt class="keyword">深度學習（DL）</dt>
+            <dd>運用<strong class="keyword term-detail">多層神經網路</strong>，逐層從資料中學習特徵的<strong class="keyword term-ml">機器學習</strong>方法。<small>例如，將一段語音轉成文字。</small></dd>
+          </div>
+          <div class="term-gen">
+            <dt class="keyword">生成式 AI</dt>
+            <dd>以<strong class="keyword term-detail">產生新內容</strong>為目的的<strong class="keyword term-ai">人工智慧</strong>，可以生成文字、圖片、聲音等。<small>例如，依照提示寫出一則短篇故事。</small></dd>
+          </div>
+        </dl>
+      </section>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>人工智慧是讓系統執行通常需要人類智能的任務；機器學習是從資料學得規則的方法。</li><li>深度學習是使用多層神經網路的機器學習；生成式 AI 的重點是產生新內容。這些類別可能彼此包含。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>切換案例並選出最貼近的技術，說明你的判斷依據。</p><p class="note"><strong>閱讀結果前：</strong>為了練習分類，每題只選最貼近的一項；真實系統可能同時符合多個名稱。</p></section></div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li><span class="keyword term-ai">人工智慧</span>是讓系統執行通常需要人類智能的任務；<span class="keyword term-ml">機器學習</span>是從資料學得規則的方法。</li><li><span class="keyword term-dl">深度學習</span>是使用<span class="keyword term-detail">多層神經網路</span>的<span class="keyword term-ml">機器學習</span>；<span class="keyword term-gen">生成式 AI</span>的重點是<span class="keyword term-detail">產生新內容</span>。這些類別可能彼此包含。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><span class="keyword term-detail">試試看</span>。切換案例並選出最貼近的技術，說明你的判斷依據。</p><p class="note">為了練習分類，<span class="keyword term-detail">每題只選最貼近的一項</span>。真實系統可能同時符合多個名稱。</p></section></div>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"AIOverview","title":"AI、機器學習、深度學習與生成式 AI","mode":"quiz","lead":"看生活中的系統，判斷最貼近哪一種 AI 技術。","concepts":["人工智慧是讓系統執行通常需要人類智能的任務；機器學習是從資料學得規則的方法。","深度學習是使用多層神經網路的機器學習；生成式 AI 的重點是產生新內容。這些類別可能彼此包含。"],"task":"切換案例並選出最貼近的技術，說明你的判斷依據。","caution":"為了練習分類，每題只選最貼近的一項；真實系統可能同時符合多個名稱。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"AIOverview","englishTitle":"AI, Machine Learning, Deep Learning & Generative AI","title":"AI、機器學習、深度學習與生成式 AI","mode":"quiz","lead":"看生活中的系統，判斷最貼近哪一種 AI 技術。","concepts":["人工智慧是讓系統執行通常需要人類智能的任務；機器學習是從資料學得規則的方法。","深度學習是使用多層神經網路的機器學習；生成式 AI 的重點是產生新內容。這些類別可能彼此包含。"],"task":"切換案例並選出最貼近的技術，說明你的判斷依據。","caution":"為了練習分類，每題只選最貼近的一項；真實系統可能同時符合多個名稱。"}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

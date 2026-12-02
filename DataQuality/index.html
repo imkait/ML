@@ -3,28 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="清理一張小資料表，觀察缺失值與重複資料如何影響統計。">
+  <meta name="description" content="切換缺失值與重複資料的處理方式，觀察平均值和群組比例如何改變。">
   <title>缺失值、重複資料與抽樣偏差｜楠梓高中 AI 互動教學</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="DataQuality">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>缺失值、重複資料與抽樣偏差</h1><p class="lead">清理一張小資料表，觀察缺失值與重複資料如何影響統計。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Missing Values, Duplicates &amp; Sampling Bias</span>
+      <h1><strong class="keyword term-missing">缺失值</strong>、<strong class="keyword term-duplicate">重複資料</strong>與<strong class="keyword term-sampling">抽樣偏差</strong></h1>
+      <p class="topic-hero__lead">切換<strong class="keyword term-missing">缺失值</strong>與<strong class="keyword term-duplicate">重複資料</strong>的處理方式，觀察平均值和群組比例如何改變。</p>
+    </header>
     <main>
+      <section class="card model-guide">
+        <h2><strong class="keyword term-missing">缺失值</strong>怎麼處理？</h2>
+        <p>先問資料為什麼缺失。沒填學習時數可能是忘了填，也可能是設備沒有記錄。</p>
+        <dl class="steps">
+          <div class="step"><dt><strong class="keyword term-missing">保留缺失</strong></dt><dd>需要保留整筆紀錄，而且分析工具能處理空值時適用。例如，某位同學漏填學習時數，仍可保留他的群組資料。計算平均時數時，只使用有填時數的紀錄。</dd></div>
+          <div class="step"><dt><strong class="keyword term-missing">刪除該列</strong></dt><dd>少量紀錄缺少關鍵欄位，且確認刪除後仍能代表原本的群體時，可考慮刪除。例如，少數問卷因上傳中斷而缺了大部分答案。刪除後要比較各組比例。</dd></div>
+          <div class="step"><dt><strong class="keyword term-missing">以已知平均值補入</strong></dt><dd>數值欄位只有少量缺失、分布沒有明顯偏斜，而且後續工具需要完整數值時，可先試用。例如，多數同學每週讀 4 到 6 小時，只有一筆漏填。平均補值會讓數值看起來更集中。</dd></div>
+        </dl>
+      </section>
+      <section class="card model-guide">
+        <h2><strong class="keyword term-duplicate">重複資料</strong>要保留還是刪除？</h2>
+        <p>先確認每列應代表什麼，再判斷兩列是否記錄了<strong class="keyword term-detail">同一次觀測</strong>。</p>
+        <dl class="steps">
+          <div class="step"><dt><strong class="keyword term-duplicate">保留重複列</strong></dt><dd>若兩列雖然數值相同，實際上各自代表一次觀測，就要保留。例如，兩位同學都讀了 5 小時，仍是兩筆不同的紀錄。</dd></div>
+          <div class="step"><dt><strong class="keyword term-duplicate">去除重複列</strong></dt><dd>同一次觀測被重複存入時，保留一筆即可。例如，同一份問卷被匯入兩次，可用填答編號核對後去重。</dd></div>
+        </dl>
+      </section>
+      <section class="card model-guide">
+        <h2><strong class="keyword term-sampling">抽樣偏差</strong>要從資料來源處理</h2>
+        <p>先把收集到的樣本和想研究的群體比較，找出哪些人或情境收得太少。</p>
+        <dl class="steps">
+          <div class="step"><dt>補收代表不足的樣本</dt><dd>例如，想了解全校學生的學習時數，卻大多只收到高一的問卷。應補收其他年級的資料，再檢查各年級的比例。</dd></div>
+        </dl>
+      </section>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>缺失資料需要先查原因，再決定補值、刪除或保留缺失訊號。</li><li>重複資料可能讓某些樣本被過度代表；抽樣偏差無法只靠補值或去重解決。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>切換補值與去重方式，比較平均值和群組比例。</p><p class="note"><strong>閱讀結果前：</strong>示範只用小資料表；實務上須記錄處理規則並避免用測試資料估計補值。</p></section></div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>清理前先查<strong class="keyword term-missing">缺失值</strong>的原因，並確認<strong class="keyword term-duplicate">重複資料</strong>是否來自同一次觀測。</li><li>清理後比較筆數、平均時數和群組比例。遇到<strong class="keyword term-sampling">抽樣偏差</strong>時，要回頭檢查資料是怎麼收集的。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>切換<strong class="keyword term-missing">保留缺失</strong>、<strong class="keyword term-missing">刪除該列</strong>與<strong class="keyword term-missing">以已知平均值補入</strong>，再比較去重前後的平均時數和<strong class="keyword term-sampling">B 組比例</strong>。</p><p class="note"><strong>閱讀結果前：</strong>如果資料用來訓練模型，請用<strong class="keyword term-detail">訓練集</strong>計算補值所需的平均值，再將同一個數值套用到驗證集和測試集。</p></section></div>
+      <topic-videos id="videoTitle">
+        <a href="https://www.youtube.com/watch?v=tb2PjZZPXug" target="_blank" rel="noopener noreferrer">補充影片</a>
+      </topic-videos>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"DataQuality","title":"缺失值、重複資料與抽樣偏差","mode":"quality","lead":"清理一張小資料表，觀察缺失值與重複資料如何影響統計。","concepts":["缺失資料需要先查原因，再決定補值、刪除或保留缺失訊號。","重複資料可能讓某些樣本被過度代表；抽樣偏差無法只靠補值或去重解決。"],"task":"切換補值與去重方式，比較平均值和群組比例。","caution":"示範只用小資料表；實務上須記錄處理規則並避免用測試資料估計補值。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"DataQuality","englishTitle":"Missing Values, Duplicates & Sampling Bias","title":"**缺失值**、**重複資料**與**抽樣偏差**","mode":"quality","lead":"切換**缺失值**與**重複資料**的處理方式，觀察平均值和群組比例如何改變。","keywords":{"以已知平均值補入":"missing","保留缺失":"missing","刪除該列":"missing","平均值補入":"missing","缺失值":"missing","缺失":"missing","補值":"missing","去除重複列":"duplicate","保留重複列":"duplicate","重複資料":"duplicate","重複列":"duplicate","抽樣偏差":"sampling","B 組比例":"sampling","平均時數":"detail"},"sections":[{"title":"**缺失值**怎麼處理？","intro":"先問資料為什麼缺失。沒填學習時數可能是忘了填，也可能是設備沒有記錄。","terms":[{"name":"保留缺失","definition":"需要保留整筆紀錄，而且分析工具能處理空值時適用。例如，某位同學漏填學習時數，仍可保留他的群組資料。計算平均時數時，只使用有填時數的紀錄。"},{"name":"刪除該列","definition":"少量紀錄缺少關鍵欄位，且確認刪除後仍能代表原本的群體時，可考慮刪除。例如，少數問卷因上傳中斷而缺了大部分答案。刪除後要比較各組比例。"},{"name":"以已知平均值補入","definition":"數值欄位只有少量缺失、分布沒有明顯偏斜，而且後續工具需要完整數值時，可先試用。例如，多數同學每週讀 4 到 6 小時，只有一筆漏填。平均補值會讓數值看起來更集中。"}]},{"title":"**重複資料**要保留還是刪除？","intro":"先確認每列應代表什麼，再判斷兩列是否記錄了**同一次觀測**。","terms":[{"name":"保留重複列","definition":"若兩列雖然數值相同，實際上各自代表一次觀測，就要保留。例如，兩位同學都讀了 5 小時，仍是兩筆不同的紀錄。"},{"name":"去除重複列","definition":"同一次觀測被重複存入時，保留一筆即可。例如，同一份問卷被匯入兩次，可用填答編號核對後去重。"}]},{"title":"**抽樣偏差**要從資料來源處理","intro":"先把收集到的樣本和想研究的群體比較，找出哪些人或情境收得太少。","terms":[{"name":"補收代表不足的樣本","definition":"例如，想了解全校學生的學習時數，卻大多只收到高一的問卷。應補收其他年級的資料，再檢查各年級的比例。"}]}],"concepts":["清理前先查**缺失值**的原因，並確認**重複資料**是否來自同一次觀測。","清理後比較筆數、平均時數和群組比例。遇到**抽樣偏差**時，要回頭檢查資料是怎麼收集的。"],"task":"切換**保留缺失**、**刪除該列**與**以已知平均值補入**，再比較去重前後的平均時數和**B 組比例**。","caution":"如果資料用來訓練模型，請用**訓練集**計算補值所需的平均值，再將同一個數值套用到驗證集和測試集。","videos":[{"youtubeId":"tb2PjZZPXug","title":"補充影片"}]}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

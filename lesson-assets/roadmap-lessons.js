@@ -3,9 +3,41 @@
   const controls = document.getElementById('controls');
   const stage = document.getElementById('stage');
   const insight = document.getElementById('insight');
+  const pipelineSteps = config.phases?.flatMap(phase => phase.steps.map(step => ({ title: step.title, color: phase.color })));
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const metric = (label, value) => `<div class="metric"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`;
-  const set = (html, message, warn = false) => { stage.innerHTML = html; insight.textContent = message; insight.classList.toggle('warn', warn); };
+  const keywords = {
+    AIOverview: {
+      '人工智慧（規則式）': 'ai', '機器學習': 'ml', '深度學習': 'dl', '生成式 AI': 'gen',
+      '人工寫好': 'detail', '規則由人寫入': 'detail', '從資料學習': 'detail', '過去成績資料': 'detail',
+      '多層神經網路': 'detail', '產生一張新圖片': 'detail', '產生新內容': 'detail'
+    },
+    TaskTypes: {
+      '分類': 'classification', '回歸': 'regression', '分群': 'clustering', '生成': 'generation', '序列決策': 'decision',
+      '垃圾郵件或正常郵件': 'detail', '用電量是多少度': 'detail', '未標記顧客資料': 'detail',
+      '相似群組': 'detail', '新的短篇故事': 'detail', '每走一步': 'detail', '抵達出口': 'detail',
+      '類別': 'detail', '連續數值': 'detail', '群組標籤': 'detail', '新產生的內容': 'detail', '行動': 'detail', '後續狀態與回報': 'detail'
+    },
+    AIPipeline: {
+      ...Object.fromEntries((pipelineSteps ?? []).map(step => [step.title, step.color])),
+      '依評估結果回頭修正': 'detail'
+    },
+    model: {
+      '訓練': 'detail', '推論': 'detail', '模型架構': 'detail', '開發框架': 'detail'
+    },
+    DataBasics: {
+      ...config.keywords,
+      'A01': 'detail', '重量': 'detail', '外觀有無缺陷': 'detail', '分級結果': 'detail', '特級': 'detail', '平價': 'detail',
+      '一筆紀錄': 'detail', '輸入': 'detail', '類別': 'detail'
+    },
+    DataCollection: config.keywords,
+    DataQuality: config.keywords
+  }[config.id];
+  const keywordPattern = keywords && new RegExp(Object.keys(keywords).join('|'), 'g');
+  const formatText = keywordPattern
+    ? value => esc(value).replace(keywordPattern, term => `<strong class="keyword term-${keywords[term]}">${term}</strong>`)
+    : esc;
+  const metric = (label, value) => `<div class="metric"><strong>${esc(value)}</strong><span>${formatText(label)}</span></div>`;
+  const set = (html, message, warn = false) => { stage.innerHTML = html; insight.innerHTML = formatText(message); insight.classList.toggle('warn', warn); };
   const rate = (n, d) => d ? `${(100 * n / d).toFixed(1)}%` : '—';
 
   const quizBank = {
@@ -22,11 +54,17 @@
       ['依照描述寫出新的短篇故事。', 3, '輸出是新產生的內容。'],
       ['機器人每走一步都根據位置選方向，目標是抵達出口。', 4, '目前行動會影響後續狀態與回報。']
     ] },
+    model: { choices: ['訓練', '推論', '模型架構', '開發框架'], questions: [
+      ['系統反覆讀取標記過的回收物照片，根據答錯的結果調整參數。', 0, '用已標記的資料調整模型參數，是訓練。'],
+      ['同學上傳一張新照片，系統用已學到的規律判斷它是不是鋁罐。', 1, '用訓練好的模型處理新輸入，是推論。'],
+      ['老師說這個系統用了卷積層來辨認照片中的邊緣與紋理。', 2, 'CNN 組織卷積等運算來處理影像，是一種模型架構。'],
+      ['同學用 PyTorch 提供的工具，把卷積層組成可訓練的神經網路。', 3, 'PyTorch 提供建立和訓練模型的工具，是一種開發框架。']
+    ] },
     DataBasics: { choices: ['樣本', '特徵', '標籤', '資料型態'], questions: [
-      ['資料表中的「小明這一列」是什麼？', 0, '一列代表一筆觀測或一個樣本。'],
-      ['要預測是否通過考試時，「每週讀書時數」扮演什麼角色？', 1, '它是供模型使用的輸入特徵。'],
-      ['要預測是否通過考試時，「是否通過」扮演什麼角色？', 2, '它是模型要學習預測的標籤。'],
-      ['「喜歡的科目」是數字、類別、影像還是文字？', 3, '這題在辨認欄位的資料型態；它通常是類別。']
+      ['資料表中 A01 的整列蘋果紀錄代表什麼？', 0, '一列是一顆蘋果的一筆紀錄，也就是一個樣本。'],
+      ['預測蘋果分級時，提供給模型的重量和外觀有無缺陷扮演什麼角色？', 1, '重量和外觀有無缺陷都用來當輸入，所以是特徵。'],
+      ['分級結果欄中的「特級」或「平價」，對模型來說扮演什麼角色？', 2, '分級結果是這次要預測的答案，所以是標籤。'],
+      ['分辨重量是數值、外觀有無缺陷是類別，這在辨認什麼？', 3, '這是在辨認資料型態。重量是數值，「有」和「無」是兩個類別。']
     ] },
     ClassificationVsClustering: { choices: ['分類', '分群'], questions: [
       ['已有標記為「貓／狗」的照片，學習判斷新照片。', 0, '有已知標籤，用它來預測新樣本。'],
@@ -54,7 +92,6 @@
   };
 
   const sequenceBank = {
-    AIPipeline: ['定義問題與成功標準', '蒐集並理解資料', '整理資料與分割', '訓練並評估模型', '部署後監測與改善'],
     DataCollection: ['確認目的與資料來源', '檢查權限與樣本涵蓋', '制定清楚的標註規則', '抽樣複核標註分歧', '分割資料並記錄版本'],
     ProjectEthics: ['界定問題與受影響對象', '訂出成功標準與錯誤成本', '檢查資料必要性與使用權限', '辨認偏差與可能傷害', '決定評估與回饋方式']
   };
@@ -65,8 +102,8 @@
     controls.innerHTML = `<div class="control"><label for="question">選擇情境</label><select id="question">${bank.questions.map((_, i) => `<option value="${i}">情境 ${i + 1}</option>`).join('')}</select></div><p class="hint">閱讀情境後，在左側選擇答案。</p>`;
     function render() {
       const [prompt, answer, reason] = bank.questions[question];
-      const buttons = bank.choices.map((choice, i) => `<button type="button" class="quiz-option${selected === i ? ' selected' : ''}" data-choice="${i}">${esc(choice)}</button>`).join('');
-      set(`<p class="note">情境 ${question + 1} / ${bank.questions.length}</p><p class="scenario">${esc(prompt)}</p><div class="quiz-options">${buttons}</div>`, selected === null ? '先做判斷，再對照概念。' : selected === answer ? `答對了。${reason}` : `再想想。${reason}`, selected !== null && selected !== answer);
+      const buttons = bank.choices.map((choice, i) => `<button type="button" class="quiz-option${selected === i ? ' selected' : ''}" data-choice="${i}">${formatText(choice)}</button>`).join('');
+      set(`<p class="note">情境 ${question + 1} / ${bank.questions.length}</p><p class="scenario">${formatText(prompt)}</p><div class="quiz-options">${buttons}</div>`, selected === null ? '先做判斷，再對照概念。' : selected === answer ? `答對了。${reason}` : `再想想。${reason}`, selected !== null && selected !== answer);
     }
     controls.addEventListener('change', event => { if (event.target.id === 'question') { question = +event.target.value; selected = null; render(); } });
     stage.addEventListener('click', event => { const button = event.target.closest('[data-choice]'); if (button) { selected = +button.dataset.choice; render(); } });
@@ -74,13 +111,13 @@
   }
 
   function initSequence() {
-    const steps = sequenceBank[config.id];
-    const shuffled = [steps[2], steps[0], steps[4], steps[1], steps[3]];
+    const steps = pipelineSteps?.map(step => step.title) ?? sequenceBank[config.id];
+    const shuffled = [steps[2], ...steps.slice(5).reverse(), steps[0], steps[4], steps[1], steps[3]];
     let selected = [], message = '從第一步開始點選。';
     controls.innerHTML = '<button class="button" id="reset" type="button">重新排列</button><p class="hint">每次選出下一個合理步驟。</p>';
     function render() {
       const remaining = shuffled.filter(step => !selected.includes(step));
-      set(`<p class="note">已完成 ${selected.length} / ${steps.length} 步</p><div class="sequence-list">${selected.map((step, i) => `<div class="sequence-done"><b>${i + 1}</b>${esc(step)}</div>`).join('')}</div>${remaining.length ? `<h3>下一步是？</h3><div class="quiz-options">${remaining.map(step => `<button type="button" class="quiz-option" data-step="${esc(step)}">${esc(step)}</button>`).join('')}</div>` : '<p class="finish-note">流程完成！請解釋每一步為何放在這裡。</p>'}`, message);
+      set(`<p class="note">已完成 ${selected.length} / ${steps.length} 步</p><div class="sequence-list">${selected.map((step, i) => `<div class="sequence-done"><b>${i + 1}</b>${formatText(step)}</div>`).join('')}</div>${remaining.length ? `<h3>下一步是？</h3><div class="quiz-options">${remaining.map(step => `<button type="button" class="quiz-option" data-step="${esc(step)}">${formatText(step)}</button>`).join('')}</div>` : '<p class="finish-note">流程完成！請解釋每一步為何放在這裡。</p>'}`, message);
     }
     stage.addEventListener('click', event => {
       const button = event.target.closest('[data-step]');
@@ -100,7 +137,12 @@
       { id: '05', group: 'A', hours: 6 }, { id: '06', group: 'B', hours: 3 },
       { id: '07', group: 'B', hours: null }, { id: '04', group: 'A', hours: 5, duplicate: true }
     ];
-    controls.innerHTML = '<div class="control"><label for="missing">缺失值處理</label><select id="missing"><option value="keep">保留缺失</option><option value="drop">刪除該列</option><option value="impute">以已知平均值補入</option></select></div><div class="control"><label for="duplicate">重複列處理</label><select id="duplicate"><option value="keep">保留重複列</option><option value="drop">去除重複列</option></select></div>';
+    controls.innerHTML = `<div class="control"><label for="missing">${formatText('缺失值處理')}</label><select id="missing"><option value="keep">保留缺失</option><option value="drop">刪除該列</option><option value="impute">以已知平均值補入</option></select></div><div class="control"><label for="duplicate">${formatText('重複列處理')}</label><select id="duplicate"><option value="keep">保留重複列</option><option value="drop">去除重複列</option></select></div>`;
+    const missingFeedback = {
+      keep: '保留缺失時，缺失紀錄仍計入群組比例，平均時數只使用有填時數的紀錄。',
+      drop: '刪除該列會減少筆數，也可能改變 B 組比例。',
+      impute: '以已知平均值補入會保留筆數。補入的值都相同，表中的數值會看起來更集中。'
+    };
     function render() {
       const missing = document.getElementById('missing').value, duplicate = document.getElementById('duplicate').value;
       const known = rows.filter(row => row.hours !== null && !(duplicate === 'drop' && row.duplicate));
@@ -108,25 +150,14 @@
       const visible = rows.filter(row => !(duplicate === 'drop' && row.duplicate) && !(missing === 'drop' && row.hours === null));
       const values = visible.map(row => row.hours === null && missing === 'impute' ? imputed : row.hours).filter(value => value !== null);
       const mean = values.reduce((a, b) => a + b, 0) / values.length;
-      const table = visible.map(row => `<tr><td>${row.id}</td><td>${row.group}</td><td>${row.hours === null ? (missing === 'impute' ? imputed.toFixed(1) + '（補）' : '缺失') : row.hours}</td></tr>`).join('');
-      set(`<div class="results">${metric('保留筆數', visible.length)}${metric('已知時數平均', mean.toFixed(2))}${metric('B 組比例', rate(visible.filter(row => row.group === 'B').length, visible.length))}</div><div class="table-wrap"><table class="data-table"><thead><tr><th>編號</th><th>群組</th><th>每週學習時數</th></tr></thead><tbody>${table}</tbody></table></div>`, missing === 'drop' ? '刪除缺失列後，B 組在資料中的比例也改變了。補值或刪除前，先了解缺失原因。' : '去重可避免同一筆樣本被過度計算；但 A、B 組原本就不平均，去重不會自動消除抽樣偏差。');
+      const missingCell = missing === 'impute' ? `${imputed.toFixed(1)}（${formatText('補值')}）` : formatText('缺失');
+      const table = visible.map(row => `<tr><td>${row.id}</td><td>${row.group}</td><td>${row.hours ?? missingCell}</td></tr>`).join('');
+      const duplicateFeedback = duplicate === 'drop'
+        ? '去除重複列可避免同一筆紀錄重複計入統計。'
+        : '保留重複列時，重複匯入的紀錄仍會計入統計。';
+      set(`<div class="results">${metric('保留筆數', visible.length)}${metric('平均時數', mean.toFixed(2))}${metric('B 組比例', rate(visible.filter(row => row.group === 'B').length, visible.length))}</div><div class="table-wrap"><table class="data-table"><thead><tr><th>編號</th><th>群組</th><th>每週學習時數</th></tr></thead><tbody>${table}</tbody></table></div>`, `${missingFeedback[missing]}${duplicateFeedback}`);
     }
     controls.addEventListener('change', render);
-    render();
-  }
-
-  function initThreshold() {
-    const rows = [[.93, 1], [.85, 1], [.78, 0], [.69, 1], [.61, 0], [.56, 1], [.48, 0], [.42, 1], [.35, 0], [.27, 0], [.19, 1], [.11, 0]];
-    controls.innerHTML = '<div class="control"><label for="threshold">分類閾值 <output id="thresholdValue">50%</output></label><input id="threshold" type="range" min="10" max="90" value="50" step="5"></div>';
-    function render() {
-      const t = +document.getElementById('threshold').value / 100;
-      document.getElementById('thresholdValue').textContent = `${Math.round(t * 100)}%`;
-      let tp = 0, fp = 0, tn = 0, fn = 0;
-      for (const [score, label] of rows) { if (score >= t) label ? tp++ : fp++; else label ? fn++ : tn++; }
-      const bars = rows.map(([score, label]) => `<div class="score-row"><span>${label ? '實際陽性' : '實際陰性'}</span><div class="score-track"><i style="width:${score * 100}%"></i><b style="left:${t * 100}%"></b></div><em>${Math.round(score * 100)}</em></div>`).join('');
-      set(`<div class="results">${metric('TP', tp)}${metric('FP', fp)}${metric('FN', fn)}${metric('TN', tn)}${metric('Precision', rate(tp, tp + fp))}${metric('Recall', rate(tp, tp + fn))}</div><p class="note">每條長度是模型分數；直線表示目前閾值。</p><div class="score-list">${bars}</div>`, `閾值 ${Math.round(t * 100)}%。降低閾值通常會讓更多樣本被判為陽性；此固定資料中，指標只有在跨過樣本分數時才變動。`);
-    }
-    controls.addEventListener('input', render);
     render();
   }
 
@@ -245,7 +276,7 @@
     render();
   }
 
-  const initializers = { quiz: initQuiz, sequence: initSequence, quality: initQuality, threshold: initThreshold, regression: initRegression, pixels: initPixels, prompt: initPrompt, claims: initClaims, bandit: initBandit, monitor: initMonitor };
+  const initializers = { quiz: initQuiz, sequence: initSequence, quality: initQuality, regression: initRegression, pixels: initPixels, prompt: initPrompt, claims: initClaims, bandit: initBandit, monitor: initMonitor };
   if (!initializers[config.mode]) throw new Error(`Unknown lesson mode: ${config.mode}`);
   initializers[config.mode]();
 })();

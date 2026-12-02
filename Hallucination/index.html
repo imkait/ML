@@ -10,21 +10,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="Hallucination">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>幻覺與模型限制</h1><p class="lead">面對流暢的說法，練習區分有證據、被反駁和證據不足。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Hallucinations &amp; Model Limits</span>
+      <h1>幻覺與模型限制</h1>
+      <p class="topic-hero__lead">面對流暢的說法，練習區分有證據、被反駁和證據不足。</p>
+    </header>
     <main>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
       <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>語言模型可能產生看似合理、實際錯誤或缺乏來源的內容。</li><li>查證時應尋找可追溯來源，確認日期、上下文與原文，而非只看語氣是否肯定。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>閱讀每張說法與給定證據，判斷支持、反駁或資訊不足。</p><p class="note"><strong>閱讀結果前：</strong>所有說法與證據均為教學示例，並非實際新聞查核服務。</p></section></div>
+      <topic-videos id="videoTitle">
+        <a href="https://www.youtube.com/watch?v=OD_CtHK3ZYc" target="_blank" rel="noopener noreferrer">補充影片</a>
+      </topic-videos>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"Hallucination","title":"幻覺與模型限制","mode":"claims","lead":"面對流暢的說法，練習區分有證據、被反駁和證據不足。","concepts":["語言模型可能產生看似合理、實際錯誤或缺乏來源的內容。","查證時應尋找可追溯來源，確認日期、上下文與原文，而非只看語氣是否肯定。"],"task":"閱讀每張說法與給定證據，判斷支持、反駁或資訊不足。","caution":"所有說法與證據均為教學示例，並非實際新聞查核服務。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"Hallucination","englishTitle":"Hallucinations & Model Limits","title":"幻覺與模型限制","mode":"claims","lead":"面對流暢的說法，練習區分有證據、被反駁和證據不足。","concepts":["語言模型可能產生看似合理、實際錯誤或缺乏來源的內容。","查證時應尋找可追溯來源，確認日期、上下文與原文，而非只看語氣是否肯定。"],"task":"閱讀每張說法與給定證據，判斷支持、反駁或資訊不足。","caution":"所有說法與證據均為教學示例，並非實際新聞查核服務。","videos":[{"youtubeId":"OD_CtHK3ZYc","title":"補充影片"}]}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從一張回收物照片出發，認識 AI 模型的訓練、推論和常見的開發框架。">
+  <title>什麼是模型｜楠梓高中 AI 互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-assets/style.css">
+  <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
+</head>
+<body data-topic="model">
+  <div class="shell">
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / What Is a Model?</span>
+      <h1>什麼是模型</h1>
+      <p class="topic-hero__lead">從一張回收物照片出發，認識 AI 模型的<strong class="keyword term-detail">訓練</strong>、<strong class="keyword term-detail">推論</strong>和常見的<strong class="keyword term-detail">開發框架</strong>。</p>
+    </header>
+    <main>
+      <section class="card model-guide">
+        <h2>模型如何產生答案？</h2>
+        <p>可以把 <strong class="keyword term-detail">AI 模型</strong>想成數學課的函數 <strong class="keyword term-detail">y = f(x)</strong>。給它輸入 <strong class="keyword term-detail">x</strong>，模型 <strong class="keyword term-detail">f</strong> 依照學到的規律處理，就得到輸出 <strong class="keyword term-detail">y</strong>。</p>
+        <div class="model-function">
+          <h3>先算一個熟悉的函數</h3>
+          <p>園遊會集點卡先送 1 點，每完成一關再得 2 點。令 <strong class="keyword term-detail">x</strong> 是完成的關數，<strong class="keyword term-detail">y</strong> 是總點數。</p>
+          <p class="formula">y = f(x) = 2x + 1</p>
+          <p>完成 3 關，把 <strong class="keyword term-detail">x = 3</strong> 代入，就得到 <strong class="keyword term-detail">f(3) = 2 × 3 + 1 = 7</strong>，也就是 7 點。</p>
+        </div>
+        <figure class="model-figure">
+          <img src="model-input-output.jpg" width="1440" height="480" alt="左邊是一張鋁罐照片，箭頭指向中間的模型，再指向右邊的鋁罐分類結果。">
+          <figcaption>把照片交給分類模型，函數的輸出可以是<strong class="keyword term-detail">類別名稱</strong>。這裡可寫成 <strong class="keyword term-detail">f(照片) =「鋁罐」</strong>。</figcaption>
+        </figure>
+        <dl class="steps">
+          <div class="step"><dt>輸入 x</dt><dd>一張新的回收物照片。電腦會用數字表示照片的像素。</dd></div>
+          <div class="step"><dt>模型 f</dt><dd>運用從資料學到的規律，判斷照片最可能屬於哪一類。</dd></div>
+          <div class="step"><dt>輸出 y</dt><dd>這次的預測結果是「鋁罐」。</dd></div>
+        </dl>
+        <p class="model-guide__note">集點規則由人先訂好。這個影像模型則在<strong class="keyword term-detail">訓練</strong>時從有標籤的照片學習，調整內部的<strong class="keyword term-detail">參數</strong>。訓練完成後，把新照片代入模型求答案，就是<strong class="keyword term-detail">推論</strong>。</p>
+      </section>
+      <section class="card model-guide">
+        <h2>常見模型與架構</h2>
+        <p><strong class="keyword term-detail">模型架構</strong>描述模型如何組織運算。不同結構能利用不同的資料特徵。</p>
+        <dl class="steps">
+          <div class="step"><dt>線性回歸</dt><dd>以輸入特徵的加權和預測數值，例如根據面積估計房價。</dd></div>
+          <div class="step"><dt>決策樹</dt><dd>依照一連串條件沿分支找到結果，例如根據外觀特徵分類。</dd></div>
+          <div class="step"><dt>CNN 卷積神經網路</dt><dd>用卷積找出局部特徵，例如影像中的邊緣與紋理。</dd></div>
+          <div class="step"><dt>Transformer</dt><dd>用注意力機制處理輸入各部分的關係，常見於大型語言模型。</dd></div>
+        </dl>
+      </section>
+      <section class="card model-guide">
+        <h2>常見開發框架與工具</h2>
+        <p><strong class="keyword term-detail">開發框架</strong>提供建立和訓練模型的工具。同一種模型架構可以用不同框架實作，例如用 PyTorch 或 TensorFlow 實作 CNN。</p>
+        <dl class="steps">
+          <div class="step"><dt><a href="https://scikit-learn.org/stable/model_persistence.html">scikit-learn</a></dt><dd>提供分類、回歸與分群工具。模型常以 joblib 存成 <strong class="keyword term-detail">.joblib</strong>，或以 pickle 存成 <strong class="keyword term-detail">.pkl</strong>。</dd></div>
+          <div class="step"><dt><a href="https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html">PyTorch</a></dt><dd>提供張量運算與神經網路元件。模型權重或訓練檢查點常存成 <strong class="keyword term-detail">.pt</strong> 或 <strong class="keyword term-detail">.pth</strong>。</dd></div>
+          <div class="step"><dt><a href="https://www.tensorflow.org/guide/saved_model">TensorFlow</a></dt><dd>可將模型匯出成 <strong class="keyword term-detail">SavedModel 資料夾</strong>，裡面通常有 <strong class="keyword term-detail">saved_model.pb</strong> 和 <strong class="keyword term-detail">variables/</strong> 子資料夾。</dd></div>
+          <div class="step"><dt><a href="https://keras.io/guides/serialization_and_saving/">Keras</a></dt><dd>提供組合網路層與訓練模型的高階介面。完整模型常存成 <strong class="keyword term-detail">.keras</strong>，較舊的教材也常見 <strong class="keyword term-detail">.h5</strong>。只存權重時可用 <strong class="keyword term-detail">.weights.h5</strong>。</dd></div>
+        </dl>
+      </section>
+      <div class="layout">
+        <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
+        <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
+      </div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>用未參與訓練的新資料測試模型，才能觀察它的<strong class="keyword term-detail">泛化能力</strong>。例如，看看模型能否辨識不同光線下的鋁罐。</li><li><strong class="keyword term-detail">模型架構</strong>決定運算怎麼組織，<strong class="keyword term-detail">開發框架</strong>提供實作這些運算的工具。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>切換情境，選出最符合的概念，再用自己的話說明<strong class="keyword term-detail">訓練</strong>和<strong class="keyword term-detail">推論</strong>的差異。</p><p class="note"><strong>閱讀結果前：</strong>模型可能因為資料不足或使用情境改變而判錯，應以<strong class="keyword term-detail">新資料</strong>檢查表現。</p></section></div>
+    </main>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
+  </div>
+  <script id="lesson-config" type="application/json">{"id":"model","englishTitle":"What Is a Model?","title":"什麼是模型","mode":"quiz","lead":"從一張回收物照片出發，認識 AI 模型的**訓練**、**推論**和常見的**開發框架**。","sections":[{"title":"模型如何產生答案？","intro":"可以把 **AI 模型**想成數學課的函數 **y = f(x)**。給它輸入 **x**，模型 **f** 依照學到的規律處理，就得到輸出 **y**。","example":{"title":"先算一個熟悉的函數","rule":"園遊會集點卡先送 1 點，每完成一關再得 2 點。令 **x** 是完成的關數，**y** 是總點數。","formula":"y = f(x) = 2x + 1","result":"完成 3 關，把 **x = 3** 代入，就得到 **f(3) = 2 × 3 + 1 = 7**，也就是 7 點。"},"figure":{"src":"model-input-output.jpg","width":1440,"height":480,"alt":"左邊是一張鋁罐照片，箭頭指向中間的模型，再指向右邊的鋁罐分類結果。","caption":"把照片交給分類模型，函數的輸出可以是**類別名稱**。這裡可寫成 **f(照片) =「鋁罐」**。"},"terms":[{"name":"輸入 x","definition":"一張新的回收物照片。電腦會用數字表示照片的像素。"},{"name":"模型 f","definition":"運用從資料學到的規律，判斷照片最可能屬於哪一類。"},{"name":"輸出 y","definition":"這次的預測結果是「鋁罐」。"}],"note":"集點規則由人先訂好。這個影像模型則在**訓練**時從有標籤的照片學習，調整內部的**參數**。訓練完成後，把新照片代入模型求答案，就是**推論**。"},{"title":"常見模型與架構","intro":"**模型架構**描述模型如何組織運算。不同結構能利用不同的資料特徵。","terms":[{"name":"線性回歸","definition":"以輸入特徵的加權和預測數值，例如根據面積估計房價。"},{"name":"決策樹","definition":"依照一連串條件沿分支找到結果，例如根據外觀特徵分類。"},{"name":"CNN 卷積神經網路","definition":"用卷積找出局部特徵，例如影像中的邊緣與紋理。"},{"name":"Transformer","definition":"用注意力機制處理輸入各部分的關係，常見於大型語言模型。"}]},{"title":"常見開發框架與工具","intro":"**開發框架**提供建立和訓練模型的工具。同一種模型架構可以用不同框架實作，例如用 PyTorch 或 TensorFlow 實作 CNN。","terms":[{"name":"scikit-learn","definition":"提供分類、回歸與分群工具。模型常以 joblib 存成 **.joblib**，或以 pickle 存成 **.pkl**。","url":"https://scikit-learn.org/stable/model_persistence.html"},{"name":"PyTorch","definition":"提供張量運算與神經網路元件。模型權重或訓練檢查點常存成 **.pt** 或 **.pth**。","url":"https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html"},{"name":"TensorFlow","definition":"可將模型匯出成 **SavedModel 資料夾**，裡面通常有 **saved_model.pb** 和 **variables/** 子資料夾。","url":"https://www.tensorflow.org/guide/saved_model"},{"name":"Keras","definition":"提供組合網路層與訓練模型的高階介面。完整模型常存成 **.keras**，較舊的教材也常見 **.h5**。只存權重時可用 **.weights.h5**。","url":"https://keras.io/guides/serialization_and_saving/"}]}],"concepts":["用未參與訓練的新資料測試模型，才能觀察它的**泛化能力**。例如，看看模型能否辨識不同光線下的鋁罐。","**模型架構**決定運算怎麼組織，**開發框架**提供實作這些運算的工具。"],"task":"切換情境，選出最符合的概念，再用自己的話說明**訓練**和**推論**的差異。","caution":"模型可能因為資料不足或使用情境改變而判錯，應以**新資料**檢查表現。"}</script>
+  <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
+</body>
+</html>

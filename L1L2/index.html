@@ -10,13 +10,15 @@
     <link rel="stylesheet" href="style.css">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
     <div class="container">
-        <header class="header">
-            <h1>🛡️ 正規化 (Regularization)</h1>
-            <p class="subtitle">馴服狂野的模型：L1 (Lasso) vs. L2 (Ridge)</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / L1 &amp; L2 Regularization</span>
+          <h1>正規化 (Regularization)</h1>
+          <p class="topic-hero__lead">馴服狂野的模型：L1 (Lasso) vs. L2 (Ridge)</p>
         </header>
 
         <main class="main-content">
@@ -168,22 +170,16 @@
             </div>
         </section>
 
-        <section class="info-section card" aria-labelledby="lessonVideoTitle">
-            <h2 id="lessonVideoTitle">L1／L2 正則化教學影片</h2>
-            <iframe class="lesson-video" title="L1／L2 正則化教學影片"
-                src="https://www.youtube.com/embed/lZtq54oeDa0" loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <a href="https://www.youtube.com/watch?v=lZtq54oeDa0">在 YouTube 觀看影片</a>
-        </section>
+        <topic-videos id="lessonVideoTitle">
+          <a href="https://www.youtube.com/watch?v=lZtq54oeDa0" target="_blank" rel="noopener noreferrer">L1／L2 正則化教學影片</a>
+        </topic-videos>
 
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

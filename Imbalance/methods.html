@@ -1,0 +1,41 @@
+      <section class="card balance-lab" id="balance-lab" aria-labelledby="balance-title">
+        <h2 id="balance-title">互動比較五種處理方式</h2>
+        <p class="note">假設要找出少見的瑕疵品。可調整驗證集中的瑕疵品比例，每次都讓原始模型與目前設定使用同一批驗證資料。</p>
+        <div class="balance-lab__controls">
+          <div class="control">
+            <label for="balance-method">處理方式</label>
+            <select id="balance-method">
+              <option value="baseline">原始模型（對照）</option>
+              <option value="under">欠採樣</option>
+              <option value="over">隨機過採樣</option>
+              <option value="smote">SMOTE</option>
+              <option value="weight">類別權重</option>
+              <option value="threshold">分類門檻</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="balance-prevalence"><span>驗證集的瑕疵品比例</span><output id="balance-prevalence-display" for="balance-prevalence">14.3%</output></label>
+            <input id="balance-prevalence" type="range" min="2" max="84" value="24" aria-valuetext="14.3%，24 筆瑕疵品">
+          </div>
+          <div class="control balance-lab__parameter" id="balance-parameter" hidden>
+            <label for="balance-value"><span id="balance-parameter-label"></span><output id="balance-value-display" for="balance-value"></output></label>
+            <input id="balance-value" type="range">
+          </div>
+        </div>
+        <p id="balance-status" class="callout" role="status"></p>
+        <div class="balance-lab__comparison">
+          <div>
+            <h3>訓練資料與分類邊界</h3>
+            <canvas id="balance-plot" width="640" height="340" role="img" aria-label="訓練資料散佈圖"></canvas>
+            <p class="legend" id="balance-legend"></p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>同一批驗證資料的比較</caption>
+              <thead><tr><th scope="col">指標</th><th scope="col">原始模型</th><th scope="col">目前結果</th></tr></thead>
+              <tbody id="balance-metrics"></tbody>
+            </table>
+            <p class="note balance-lab__baseline" id="balance-majority-baseline"></p>
+          </div>
+        </div>
+      </section>

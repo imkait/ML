@@ -10,14 +10,16 @@
     <link rel="stylesheet" href="style.css">
     <!-- Chart.js for visualization -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
     <div class="container">
         <!-- 頁首區塊 -->
-        <header class="header">
-            <h1>⚖️ 過擬合與欠擬合</h1>
-            <p class="subtitle">探索模型複雜度與泛化能力的平衡點</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Overfitting &amp; Underfitting</span>
+          <h1>過擬合與欠擬合</h1>
+          <p class="topic-hero__lead">探索模型複雜度與泛化能力的平衡點</p>
         </header>
 
         <!-- 主要內容區 -->
@@ -187,23 +189,17 @@
             </div>
         </section>
 
-        <section class="info-section card" aria-labelledby="lessonVideoTitle">
-            <h2 id="lessonVideoTitle">過擬合與欠擬合教學影片</h2>
-            <iframe class="lesson-video" title="過擬合與欠擬合教學影片"
-                src="https://www.youtube.com/embed/vs5zoV4jMIM" loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <a href="https://www.youtube.com/watch?v=vs5zoV4jMIM">在 YouTube 觀看影片</a>
-        </section>
+        <topic-videos id="lessonVideoTitle">
+          <a href="https://www.youtube.com/watch?v=vs5zoV4jMIM" target="_blank" rel="noopener noreferrer">過擬合與欠擬合教學影片</a>
+        </topic-videos>
 
         <!-- 頁尾 -->
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

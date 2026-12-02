@@ -1,0 +1,26 @@
+[data-lesson="Imbalance"] .keyword { color: var(--term-color, #fff0ab); font-weight: 800; }
+[data-lesson="Imbalance"] .term-sampling { --term-color: var(--accent); }
+[data-lesson="Imbalance"] .term-weight { --term-color: #dcc5ff; }
+[data-lesson="Imbalance"] .term-threshold { --term-color: var(--warm); }
+.balance-lab { margin-bottom: 18px; }
+.balance-lab__controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.balance-lab__parameter[hidden] { display: none; }
+.balance-lab__comparison { display: grid; gap: 16px; margin-top: 18px; align-items: start; }
+.balance-lab h3, .balance-lab caption { font-size: 1rem; margin: 0 0 8px; font-weight: 800; text-align: left; }
+.balance-lab canvas { display: block; width: 100%; height: auto; background: var(--bg); border-radius: 10px; }
+.balance-lab .legend { gap: 6px 12px; margin-bottom: 0; }
+.balance-majority { color: var(--blue); }
+.balance-minority { color: var(--accent); }
+.balance-new { color: #fff0ab; }
+.balance-current { color: var(--warm); }
+.balance-lab .data-table { font-variant-numeric: tabular-nums; }
+.balance-lab .data-table td:last-child { color: var(--accent); font-weight: 700; }
+.balance-lab__baseline { margin: 10px 0 0; }
+@media (min-width: 800px) {
+  .balance-lab__comparison { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+}

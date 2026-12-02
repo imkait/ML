@@ -3,29 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="調整正樣本比例與閾值，觀察準確率、精確率、召回率和 F1。">
+  <meta name="description" content="當少數類很少出現，模型可能很少判出它。比較五種方法，看漏判和誤判如何改變。">
   <title>類別不平衡｜楠梓高中 AI 互動教學</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="methods.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-lesson="Imbalance">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>類別不平衡</h1><p class="lead">調整正樣本比例與閾值，觀察準確率、精確率、召回率和 F1。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Class Imbalance</span>
+      <h1>類別不平衡</h1>
+      <p class="topic-hero__lead">當少數類很少出現，模型可能很少判出它。比較五種方法，看<strong class="keyword term-threshold">漏判</strong>和<strong class="keyword term-threshold">誤判</strong>如何改變。</p>
+    </header>
     <main>
-      <div class="layout">
-        <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
-        <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><div class="control"><label for="prevalence">正樣本比例 (%)<output id="prevalenceValue">20</output></label><input id="prevalence" type="range" min="1" max="50" value="20"></div>
-<div class="control"><label for="threshold">分類閾值 (%)<output id="thresholdValue">50</output></label><input id="threshold" type="range" min="10" max="90" value="50"></div></div></aside>
-      </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>當一類遠多於另一類，全部猜多數類也可能得到很高的準確率。</li><li>需要結合混淆矩陣、精確率、召回率等指標判讀，並考量錯誤成本。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>把正樣本比例調低，觀察準確率能否單獨代表模型品質。</p><p class="note"><strong>閱讀結果前：</strong>本頁使用固定亂數產生的示意資料，分數分布不代表真實任務。</p></section></div>
+      <section class="card model-guide">
+        <h2>調整訓練資料</h2>
+        <p>三種<strong class="keyword term-detail">重採樣</strong>做法改變模型在訓練時看到的資料。先分割資料，再對訓練集重採樣。</p>
+        <dl class="steps">
+          <div class="step"><dt><strong class="keyword term-sampling">欠採樣</strong></dt><dd>從多數類抽出一部分來訓練。<strong class="keyword term-detail">優點</strong>是資料量變小，訓練較快，適合多數類資料量大且重複度高的情況。<strong class="keyword term-detail">限制</strong>是可能刪掉多數類中少見但重要的例子。</dd></div>
+          <div class="step"><dt><strong class="keyword term-sampling">隨機過採樣</strong></dt><dd>隨機複製少數類的原始樣本。<strong class="keyword term-detail">優點</strong>是容易實作，能保留所有原始資料。<strong class="keyword term-detail">限制</strong>是增加的資料沒有新資訊，模型可能過度記住被反覆複製的樣本。</dd></div>
+          <div class="step"><dt><strong class="keyword term-sampling">SMOTE</strong></dt><dd>在少數類樣本與它的少數類近鄰之間插值，合成新樣本。<strong class="keyword term-detail">優點</strong>是能產生新的數值組合。<strong class="keyword term-detail">限制</strong>是近鄰如果混入雜訊，或兩類本來就重疊，合成點可能落在不合理的位置。一般 SMOTE 適用於數值特徵。</dd></div>
+        </dl>
+      </section>
+      <section class="card model-guide">
+        <h2>調整模型怎麼學、怎麼判</h2>
+        <p>保留原始樣本。<strong class="keyword term-weight">類別權重</strong>改變訓練的計分方式，<strong class="keyword term-threshold">分類門檻</strong>改變訓練完成後的判定方式。</p>
+        <dl class="steps">
+          <div class="step"><dt><strong class="keyword term-weight">類別權重</strong></dt><dd>在訓練時計算損失，讓少數類預測錯誤占更大比重。<strong class="keyword term-detail">優點</strong>是保留所有原始樣本，無須複製資料。<strong class="keyword term-detail">限制</strong>是模型要支援權重，且權重太高可能增加誤判。</dd></div>
+          <div class="step"><dt><strong class="keyword term-threshold">分類門檻</strong></dt><dd>分數達到指定門檻就判為正類。<strong class="keyword term-detail">優點</strong>是無須重訓，能依漏判與誤判的代價選擇。<strong class="keyword term-detail">限制</strong>是降低門檻雖通常能抓到更多正類，也可能把更多負類判成正類。門檻跨過某筆樣本的分數時，才會改變該筆的分類結果。</dd></div>
+        </dl>
+      </section>
+      <section class="card balance-lab" id="balance-lab" aria-labelledby="balance-title">
+        <h2 id="balance-title">互動比較五種處理方式</h2>
+        <p class="note">假設要找出少見的瑕疵品。可調整驗證集中的瑕疵品比例，每次都讓原始模型與目前設定使用同一批驗證資料。</p>
+        <div class="balance-lab__controls">
+          <div class="control">
+            <label for="balance-method">處理方式</label>
+            <select id="balance-method">
+              <option value="baseline">原始模型（對照）</option>
+              <option value="under">欠採樣</option>
+              <option value="over">隨機過採樣</option>
+              <option value="smote">SMOTE</option>
+              <option value="weight">類別權重</option>
+              <option value="threshold">分類門檻</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="balance-prevalence"><span>驗證集的瑕疵品比例</span><output id="balance-prevalence-display" for="balance-prevalence">14.3%</output></label>
+            <input id="balance-prevalence" type="range" min="2" max="84" value="24" aria-valuetext="14.3%，24 筆瑕疵品">
+          </div>
+          <div class="control balance-lab__parameter" id="balance-parameter" hidden>
+            <label for="balance-value"><span id="balance-parameter-label"></span><output id="balance-value-display" for="balance-value"></output></label>
+            <input id="balance-value" type="range">
+          </div>
+        </div>
+        <p id="balance-status" class="callout" role="status"></p>
+        <div class="balance-lab__comparison">
+          <div>
+            <h3>訓練資料與分類邊界</h3>
+            <canvas id="balance-plot" width="640" height="340" role="img" aria-label="訓練資料散佈圖"></canvas>
+            <p class="legend" id="balance-legend"></p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>同一批驗證資料的比較</caption>
+              <thead><tr><th scope="col">指標</th><th scope="col">原始模型</th><th scope="col">目前結果</th></tr></thead>
+              <tbody id="balance-metrics"></tbody>
+            </table>
+            <p class="note balance-lab__baseline" id="balance-majority-baseline"></p>
+          </div>
+        </div>
+      </section>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>當一類遠多於另一類，全部猜多數類也可能得到很高的準確率。</li><li>比較方法時，也看<strong class="keyword term-detail">精確率</strong>、<strong class="keyword term-detail">召回率</strong>、<strong class="keyword term-threshold">漏判</strong>和<strong class="keyword term-threshold">誤判</strong>。例如瑕疵檢測常要考量漏掉瑕疵的代價。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>先調低驗證集的瑕疵品比例，觀察全部猜正常時的準確率。再降低<strong class="keyword term-threshold">分類門檻</strong>比較漏判與誤判，或切換到 <strong class="keyword term-sampling">SMOTE</strong> 找出合成點。</p><p class="note"><strong>閱讀結果前：</strong>實驗使用示意資料。以驗證集選擇處理方式與門檻，最後再用保持原始比例的獨立測試集評估。</p></section></div>
+      <topic-videos id="videoTitle">
+        <a href="https://www.youtube.com/watch?v=sMpBtEZUcR0" target="_blank" rel="noopener noreferrer">補充影片</a>
+      </topic-videos>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
   
   <script src="../lesson-assets/lessons.js" defer></script>
+  <script src="methods.js" defer></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

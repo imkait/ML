@@ -9,7 +9,6 @@ const initialValues = {
     Backprop: {x:1,w:.8,target:1,rate:.2},
     Attention: {sentence:'cat',focus:'0'},
     RandomForest: {trees:5,noise:8,pointX:64,pointY:42},
-    Imbalance: {prevalence:20,threshold:50},
     Fairness: {groupB:30,shift:-15,fairThreshold:50},
     NextToken: {temperature:1}
 };
@@ -39,7 +38,8 @@ function runLesson(name) {
     const context = vm.createContext({document,Math});
     vm.runInContext(source, context);
     assert.ok(node('stage').innerHTML.length > 100, `${name} should render its stage`);
-    assert.ok(node('insight').textContent.length > 0, `${name} should explain the result`);
+    const insight = node('insight');
+    assert.ok(insight.textContent.length > 0 || insight.innerHTML.length > 0, `${name} should explain the result`);
     return {node, context, fire(id,event='click') {
         const handler=node(id).handlers[event];
         assert.ok(handler, `${name}: ${id} should handle ${event}`);
@@ -49,7 +49,7 @@ function runLesson(name) {
 
 const data=runLesson('DataSplit');
 data.fire('leak');
-assert.match(data.node('insight').textContent, /錯誤示範/);
+assert.match(data.node('insight').innerHTML, /錯誤示範/);
 data.node('train').value=70;data.fire('train','input');
 
 const backprop=runLesson('Backprop');
@@ -71,14 +71,11 @@ const simpleTree=forest.context.trainTree(simpleRows,2,()=>.5);
 assert.equal(forest.context.predictTree(simpleTree,.15,.5),0);
 assert.equal(forest.context.predictTree(simpleTree,.85,.5),1);
 
-const imbalance=runLesson('Imbalance');
-imbalance.node('prevalence').value=1;imbalance.fire('prevalence','input');
-assert.match(imbalance.node('insight').textContent, /正樣本 2 筆/);
-const counts=imbalance.context.confusion([{label:1,score:.8},{label:1,score:.2},{label:0,score:.7},{label:0,score:.1}],.5);
+const fairness=runLesson('Fairness');
+const counts=fairness.context.confusion([{label:1,score:.8},{label:1,score:.2},{label:0,score:.7},{label:0,score:.1}],.5);
 assert.deepEqual([counts.tp,counts.fn,counts.fp,counts.tn],[1,1,1,1]);
 assert.equal(counts.f1,.5);
 
-const fairness=runLesson('Fairness');
 fairness.node('shift').value=-25;fairness.fire('shift','input');
 assert.match(fairness.node('stage').innerHTML, /B 組漏報率/);
 
@@ -88,4 +85,4 @@ assert.match(next.node('stage').innerHTML, /今天天氣/);
 next.fire('resetText');
 assert.doesNotMatch(next.node('stage').innerHTML, /今天天氣/);
 
-console.log('Seven new lesson smoke checks passed');
+console.log('Six legacy lesson smoke checks passed');

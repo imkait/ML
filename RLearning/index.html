@@ -9,14 +9,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
     <div class="container">
         <!-- 頁首區塊 -->
-        <header class="header">
-            <h1>🤖 Q-Learning 強化學習</h1>
-            <p class="subtitle">讓 AI 在網格世界中學習尋找最佳路徑</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Q-Learning</span>
+          <h1>Q-Learning 強化學習</h1>
+          <p class="topic-hero__lead">讓 AI 在網格世界中學習尋找最佳路徑</p>
         </header>
 
         <!-- 主要內容區 -->
@@ -151,23 +153,17 @@
             </div>
         </section>
 
-        <section class="info-section card" aria-labelledby="lessonVideoTitle">
-            <h2 id="lessonVideoTitle">強化學習教學影片</h2>
-            <iframe class="lesson-video" title="強化學習教學影片"
-                src="https://www.youtube.com/embed/ac1Gt6_jyWg" loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <a href="https://www.youtube.com/watch?v=ac1Gt6_jyWg">在 YouTube 觀看影片</a>
-        </section>
+        <topic-videos id="lessonVideoTitle">
+          <a href="https://www.youtube.com/watch?v=ac1Gt6_jyWg" target="_blank" rel="noopener noreferrer">強化學習教學影片</a>
+        </topic-videos>
 
         <!-- 頁尾 -->
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

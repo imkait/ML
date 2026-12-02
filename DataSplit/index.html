@@ -9,11 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../lesson-assets/style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-lesson="DataSplit">
 <div class="shell">
-<nav class="topline"><a class="home" href="../index.html">← 返回課程首頁</a><span>高雄市立楠梓高中 · AI 互動教學</span></nav>
-<header class="hero"><span class="eyebrow">Interactive lesson / Data Split &amp; Leakage</span><h1>資料分割與資料洩漏</h1><p class="lead"><strong>資料先分割</strong>，才能公平評估模型。試著讓<strong class="keyword-test">測試資料</strong>參與縮放，觀察數值如何改變。</p></header>
+<header class="topic-hero">
+  <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Data Split &amp; Leakage</span>
+  <h1>資料分割與資料洩漏</h1>
+  <p class="topic-hero__lead"><strong>資料先分割</strong>，才能公平評估模型。試著讓<strong class="keyword-test">測試資料</strong>參與縮放，觀察數值如何改變。</p>
+</header>
 <main>
 <div class="layout">
 <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動觀察</h2><div id="stage" aria-live="polite"></div><div id="insight" class="callout"></div></section>
@@ -50,20 +54,12 @@
 <p class="note">試著切換上方的縮放方式。當<strong class="keyword-test">測試集的極端值 120</strong> 參與計算，它會成為縮放器的最大值，連<strong class="keyword-train">訓練資料的縮放結果</strong>也會跟著改變。這個圖表呈現的是縮放結果，可用來觀察測試集資訊如何提前影響訓練流程。</p>
 </section>
 </div>
-<section class="card lesson-video" aria-labelledby="lesson-video-title">
-<h2 id="lesson-video-title">教學影片</h2>
-<iframe
-    src="https://www.youtube.com/embed/k1QH6mSQvVA"
-    title="資料分割與資料洩漏教材附錄影片"
-    width="560"
-    height="315"
-    loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="encrypted-media; picture-in-picture"
-    allowfullscreen>
-</iframe>
-<a class="video-link" href="https://youtu.be/k1QH6mSQvVA" target="_blank" rel="noopener noreferrer">在 YouTube 觀看</a>
-</section>
-</main><footer class="footer">教學示範以理解原理為目標。數值與結果請依各頁註記解讀。</footer>
+<topic-videos id="lesson-video-title">
+  <a href="https://www.youtube.com/watch?v=k1QH6mSQvVA" target="_blank" rel="noopener noreferrer">資料分割與資料洩漏教材附錄影片</a>
+</topic-videos>
+</main><p class="lesson-note">教學示範以理解原理為目標。數值與結果請依各頁註記解讀。</p>
+<topic-footer></topic-footer>
 </div><script src="../lesson-assets/lessons.js" defer></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body></html>

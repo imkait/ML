@@ -13,14 +13,16 @@
     <!-- 引入 Three.js 與 OrbitControls -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
     <div class="container">
         <!-- 頁首區塊 -->
-        <header class="header">
-            <h1>📏 支援向量機 (SVM)</h1>
-            <p class="subtitle">互動式監督式學習教學</p>
+        <header class="topic-hero">
+          <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Support Vector Machines</span>
+          <h1>支援向量機 (SVM)</h1>
+          <p class="topic-hero__lead">互動式監督式學習教學</p>
         </header>
 
         <!-- 主要內容區 -->
@@ -147,47 +149,19 @@
         </section>
 
         <!-- 教學影片區 -->
-        <section class="video-section">
-            <h2>🎥 推薦教學影片</h2>
-            <div class="video-card">
-                <div class="video-container">
-                    <iframe
-                        width="560"
-                        height="315"
-                        src="https://www.youtube.com/embed/RLA_R4tsT2M"
-                        title="SVM Tutorial"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-                <div class="video-description">
-                    <h3>支援向量機 (SVM) 教學</h3>
-                    <p>透過影片快速掌握 SVM 的最大邊距概念、核函數的直覺理解，以及如何在非線性資料上建立良好分類邊界。</p>
-                </div>
-            </div>
-            <div class="video-card">
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/cIgDdTe7qW0"
-                        title="支援向量機（SVM）補充教學影片" loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-                </div>
-                <div class="video-description">
-                    <h3>支援向量機（SVM）補充教學影片</h3>
-                    <a href="https://www.youtube.com/watch?v=cIgDdTe7qW0">在 YouTube 觀看影片</a>
-                </div>
-            </div>
-        </section>
+        <topic-videos>
+          <p slot="intro">透過影片快速掌握 SVM 的最大邊距概念、核函數的直覺理解，以及如何在非線性資料上建立良好分類邊界。</p>
+          <a href="https://www.youtube.com/watch?v=RLA_R4tsT2M" target="_blank" rel="noopener noreferrer">支援向量機 (SVM) 教學</a>
+          <a href="https://www.youtube.com/watch?v=cIgDdTe7qW0" target="_blank" rel="noopener noreferrer">支援向量機（SVM）補充教學影片</a>
+        </topic-videos>
 
         <!-- 頁尾 -->
-        <footer class="footer">
-            <p>🎓 高雄市立楠梓高中互動式機器學習教學平台</p>
-            <a href="../index.html" class="back-home">🏠 返回主畫面</a>
-        </footer>
+        <topic-footer></topic-footer>
     </div>
 
     <script src="script.js"></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

@@ -3,28 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="依序安排從提出問題到持續監測的 AI 工作流程。">
+  <meta name="description" content="從定義問題到上線後維護，認識 AI 系統的四大階段與七個核心步驟。">
   <title>AI 系統的完整流程｜楠梓高中 AI 互動教學</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="AIPipeline">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>AI 系統的完整流程</h1><p class="lead">依序安排從提出問題到持續監測的 AI 工作流程。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / AI Development Lifecycle</span>
+      <h1>AI 系統的完整流程</h1>
+      <p class="topic-hero__lead">從定義問題到上線後維護，認識 AI 系統的<strong class="keyword term-detail">四大階段</strong>與<strong class="keyword term-detail">七個核心步驟</strong>。</p>
+    </header>
     <main>
+      <section class="card pipeline-guide" aria-labelledby="pipelineGuideTitle">
+        <h2 id="pipelineGuideTitle">AI 工作流程的四大階段與七個核心步驟</h2>
+        <section class="pipeline-phase term-data">
+          <h3>階段 1　資料處理</h3>
+          <ol start="1">
+            <li>
+              <h4>問題定義與需求分析</h4>
+              <p>先釐清要解決的問題，決定<strong class="keyword term-detail">任務類型</strong>與<strong class="keyword term-detail">成功標準</strong>。</p>
+              <ul>
+                <li>例如，把校園回收物分成紙類、塑膠和金屬，是一項<strong class="keyword term-detail">分類</strong>任務。可把測試照片的辨識準確率達到 95% 設為目標。</li>
+              </ul>
+            </li>
+            <li>
+              <h4>資料收集與準備</h4>
+              <p>收集能反映實際使用情境的資料，並進行<strong class="keyword term-detail">清洗、標註與切分</strong>。</p>
+              <ul>
+                <li>例如，拍攝不同角度與光線下的回收物，移除重複照片，再標記類別。</li>
+                <li>分出<strong class="keyword term-detail">訓練集、驗證集與測試集</strong>。同一件回收物的多張照片應放在同一個集合。</li>
+              </ul>
+            </li>
+            <li>
+              <h4>特徵工程與資料前處理</h4>
+              <p>把資料轉成模型可使用的格式，並找出對預測有幫助的<strong class="keyword term-detail">特徵</strong>。</p>
+              <ul>
+                <li>例如，統一圖片尺寸、將像素值<strong class="keyword term-detail">正規化</strong>。深度學習模型可在訓練時學到形狀與紋理等特徵。</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+        <section class="pipeline-phase term-model">
+          <h3>階段 2　模型建構</h3>
+          <ol start="4">
+            <li>
+              <h4>模型選擇與訓練</h4>
+              <p>依任務選擇模型，用<strong class="keyword term-detail">訓練集</strong>讓模型學習。</p>
+              <ul>
+                <li>例如，選擇適合影像分類的模型，再用<strong class="keyword term-detail">驗證集</strong>比較不同學習率等<strong class="keyword term-detail">超參數</strong>設定。</li>
+              </ul>
+            </li>
+            <li>
+              <h4>模型評估與驗證</h4>
+              <p>用保留的<strong class="keyword term-detail">測試集</strong>檢查模型在新資料上的表現是否達標。</p>
+              <ul>
+                <li>除了整體<strong class="keyword term-detail">準確率</strong>，也檢查模型是否常把某一類回收物認錯，例如把鋁罐判成塑膠。</li>
+                <li>視應用情境檢查<strong class="keyword term-detail">偏差與安全風險</strong>。若錯誤集中在特定情境，可回頭補資料或調整前處理。</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+        <section class="pipeline-phase term-deploy">
+          <h3>階段 3　部署上線</h3>
+          <ol start="6">
+            <li>
+              <h4>模型部署與整合</h4>
+              <p>把模型接到使用者操作的介面或既有系統。</p>
+              <ul>
+                <li>例如，讓網頁透過 <strong class="keyword term-detail">API</strong> 上傳照片並取得分類結果。若模型要在手機上執行，可評估用<strong class="keyword term-detail">量化</strong>縮小模型。</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+        <section class="pipeline-phase term-ops">
+          <h3>階段 4　持續維運（MLOps）</h3>
+          <ol start="7">
+            <li>
+              <h4>監控與持續迭代</h4>
+              <p>上線後追蹤<strong class="keyword term-detail">回應速度、資源用量與辨識表現</strong>，依結果決定何時更新模型。</p>
+              <ul>
+                <li>例如，上線後夜間照片變多，可能出現<strong class="keyword term-detail">資料漂移</strong>。若辨識率下降，可補拍夜間照片，<strong class="keyword term-detail">重新訓練</strong>並通過評估後再部署。</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+      </section>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>先定義問題與成功標準，再蒐集和整理資料，接著訓練及評估模型。</li><li>模型投入使用後，資料與環境可能改變，仍須監測和改善。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>按合理順序點選流程卡，再解釋為何測試不能放在資料蒐集之前。</p><p class="note"><strong>閱讀結果前：</strong>真實專案會反覆迭代；此處呈現第一次進行時的基本順序。</p></section></div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li><strong class="keyword term-detail">訓練集</strong>用來更新模型參數，<strong class="keyword term-detail">驗證集</strong>用來選擇設定，<strong class="keyword term-detail">測試集</strong>用來評估最終模型面對新資料的表現。</li><li><strong class="keyword term-detail">部署上線</strong>讓模型投入使用。<strong class="keyword term-detail">持續維運</strong>根據實際表現決定是否回頭補資料、調整模型或重新部署。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>依序點選<strong class="keyword term-detail">七個核心步驟</strong>，再說明上線後發現<strong class="keyword term-detail">資料漂移</strong>時，你會回到哪個步驟處理。</p><p class="note"><strong>閱讀結果前：</strong>這是第一次開發的基本順序。真實專案會依<strong class="keyword term-detail">評估與監控結果</strong>反覆迭代。</p></section></div>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"AIPipeline","title":"AI 系統的完整流程","mode":"sequence","lead":"依序安排從提出問題到持續監測的 AI 工作流程。","concepts":["先定義問題與成功標準，再蒐集和整理資料，接著訓練及評估模型。","模型投入使用後，資料與環境可能改變，仍須監測和改善。"],"task":"按合理順序點選流程卡，再解釋為何測試不能放在資料蒐集之前。","caution":"真實專案會反覆迭代；此處呈現第一次進行時的基本順序。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"AIPipeline","englishTitle":"AI Development Lifecycle","title":"AI 系統的完整流程","mode":"sequence","lead":"從定義問題到上線後維護，認識 AI 系統的**四大階段**與**七個核心步驟**。","phases":[{"title":"資料處理","color":"data","steps":[{"title":"問題定義與需求分析","summary":"先釐清要解決的問題，決定**任務類型**與**成功標準**。","details":["例如，把校園回收物分成紙類、塑膠和金屬，是一項**分類**任務。可把測試照片的辨識準確率達到 95% 設為目標。"]},{"title":"資料收集與準備","summary":"收集能反映實際使用情境的資料，並進行**清洗、標註與切分**。","details":["例如，拍攝不同角度與光線下的回收物，移除重複照片，再標記類別。","分出**訓練集、驗證集與測試集**。同一件回收物的多張照片應放在同一個集合。"]},{"title":"特徵工程與資料前處理","summary":"把資料轉成模型可使用的格式，並找出對預測有幫助的**特徵**。","details":["例如，統一圖片尺寸、將像素值**正規化**。深度學習模型可在訓練時學到形狀與紋理等特徵。"]}]},{"title":"模型建構","color":"model","steps":[{"title":"模型選擇與訓練","summary":"依任務選擇模型，用**訓練集**讓模型學習。","details":["例如，選擇適合影像分類的模型，再用**驗證集**比較不同學習率等**超參數**設定。"]},{"title":"模型評估與驗證","summary":"用保留的**測試集**檢查模型在新資料上的表現是否達標。","details":["除了整體**準確率**，也檢查模型是否常把某一類回收物認錯，例如把鋁罐判成塑膠。","視應用情境檢查**偏差與安全風險**。若錯誤集中在特定情境，可回頭補資料或調整前處理。"]}]},{"title":"部署上線","color":"deploy","steps":[{"title":"模型部署與整合","summary":"把模型接到使用者操作的介面或既有系統。","details":["例如，讓網頁透過 **API** 上傳照片並取得分類結果。若模型要在手機上執行，可評估用**量化**縮小模型。"]}]},{"title":"持續維運（MLOps）","color":"ops","steps":[{"title":"監控與持續迭代","summary":"上線後追蹤**回應速度、資源用量與辨識表現**，依結果決定何時更新模型。","details":["例如，上線後夜間照片變多，可能出現**資料漂移**。若辨識率下降，可補拍夜間照片，**重新訓練**並通過評估後再部署。"]}]}],"concepts":["**訓練集**用來更新模型參數，**驗證集**用來選擇設定，**測試集**用來評估最終模型面對新資料的表現。","**部署上線**讓模型投入使用。**持續維運**根據實際表現決定是否回頭補資料、調整模型或重新部署。"],"task":"依序點選**七個核心步驟**，再說明上線後發現**資料漂移**時，你會回到哪個步驟處理。","caution":"這是第一次開發的基本順序。真實專案會依**評估與監控結果**反覆迭代。"}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

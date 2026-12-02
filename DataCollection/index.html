@@ -3,28 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="設計一個負責任的資料蒐集與標註流程。">
+  <meta name="description" content="先找對資料來源，再為每筆資料建立一致的標籤。">
   <title>資料蒐集與標註｜楠梓高中 AI 互動教學</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="DataCollection">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>資料蒐集與標註</h1><p class="lead">設計一個負責任的資料蒐集與標註流程。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Data Collection &amp; Annotation</span>
+      <h1><strong class="keyword term-purpose">資料蒐集</strong>與<strong class="keyword term-annotation">標註</strong></h1>
+      <p class="topic-hero__lead">先找對<strong class="keyword term-detail">資料來源</strong>，再為每筆資料建立一致的<strong class="keyword term-annotation">標籤</strong>。</p>
+    </header>
     <main>
+      <section class="card model-guide">
+        <h2>資料蒐集與標註的五個步驟</h2>
+        <p>以蘋果分級為例，每筆資料記錄一顆蘋果的<strong class="keyword term-detail">重量</strong>、<strong class="keyword term-detail">外觀有無缺陷</strong>和分級結果。</p>
+        <dl class="steps">
+          <div class="step"><dt><strong class="keyword term-purpose">確認目的與資料來源</strong></dt><dd>先說清楚要預測什麼，再決定到哪裡取得資料。例如要分辨<strong class="keyword term-detail">特級</strong>與<strong class="keyword term-detail">平價</strong>，可收集水果店的秤重紀錄和外觀照片。</dd></div>
+          <div class="step"><dt><strong class="keyword term-coverage">檢查權限與樣本涵蓋</strong></dt><dd>確認資料可以用於這項任務，並檢查<strong class="keyword term-detail">樣本涵蓋</strong>是否符合實際使用情境。例如大小不同、有無碰傷的蘋果都要蒐集。</dd></div>
+          <div class="step"><dt><strong class="keyword term-annotation">制定清楚的標註規則</strong></dt><dd><strong class="keyword term-annotation">標註</strong>是依照規則替一筆資料填上標籤。先說清楚怎樣算外觀缺陷、如何決定分級，再提供正反例。</dd></div>
+          <div class="step"><dt><strong class="keyword term-review">抽樣複核標註分歧</strong></dt><dd>抽出部分資料，請另一人依同一套規則檢查。如果同一處斑點有人判為碰傷、有人判為正常紋路，就討論差異並補充判定範例。</dd></div>
+          <div class="step"><dt><strong class="keyword term-split">分割資料並記錄版本</strong></dt><dd>分出<strong class="keyword term-detail">訓練集、驗證集與測試集</strong>，同一顆蘋果的多張照片放在同一組。記下資料版本與所用的標註規則，方便重現結果。</dd></div>
+        </dl>
+      </section>
+      <section class="card model-guide">
+        <h2>為什麼<strong class="keyword term-annotation">標註</strong>很重要？</h2>
+        <p>在監督式學習中，<strong class="keyword term-annotation">標籤</strong>就像練習題的答案。模型用答案學習，測試時也靠答案判斷模型答得對不對。</p>
+        <dl class="steps">
+          <div class="step"><dt>影響模型學到什麼</dt><dd>假設店家將有明顯碰傷的蘋果列為<strong class="keyword term-detail">平價</strong>。如果這類蘋果反覆被誤標為特級，模型就更難學到碰傷和分級的關係。</dd></div>
+          <div class="step"><dt>影響評估能不能信任</dt><dd>如果兩人對同一顆蘋果給出不同分級，測試結果就可能隨採用的標籤而改變。先查明<strong class="keyword term-detail">標註分歧</strong>，才能判斷模型是否真的答錯。</dd></div>
+        </dl>
+        <p class="model-guide__note">讓兩人依同一套規則標註少量樣本，針對分歧補上範例，再用修訂後的規則複查受影響的紀錄。</p>
+      </section>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>資料來源要對應問題與使用情境，並檢查是否涵蓋不同條件的人或情境。</li><li>標註規則需清楚一致；可抽樣複核分歧案例，再建立訓練與測試資料。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>把蒐集與標註步驟排好，討論哪一步能減少標籤不一致。</p><p class="note"><strong>閱讀結果前：</strong>收集個人資料前，應確認有正當目的並遵守適用的隱私規範。</p></section></div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li><strong class="keyword term-detail">資料來源</strong>要符合預測目的，<strong class="keyword term-detail">樣本涵蓋</strong>要反映實際情境。</li><li><strong class="keyword term-annotation">標註</strong>提供模型學習與評估的依據。清楚的規則和<strong class="keyword term-detail">抽樣複核</strong>有助於找出不一致的標籤。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>將五個步驟排好，再說明兩位同學對同一處碰傷有不同判斷時，要如何<strong class="keyword term-detail">複核</strong>。</p><p class="note"><strong>閱讀結果前：</strong>蒐集前先確認<strong class="keyword term-detail">資料用途與使用權限</strong>，並留意個人資料的隱私。</p></section></div>
+      <topic-videos id="videoTitle">
+        <a href="https://www.youtube.com/watch?v=FG89d5u698c" target="_blank" rel="noopener noreferrer">補充影片</a>
+        <a href="https://www.youtube.com/watch?v=ECu9Tezh8Ew" target="_blank" rel="noopener noreferrer">AI 資料標註的幕後工作</a>
+      </topic-videos>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"DataCollection","title":"資料蒐集與標註","mode":"sequence","lead":"設計一個負責任的資料蒐集與標註流程。","concepts":["資料來源要對應問題與使用情境，並檢查是否涵蓋不同條件的人或情境。","標註規則需清楚一致；可抽樣複核分歧案例，再建立訓練與測試資料。"],"task":"把蒐集與標註步驟排好，討論哪一步能減少標籤不一致。","caution":"收集個人資料前，應確認有正當目的並遵守適用的隱私規範。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"DataCollection","englishTitle":"Data Collection & Annotation","title":"**資料蒐集**與**標註**","mode":"sequence","lead":"先找對**資料來源**，再為每筆資料建立一致的**標籤**。","keywords":{"確認目的與資料來源":"purpose","檢查權限與樣本涵蓋":"coverage","制定清楚的標註規則":"annotation","抽樣複核標註分歧":"review","分割資料並記錄版本":"split","資料蒐集":"purpose","標註":"annotation","標籤":"annotation"},"sections":[{"title":"資料蒐集與標註的五個步驟","intro":"以蘋果分級為例，每筆資料記錄一顆蘋果的**重量**、**外觀有無缺陷**和分級結果。","terms":[{"name":"確認目的與資料來源","definition":"先說清楚要預測什麼，再決定到哪裡取得資料。例如要分辨**特級**與**平價**，可收集水果店的秤重紀錄和外觀照片。"},{"name":"檢查權限與樣本涵蓋","definition":"確認資料可以用於這項任務，並檢查**樣本涵蓋**是否符合實際使用情境。例如大小不同、有無碰傷的蘋果都要蒐集。"},{"name":"制定清楚的標註規則","definition":"**標註**是依照規則替一筆資料填上標籤。先說清楚怎樣算外觀缺陷、如何決定分級，再提供正反例。"},{"name":"抽樣複核標註分歧","definition":"抽出部分資料，請另一人依同一套規則檢查。如果同一處斑點有人判為碰傷、有人判為正常紋路，就討論差異並補充判定範例。"},{"name":"分割資料並記錄版本","definition":"分出**訓練集、驗證集與測試集**，同一顆蘋果的多張照片放在同一組。記下資料版本與所用的標註規則，方便重現結果。"}]},{"title":"為什麼**標註**很重要？","intro":"在監督式學習中，**標籤**就像練習題的答案。模型用答案學習，測試時也靠答案判斷模型答得對不對。","terms":[{"name":"影響模型學到什麼","definition":"假設店家將有明顯碰傷的蘋果列為**平價**。如果這類蘋果反覆被誤標為特級，模型就更難學到碰傷和分級的關係。"},{"name":"影響評估能不能信任","definition":"如果兩人對同一顆蘋果給出不同分級，測試結果就可能隨採用的標籤而改變。先查明**標註分歧**，才能判斷模型是否真的答錯。"}],"note":"讓兩人依同一套規則標註少量樣本，針對分歧補上範例，再用修訂後的規則複查受影響的紀錄。"}],"concepts":["**資料來源**要符合預測目的，**樣本涵蓋**要反映實際情境。","**標註**提供模型學習與評估的依據。清楚的規則和**抽樣複核**有助於找出不一致的標籤。"],"task":"將五個步驟排好，再說明兩位同學對同一處碰傷有不同判斷時，要如何**複核**。","caution":"蒐集前先確認**資料用途與使用權限**，並留意個人資料的隱私。","videos":[{"youtubeId":"FG89d5u698c","title":"補充影片"},{"youtubeId":"ECu9Tezh8Ew","title":"AI 資料標註的幕後工作"}]}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

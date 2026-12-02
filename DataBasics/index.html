@@ -3,28 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="拆解一張資料表：一列是什麼？哪些是輸入，哪個是答案？">
+  <meta name="description" content="每列記錄了什麼？哪些欄位是輸入？哪個欄位是要預測的答案？">
   <title>樣本、特徵、標籤與資料型態｜楠梓高中 AI 互動教學</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="DataBasics">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>樣本、特徵、標籤與資料型態</h1><p class="lead">拆解一張資料表：一列是什麼？哪些是輸入，哪個是答案？</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Samples, Features, Labels &amp; Data Types</span>
+      <h1><strong class="keyword term-sample">樣本</strong>、<strong class="keyword term-feature">特徵</strong>、<strong class="keyword term-label">標籤</strong>與<strong class="keyword term-type">資料型態</strong></h1>
+      <p class="topic-hero__lead">每列記錄了什麼？哪些欄位是<strong class="keyword term-detail">輸入</strong>？哪個欄位是要預測的<strong class="keyword term-detail">答案</strong>？</p>
+    </header>
     <main>
+      <section class="card model-guide">
+        <h2>讀懂資料表的四個步驟</h2>
+        <p>假設水果店想根據蘋果的<strong class="keyword term-detail">重量</strong>和<strong class="keyword term-detail">外觀有無缺陷</strong>，預測它屬於<strong class="keyword term-detail">特級</strong>還是<strong class="keyword term-detail">平價</strong>。對照圖片與表格，找出模型的輸入與答案。</p>
+        <figure class="model-figure">
+          <img src="apple-samples.webp" width="1440" height="480" alt="三顆紅蘋果從左到右為較大且外觀完好的 A01、正面有碰傷的 A02，以及較小且外觀完好的 A03。">
+          <figcaption>左起依序是 <strong class="keyword term-detail">A01、A02、A03</strong>，只有中間的 A02 有一處可見的碰傷。</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>蘋果分級資料表（教學示例）</caption>
+            <thead><tr><th scope="col">蘋果編號</th><th scope="col">重量（克）<small><strong class="keyword term-feature">特徵</strong></small></th><th scope="col">外觀有無缺陷<small><strong class="keyword term-feature">特徵</strong></small></th><th scope="col">分級結果<small><strong class="keyword term-label">標籤</strong></small></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A01</th><td>192</td><td>無</td><td>特級</td></tr>
+              <tr><th scope="row">A02</th><td>182</td><td>有</td><td>平價</td></tr>
+              <tr><th scope="row">A03</th><td>142</td><td>無</td><td>平價</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <dl class="steps">
+          <div class="step"><dt><strong class="keyword term-sample">樣本</strong></dt><dd>先看<strong class="keyword term-detail">每一列</strong>代表什麼。表格中的一列是一顆蘋果的完整紀錄，例如 <strong class="keyword term-detail">A01</strong> 那一列。</dd></div>
+          <div class="step"><dt><strong class="keyword term-feature">特徵</strong></dt><dd>找出提供給模型的<strong class="keyword term-detail">輸入</strong>。例如 A02 的重量是 182 克，外觀有碰傷，所以缺陷欄記為「有」。</dd></div>
+          <div class="step"><dt><strong class="keyword term-label">標籤</strong></dt><dd>確認模型要學習預測的<strong class="keyword term-detail">答案</strong>。本例使用事先記錄的分級結果，也就是<strong class="keyword term-detail">特級</strong>或<strong class="keyword term-detail">平價</strong>。</dd></div>
+          <div class="step"><dt><strong class="keyword term-type">資料型態</strong></dt><dd>重量是<strong class="keyword term-detail">數值</strong>。外觀缺陷欄的「有／無」是<strong class="keyword term-detail">二元類別</strong>，分級結果也是類別。</dd></div>
+        </dl>
+        <p class="model-guide__note">比較 <strong class="keyword term-detail">A01 和 A03</strong>：兩顆都沒有外觀缺陷，重量和分級卻不同。再比較 <strong class="keyword term-detail">A01 和 A02</strong>：重量接近，但 A02 有碰傷。這些紀錄讓我們看到兩個特徵各自提供了什麼資訊。</p>
+      </section>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>樣本通常是一筆觀測；特徵是模型使用的輸入；標籤是監督式學習要預測的答案。</li><li>資料可為數值、類別、文字、影像等形式。欄位是否作為標籤取決於要解決的問題。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>切換問題，指出資料表中的樣本、特徵與標籤。</p><p class="note"><strong>閱讀結果前：</strong>同一欄在不同問題中可能扮演不同角色。</p></section></div>
+      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li><strong class="keyword term-sample">樣本</strong>是一筆紀錄。進行監督式學習時，用<strong class="keyword term-feature">特徵</strong>當輸入，用<strong class="keyword term-label">標籤</strong>當練習時的正確答案。</li><li><strong class="keyword term-type">資料型態</strong>描述值的種類。同一個模型可以用<strong class="keyword term-detail">數值</strong>（重量）和<strong class="keyword term-detail">類別</strong>（外觀有無缺陷）作為特徵。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>對照蘋果照片和表格，切換問題辨認<strong class="keyword term-sample">樣本</strong>、<strong class="keyword term-feature">特徵</strong>、<strong class="keyword term-label">標籤</strong>與<strong class="keyword term-type">資料型態</strong>。</p><p class="note"><strong>閱讀結果前：</strong>同一個欄位的角色取決於預測目標。如果改為預測<strong class="keyword term-detail">蘋果重量</strong>，重量就變成<strong class="keyword term-label">標籤</strong>。</p></section></div>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"DataBasics","title":"樣本、特徵、標籤與資料型態","mode":"quiz","lead":"拆解一張資料表：一列是什麼？哪些是輸入，哪個是答案？","concepts":["樣本通常是一筆觀測；特徵是模型使用的輸入；標籤是監督式學習要預測的答案。","資料可為數值、類別、文字、影像等形式。欄位是否作為標籤取決於要解決的問題。"],"task":"切換問題，指出資料表中的樣本、特徵與標籤。","caution":"同一欄在不同問題中可能扮演不同角色。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"DataBasics","englishTitle":"Samples, Features, Labels & Data Types","title":"**樣本**、**特徵**、**標籤**與**資料型態**","mode":"quiz","lead":"每列記錄了什麼？哪些欄位是**輸入**？哪個欄位是要預測的**答案**？","keywords":{"樣本":"sample","特徵":"feature","標籤":"label","資料型態":"type"},"sections":[{"title":"讀懂資料表的四個步驟","intro":"假設水果店想根據蘋果的**重量**和**外觀有無缺陷**，預測它屬於**特級**還是**平價**。對照圖片與表格，找出模型的輸入與答案。","figure":{"src":"apple-samples.webp","width":1440,"height":480,"alt":"三顆紅蘋果從左到右為較大且外觀完好的 A01、正面有碰傷的 A02，以及較小且外觀完好的 A03。","caption":"左起依序是 **A01、A02、A03**，只有中間的 A02 有一處可見的碰傷。"},"table":{"caption":"蘋果分級資料表（教學示例）","columns":[{"name":"蘋果編號"},{"name":"重量（克）","role":"特徵"},{"name":"外觀有無缺陷","role":"特徵"},{"name":"分級結果","role":"標籤"}],"rows":[["A01",192,"無","特級"],["A02",182,"有","平價"],["A03",142,"無","平價"]]},"terms":[{"name":"樣本","definition":"先看**每一列**代表什麼。表格中的一列是一顆蘋果的完整紀錄，例如 **A01** 那一列。"},{"name":"特徵","definition":"找出提供給模型的**輸入**。例如 A02 的重量是 182 克，外觀有碰傷，所以缺陷欄記為「有」。"},{"name":"標籤","definition":"確認模型要學習預測的**答案**。本例使用事先記錄的分級結果，也就是**特級**或**平價**。"},{"name":"資料型態","definition":"重量是**數值**。外觀缺陷欄的「有／無」是**二元類別**，分級結果也是類別。"}],"note":"比較 **A01 和 A03**：兩顆都沒有外觀缺陷，重量和分級卻不同。再比較 **A01 和 A02**：重量接近，但 A02 有碰傷。這些紀錄讓我們看到兩個特徵各自提供了什麼資訊。"}],"concepts":["**樣本**是一筆紀錄。進行監督式學習時，用**特徵**當輸入，用**標籤**當練習時的正確答案。","**資料型態**描述值的種類。同一個模型可以用**數值**（重量）和**類別**（外觀有無缺陷）作為特徵。"],"task":"對照蘋果照片和表格，切換問題辨認**樣本**、**特徵**、**標籤**與**資料型態**。","caution":"同一個欄位的角色取決於預測目標。如果改為預測**蘋果重量**，重量就變成**標籤**。"}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>

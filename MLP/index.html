@@ -11,15 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
 <body>
   <div class="container">
     <!-- 頁首區塊：延續 Perceptron 的課程脈絡 -->
-    <header class="header">
-      <div class="eyebrow">DEEP LEARNING FOUNDATIONS · 02</div>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Multilayer Perceptron · 02</span>
       <h1>多層感知器 <span>(MLP)</span></h1>
-      <p class="subtitle">用隱藏層組合兩條直線邊界，親手解開單一感知器無法處理的 XOR 問題。</p>
+      <p class="topic-hero__lead">用隱藏層組合兩條直線邊界，親手解開單一感知器無法處理的 XOR 問題。</p>
       <nav class="quick-nav" aria-label="本頁導覽">
         <a href="#bridge">為何需要隱藏層</a>
         <a href="#playground">XOR 互動實驗</a>
@@ -401,24 +402,21 @@
       </section>
     </main>
 
-    <section class="card lesson-video-section" aria-labelledby="lessonVideoTitle">
-      <h2 id="lessonVideoTitle">多層感知器教學影片</h2>
-      <iframe class="lesson-video" title="多層感知器教學影片"
-        src="https://www.youtube.com/embed/icGYTWLgV6o" loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-      <a href="https://www.youtube.com/watch?v=icGYTWLgV6o">在 YouTube 觀看影片</a>
-    </section>
+    <topic-videos id="lessonVideoTitle">
+      <a href="https://www.youtube.com/watch?v=icGYTWLgV6o" target="_blank" rel="noopener noreferrer">多層感知器教學影片</a>
+    </topic-videos>
 
     <!-- 頁尾 -->
-    <footer class="footer">
+    <div class="footer">
       <span>🎓 高雄市立楠梓高中互動式機器學習教學平台｜多層感知器 (MLP)</span>
       <div class="footer-links">
         <a href="../Perceptron/index.html">← 上一課：感知器</a>
-        <a href="../index.html">返回課程首頁</a>
       </div>
-    </footer>
+    </div>
+    <topic-footer></topic-footer>
   </div>
+  <script src="../lesson-assets/topic-videos.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 
 </html>

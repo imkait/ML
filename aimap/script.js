@@ -2,10 +2,10 @@
   // Every topic links to a standalone lesson page.
   const stages = [
     ['起點 · 1 節', '認識 AI：從生活問題出發',
-      '區分人工智慧、機器學習、深度學習與生成式 AI，認識常見的 AI 任務。',
+      '區分人工智慧、機器學習、深度學習與生成式 AI，認識常見的 AI 任務，以及模型如何產生答案。',
       '比較推薦影片、照片辨識與聊天機器人：各需要什麼輸入，會產生什麼輸出？',
       '這個問題適合交給 AI 嗎？為什麼？',
-      [['AI、機器學習、深度學習與生成式 AI', '../AIOverview/index.html'], ['分類、回歸、分群、生成與決策', '../TaskTypes/index.html'], ['AI 系統的完整流程', '../AIPipeline/index.html']]],
+      [['AI、機器學習、深度學習與生成式 AI', '../AIOverview/index.html'], ['分類、回歸、分群、生成與決策', '../TaskTypes/index.html'], ['什麼是模型', '../model/index.html'], ['AI 系統的完整流程', '../AIPipeline/index.html']]],
     ['資料概念 · 1–2 節', '認識資料：模型學習的材料',
       '理解資料集、樣本、特徵、標籤、資料型態與資料品質。',
       '用生活化資料表指出特徵與標籤，再找出缺失值、重複資料和偏差。',
@@ -25,7 +25,7 @@
       '由混淆矩陣理解準確率、精確率、召回率與 F1，再討論閾值、類別不平衡及公平性。',
       '手算小型混淆矩陣；比較醫療篩檢中漏判與誤判的代價。',
       '準確率很高，為何仍可能漏掉重要個案？',
-      [['混淆矩陣與指標', '../Matrix/index.html'], ['分類閾值與取捨', '../Threshold/index.html'], ['類別不平衡', '../Imbalance/index.html'], ['群組偏差與模型公平性', '../Fairness/index.html']]],
+      [['混淆矩陣與指標', '../Matrix/index.html'], ['類別不平衡與分類門檻', '../Imbalance/index.html'], ['群組偏差與模型公平性', '../Fairness/index.html']]],
     ['回歸 · 1–2 節', '數值預測：誤差從哪裡來？',
       '以線性回歸預測連續數值，認識預測誤差、MAE、MSE 與損失函數。',
       '拖動預測線，比較不同位置的誤差；用幾筆資料手算平均絕對誤差。',
@@ -92,6 +92,13 @@
         <div class="resource-row"><span class="resource-label">學習主題</span><div class="resource-links">${topicHtml}</div></div>
       </div></article>`;
   }).join('');
+
+  const topic = new URLSearchParams(window.location.search).get('topic');
+  if (topic) {
+    const href = `../${encodeURIComponent(topic)}/index.html`;
+    const index = stages.findIndex(stage => stage[5].some(([, link]) => link === href));
+    if (index !== -1) document.getElementById(`stage-${String(index).padStart(2, '0')}`).scrollIntoView();
+  }
 
   document.getElementById('print-button').addEventListener('click', () => window.print());
 })();

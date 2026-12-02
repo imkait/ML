@@ -4,27 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="從輸入與輸出的形式，辨認五種常見 AI 任務。">
-  <title>分類、回歸、分群、生成與決策｜楠梓高中 AI 互動教學</title>
+  <title>分類、回歸、分群、生成與序列決策｜楠梓高中 AI 互動教學</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../lesson-assets/style.css">
   <link rel="stylesheet" href="../lesson-assets/roadmap-style.css">
+  <style>
+    .term-classification { --term-color: var(--blue); }
+    .term-regression { --term-color: var(--warm); }
+    .term-clustering { --term-color: var(--accent); }
+    .term-generation { --term-color: #dcc5ff; }
+    .term-decision { --term-color: #ffb4c4; }
+    .term-detail { --term-color: #fff0ab; }
+    .keyword, .lesson .keyword { color: var(--term-color); font-weight: 800; }
+    .topic-hero h1 .keyword { white-space: nowrap; }
+    .task-definitions { margin-bottom: 18px; }
+    .task-definitions dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+    .task-definitions dl > div {
+      border: 1px solid var(--line);
+      border-block-start: 3px solid var(--term-color);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 14px 16px;
+    }
+    .task-definitions dd { margin: 5px 0 0; }
+    .task-definitions dd small { display: block; margin-top: 8px; color: var(--muted); font-size: .875rem; }
+  </style>
+  <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 <body data-topic="TaskTypes">
   <div class="shell">
-    <nav class="topline" aria-label="教材導覽"><a class="home" href="../aimap/index.html">← 回 AI 學習地圖</a><a href="../index.html">課程首頁 ↗</a></nav>
-    <header class="hero"><span class="eyebrow">AI Learning Map / Interactive Lesson</span><h1>分類、回歸、分群、生成與決策</h1><p class="lead">從輸入與輸出的形式，辨認五種常見 AI 任務。</p></header>
+    <header class="topic-hero">
+      <span class="topic-hero__eyebrow" lang="en">Interactive lesson / Classification, Regression, Clustering, Generation &amp; Sequential Decisions</span>
+      <h1><span class="keyword term-classification">分類</span>、<span class="keyword term-regression">回歸</span>、<span class="keyword term-clustering">分群</span>、<span class="keyword term-generation">生成</span>與<span class="keyword term-decision">序列決策</span></h1>
+      <p class="topic-hero__lead">從<strong class="keyword term-detail">輸入與輸出</strong>的形式，辨認五種常見 AI 任務。</p>
+    </header>
     <main>
+      <section class="card task-definitions" aria-labelledby="taskDefinitionsTitle">
+        <h2 id="taskDefinitionsTitle">五種 AI 任務的基本定義</h2>
+        <dl>
+          <div class="term-classification">
+            <dt class="keyword">分類</dt>
+            <dd>判斷輸入屬於哪些<strong class="keyword term-detail">預先定義的類別</strong>。<small>例如，判斷照片裡是貓還是狗。</small></dd>
+          </div>
+          <div class="term-regression">
+            <dt class="keyword">回歸</dt>
+            <dd>根據輸入預測<strong class="keyword term-detail">連續數值</strong>，如溫度、價格或用量。<small>例如，根據坪數和地段預測房價。</small></dd>
+          </div>
+          <div class="term-clustering">
+            <dt class="keyword">分群</dt>
+            <dd>依照資料的<strong class="keyword term-detail">相似程度</strong>找出群組，群組標籤無須事先提供。<small>例如，依照圖書借閱紀錄找出閱讀習慣相近的讀者。</small></dd>
+          </div>
+          <div class="term-generation">
+            <dt class="keyword">生成</dt>
+            <dd>根據提示或其他輸入<strong class="keyword term-detail">產生新內容</strong>，如文字、圖片或聲音。<small>例如，根據一段描述畫出一張插圖。</small></dd>
+          </div>
+          <div class="term-decision">
+            <dt class="keyword">序列決策</dt>
+            <dd>根據目前<strong class="keyword term-detail">狀態</strong>選擇<strong class="keyword term-detail">行動</strong>，並考慮每一步如何影響後續狀態和最終目標。<small>例如，棋手根據棋局選擇下一步，並考慮對手可能的回應。</small></dd>
+          </div>
+        </dl>
+      </section>
       <div class="layout">
         <section class="card stage" aria-labelledby="stageTitle"><h2 id="stageTitle">互動實驗</h2><div id="stage" aria-live="polite"><p class="note">正在載入實驗…</p></div><div id="insight" class="callout" role="status" aria-live="polite"></div></section>
         <aside class="card"><h2>動手試一試</h2><div class="controls" id="controls"><p class="note">正在載入互動控制…</p></div></aside>
       </div>
-      <div class="lesson"><section class="card"><h2>核心概念</h2><ul><li>分類預測類別；回歸預測連續數值；分群尋找未標記資料的群組。</li><li>生成產生新內容；序列決策根據狀態選行動，目標通常與後續獎勵有關。</li></ul></section><section class="card"><h2>課堂任務與提醒</h2><p><strong>試試看：</strong>觀察每個任務的輸出，選擇適合的任務類型。</p><p class="note"><strong>閱讀結果前：</strong>同一產品可能結合多種任務；本頁只分析單一步驟。</p></section></div>
+      <div class="lesson">
+        <section class="card"><h2>核心概念</h2><ul>
+          <li><strong class="keyword term-classification">分類</strong>預測<strong class="keyword term-detail">類別</strong>，<strong class="keyword term-regression">回歸</strong>預測<strong class="keyword term-detail">連續數值</strong>。<strong class="keyword term-clustering">分群</strong>尋找<strong class="keyword term-detail">未標記資料</strong>中的群組。</li>
+          <li><strong class="keyword term-generation">生成</strong>產生<strong class="keyword term-detail">新內容</strong>。<strong class="keyword term-decision">序列決策</strong>根據<strong class="keyword term-detail">狀態</strong>選擇<strong class="keyword term-detail">行動</strong>，並考量後續獎勵或長期目標。</li>
+        </ul></section>
+        <section class="card"><h2>課堂任務與提醒</h2><p>觀察每個任務的<strong class="keyword term-detail">輸出</strong>，選擇適合的<strong class="keyword term-detail">任務類型</strong>。</p><p class="note">同一產品可能結合多種任務。本頁只分析<strong class="keyword term-detail">單一步驟</strong>。</p></section>
+      </div>
     </main>
-    <footer class="footer">楠梓高中 AI LAB · 教學示範以理解原理為目標，請依頁面說明解讀結果。</footer>
+    <p class="lesson-note">教學示範以理解原理為目標，請依頁面說明解讀結果。</p>
+    <topic-footer></topic-footer>
   </div>
-  <script id="lesson-config" type="application/json">{"id":"TaskTypes","title":"分類、回歸、分群、生成與決策","mode":"quiz","lead":"從輸入與輸出的形式，辨認五種常見 AI 任務。","concepts":["分類預測類別；回歸預測連續數值；分群尋找未標記資料的群組。","生成產生新內容；序列決策根據狀態選行動，目標通常與後續獎勵有關。"],"task":"觀察每個任務的輸出，選擇適合的任務類型。","caution":"同一產品可能結合多種任務；本頁只分析單一步驟。"}</script>
+  <script id="lesson-config" type="application/json">{"id":"TaskTypes","englishTitle":"Classification, Regression, Clustering, Generation & Sequential Decisions","title":"分類、回歸、分群、生成與序列決策","mode":"quiz","lead":"從輸入與輸出的形式，辨認五種常見 AI 任務。","concepts":["分類預測類別；回歸預測連續數值；分群尋找未標記資料的群組。","生成產生新內容；序列決策根據狀態選行動，目標通常與後續獎勵有關。"],"task":"觀察每個任務的輸出，選擇適合的任務類型。","caution":"同一產品可能結合多種任務；本頁只分析單一步驟。"}</script>
   <script src="../lesson-assets/roadmap-lessons.js" defer></script>
+  <script src="../lesson-assets/topic-footer.js" defer></script>
 </body>
 </html>
