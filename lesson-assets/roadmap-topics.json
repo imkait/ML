@@ -62,6 +62,9 @@
   {
     "id": "AIPipeline",
     "englishTitle": "AI Development Lifecycle",
+    "videos": [
+      {"youtubeId": "aMuqVzIUac8", "title": "AI 系統的完整流程補充影片"}
+    ],
     "title": "AI 系統的完整流程",
     "mode": "sequence",
     "lead": "從定義問題到上線後維護，認識 AI 系統的**四大階段**與**七個核心步驟**。",
@@ -338,9 +341,9 @@
     "videos": [{"youtubeId": "sMpBtEZUcR0", "title": "補充影片"}]
   },
   {"id":"Fairness","englishTitle":"Group Bias & Model Fairness","title":"群組偏差與模型公平性","mode":"legacy","lead":"比較群組樣本比例與漏報率，看見整體準確率可能掩蓋的差異。","concepts":["整體表現良好，不代表每個群組都有相近的錯誤率。","公平性有多種定義，應先釐清情境、群組與錯誤成本，再選擇評估方式。"],"task":"調整 B 組分數與比例，觀察整體與分組指標是否一致。","caution":"群組與分數皆為教學模擬；不能由此推論任何真實群體的能力。"},
-  {"id":"RegressionMetrics","englishTitle":"MAE & MSE","title":"MAE 與 MSE","mode":"regression","lead":"調整三筆預測值，親手比較平均絕對誤差與平均平方誤差。","concepts":["MAE 是絕對誤差的平均，單位與目標值相同。","MSE 是平方誤差的平均，較大的誤差會受到更重的懲罰，單位也會平方。"],"task":"刻意讓一筆預測偏離很遠，觀察 MAE 與 MSE 各如何變化。","caution":"比較不同資料尺度的 MSE 數值時，須注意目標單位與範圍。"},
+  {"id":"RegressionMetrics","englishTitle":"MAE & MSE","title":"MAE 與 MSE","mode":"regression","lead":"調整三筆預測值，親手比較平均絕對誤差與平均平方誤差。","concepts":["MAE 是絕對誤差的平均，單位與目標值相同。","MSE 是平方誤差的平均，較大的誤差會受到更重的懲罰，單位也會平方。"],"task":"刻意讓一筆預測偏離很遠，觀察 MAE 與 MSE 各如何變化。","caution":"比較不同資料尺度的 MSE 數值時，須注意目標單位與範圍。","videos":[{"youtubeId":"FeHyjHAQ1Hg","title":"MAE 與 MSE 補充影片"}]},
   {"id":"ClassificationVsClustering","englishTitle":"Classification vs. Clustering","title":"分類與分群的差別","mode":"quiz","lead":"比較有標籤和沒有標籤的資料，決定要分類還是分群。","concepts":["分類使用已標記的例子學習類別，目標是預測新樣本的標籤。","分群沒有預先給定的標籤，依資料相似度探索結構；群組不一定有固定名稱。"],"task":"逐題辨認是否有已知標籤，以及希望模型輸出什麼。","caution":"分群結果仍需要人的領域知識解讀。"},
-  {"id":"Pixels","englishTitle":"Pixels & Image Data","title":"像素與影像資料","mode":"pixels","lead":"在 5×5 像素格上畫圖，觀察數字矩陣如何組成影像。","concepts":["數位影像由像素組成；灰階像素可用一個亮度值表示，彩色像素通常用多個通道。","影像尺寸、解析度與通道會影響資料量；卷積濾鏡會利用鄰近像素計算特徵。"],"task":"點亮像素畫出一條線或十字，再切換模糊濾鏡觀察變化。","caution":"此頁用 5×5 二值影像示意；真實影像常有更多像素及連續色彩值。"},
+  {"id":"Pixels","englishTitle":"Pixels & Image Data","title":"像素與影像資料","mode":"pixels","lead":"在 5×5 像素格上畫圖，觀察數字矩陣如何組成影像。","concepts":["數位影像由像素組成；灰階像素可用一個亮度值表示，彩色像素通常用多個通道。","影像尺寸、解析度與通道會影響資料量；卷積濾鏡會利用鄰近像素計算特徵。"],"task":"點亮像素畫出一條線或十字，再切換模糊濾鏡觀察變化。","caution":"此頁用 5×5 二值影像示意；真實影像常有更多像素及連續色彩值。","videos":[{"youtubeId":"WAjIGNajtSg","title":"像素與影像資料補充影片"}]},
   {"id":"PromptVerification","englishTitle":"Prompt Writing & Verification","title":"提示語與生成結果查證","mode":"prompt","lead":"組合提示語，再對照查證清單，練習向模型清楚表達需求。","concepts":["明確的任務、背景、對象與輸出格式有助於取得較合用的回答。","提示語改善可用性，但不能保證正確；涉及事實的內容仍須查原始資料。"],"task":"加入背景、對象與查證要求，比較提示語完整度，再選擇應查核的內容。","caution":"本頁不呼叫真實語言模型，僅示範提示語設計與查證流程。","videos":[{"youtubeId":"Y2HEw4FH9y8","title":"補充影片（一）"},{"youtubeId":"ZUAyj-1V3Yc","title":"補充影片（二）"}]},
   {"id":"Hallucination","englishTitle":"Hallucinations & Model Limits","title":"幻覺與模型限制","mode":"claims","lead":"面對流暢的說法，練習區分有證據、被反駁和證據不足。","concepts":["語言模型可能產生看似合理、實際錯誤或缺乏來源的內容。","查證時應尋找可追溯來源，確認日期、上下文與原文，而非只看語氣是否肯定。"],"task":"閱讀每張說法與給定證據，判斷支持、反駁或資訊不足。","caution":"所有說法與證據均為教學示例，並非實際新聞查核服務。","videos":[{"youtubeId":"OD_CtHK3ZYc","title":"補充影片"}]},
   {"id":"RLBasics","englishTitle":"Reinforcement Learning Basics","title":"智能體、環境、行動與獎勵","mode":"quiz","lead":"拆解一個網格探險情境，找出強化學習的基本元素。","concepts":["智能體在環境中觀察狀態並選擇行動，環境回傳新狀態與獎勵。","獎勵是學習訊號；設計不當可能讓智能體學到與真正目標不同的策略。"],"task":"選出情境中的狀態、行動與獎勵，思考獎勵規則是否合理。","caution":"此頁以簡化網格情境說明概念；真實環境的狀態與獎勵通常更複雜。"},
