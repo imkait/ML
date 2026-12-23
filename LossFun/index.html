@@ -104,7 +104,7 @@
                     </div>
                     <div class="usage-info">
                         <span class="usage-label">適用場景：</span>
-                        <span class="usage-value" id="usageDisplay">迴歸問題</span>
+                        <span class="usage-value" id="usageDisplay">回歸問題</span>
                     </div>
                 </div>
             </aside>
@@ -112,10 +112,10 @@
 
         <section class="card training-lab" aria-labelledby="trainingTitle">
             <h2 id="trainingTitle">線性回歸如何降低均方誤差？</h2>
-            <p>模型用全部資料的均方誤差更新迴歸線。拖曳步數，追蹤金色樣本（x = 2，y = 2.3）：左圖虛線是預測誤差，右圖金點是這筆預測在損失曲線上的位置。</p>
+            <p>模型用全部資料的均方誤差更新回歸線。拖曳步數，追蹤金色樣本（x = 2，y = 2.3）：左圖虛線是預測誤差，右圖金點是這筆預測在損失曲線上的位置。</p>
             <div class="training-charts">
                 <figure><figcaption>資料點與預測線 ŷ = wx + b</figcaption>
-                    <canvas id="fitPlot" width="600" height="300" aria-label="資料點與目前步數的迴歸線" role="img"></canvas>
+                    <canvas id="fitPlot" width="600" height="300" aria-label="資料點與目前步數的回歸線" role="img"></canvas>
                 </figure>
                 <figure><figcaption>單筆平方損失 L = (ŷ − y)² · 金色虛線為切線</figcaption>
                     <canvas id="sampleLossPlot" width="600" height="300" aria-label="當步預測值在平方損失曲線上的位置與切線" role="img"></canvas>
@@ -137,11 +137,11 @@
                     <p>機器學習的目標就是<em>最小化損失函數</em>，讓模型預測更準確。</p>
                 </div>
 
-                <!-- 迴歸 vs 分類 -->
+                <!-- 回歸 vs 分類 -->
                 <div class="card compare-card">
-                    <h3>⚖️ 迴歸 vs 分類</h3>
+                    <h3>⚖️ 回歸 vs 分類</h3>
                     <ul class="compare-list">
-                        <li><strong>迴歸問題</strong>：預測連續數值，使用 MSE、MAE</li>
+                        <li><strong>回歸問題</strong>：預測連續數值，使用 MSE、MAE</li>
                         <li><strong>二元分類</strong>：預測機率，使用 Binary Cross-Entropy</li>
                     </ul>
                 </div>

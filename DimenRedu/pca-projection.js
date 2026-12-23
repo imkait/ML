@@ -14,8 +14,8 @@
     }
 
     try {
-        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
-        await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
+        await loadScript('../lesson-assets/vendor/three.min.js');
+        await loadScript('../lesson-assets/vendor/OrbitControls.js');
     } catch {
         status.textContent = '3D 示範載入失敗。請確認網路連線後重新整理。';
         return;

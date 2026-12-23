@@ -54,20 +54,7 @@ function initCanvas() {
     state.canvas = document.getElementById('knnCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    // 處理高 DPI 螢幕
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
-
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.scale(dpr, dpr);
-
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
-
-    // 儲存實際繪圖尺寸
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
+    fitState();
 
     // 點擊事件
     state.canvas.addEventListener('click', handleCanvasClick);
@@ -476,11 +463,29 @@ function resetResultPanel() {
 // ===========================
 // 視窗大小調整
 // ===========================
-window.addEventListener('resize', () => {
-    // 延遲執行避免頻繁觸發
-    clearTimeout(window.resizeTimeout);
-    window.resizeTimeout = setTimeout(() => {
-        initCanvas();
-        render();
-    }, 250);
-});
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
+
+/**
+ * 版面寬度改變時，重設畫布並等比例移動資料點
+ */
+function resizeCanvas() {
+    const { CANVAS_WIDTH: oldWidth, CANVAS_HEIGHT: oldHeight } = CONFIG;
+    fitState();
+    const scaleX = CONFIG.CANVAS_WIDTH / oldWidth;
+    const scaleY = CONFIG.CANVAS_HEIGHT / oldHeight;
+    for (const point of [...state.trainingData, ...state.testPoints]) {
+        point.x *= scaleX;
+        point.y *= scaleY;
+    }
+
+    // 長寬比可能改變，最近鄰要重新計算
+    state.testPoints.forEach(point => { point.classification = classifyPoint(point); });
+    render();
+    if (state.testPoints.length > 0) updateResultPanel(state.testPoints.at(-1));
+}
+
+onLayoutResize(resizeCanvas);

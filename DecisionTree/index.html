@@ -149,7 +149,7 @@
                     <div class="toolbar-right">
                         <select id="dataTemplate" class="template-select">
                             <option value="custom">✏️ 手動繪製</option>
-                            <option value="clusters" selected>🔵 隨機聚類 (Clusters)</option>
+                            <option value="clusters" selected>🔵 隨機分群 (Clusters)</option>
                             <option value="rings">🔴 同心圓環 (Concentric Rings)</option>
                             <option value="chessboard">♟️ 棋盤格 (Chessboard)</option>
                             <option value="diagonal">📐 對角斜線 (Diagonal Split)</option>
@@ -161,7 +161,7 @@
                 <!-- Canvas 決策邊界 -->
                 <div class="canvas-container">
                     <canvas id="treeCanvas" width="600" height="500"></canvas>
-                    <div class="canvas-hint" id="canvasHint">點擊畫布新增資料點，或選擇上方的數據模板</div>
+                    <div class="canvas-hint" id="canvasHint">點擊畫布新增資料點，或選擇上方的資料模板</div>
                 </div>
 
                 <!-- 樹狀圖顯示區域 -->
@@ -307,15 +307,15 @@
                     </ul>
                 </div>
 
-                <!-- 過度擬合 -->
+                <!-- 過擬合 -->
                 <div class="card info-card">
-                    <h3>⚠️ 過度擬合 (Overfitting)</h3>
+                    <h3>⚠️ 過擬合 (Overfitting)</h3>
                     <ul class="info-list">
                         <li>若決策樹<strong>深度太深</strong>，它會記住每一個訓練點的位置，甚至連雜訊也記住了。</li>
                         <li>畫布上的表現：決策邊界極度碎裂，出現大量「島嶼」般的微小矩形。</li>
                         <li><strong>解決方法</strong>：限制最大深度（剪枝）、要求最小樣本數等正則化手段。</li>
                     </ul>
-                    <p>💡 <strong>試試看</strong>：將深度滑桿調到 8~10，觀察「棋盤格」數據上的過度擬合現象！</p>
+                    <p>💡 <strong>試試看</strong>：將深度滑桿調到 8~10，觀察「棋盤格」資料上的過擬合現象！</p>
                 </div>
             </div>
         </section>
@@ -328,6 +328,7 @@
         <topic-footer></topic-footer>
     </div>
 
+    <script src="../lesson-assets/canvas-fit.js"></script>
     <script src="script.js"></script>
     <script src="split-lab.js"></script>
   <script src="../lesson-assets/topic-videos.js" defer></script>

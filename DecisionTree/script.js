@@ -34,7 +34,7 @@ let state = {
     canvas: null,
     ctx: null,
     currentBrush: 'A', // 當前手動加點的類別：'A' (紅) 或 'B' (藍)
-    currentTemplate: 'clusters', // 當前選擇的數據分佈模板
+    currentTemplate: 'clusters', // 當前選擇的資料分佈模板
     hoveredNodeId: null, // 當前滑鼠懸浮的樹節點 path ID
     hoveredCanvasLeafId: null, // 當前滑鼠在 Canvas 上懸浮區域所屬的葉節點 ID
     selectedNodeId: null, // 當前點擊選中的樹節點路徑 ID (用於數學詳解)
@@ -52,7 +52,7 @@ class Node {
         this.left = null; // 左子樹 (X <= splitValue 或 Y <= splitValue)
         this.right = null; // 右子樹 (X > splitValue 或 Y > splitValue)
         this.splitFeature = null; // 切分的特徵名稱：'x' 或 'y'
-        this.splitValue = null; // 切分的閾值
+        this.splitValue = null; // 切分的門檻
         this.predictedClass = null; // 該節點預測的類別：'A' 或 'B'
         this.isLeaf = false; // 是否為葉節點
         this.samples = 0; // 該節點涵蓋的樣本數
@@ -65,7 +65,7 @@ class Node {
 
 /**
  * 遞迴建立決策樹
- * @param {Array} data - 目前節點的數據集
+ * @param {Array} data - 目前節點的資料集
  * @param {number} depth - 目前樹的深度
  * @param {Object} bounds - 目前節點的特徵空間邊界
  * @param {string} pathId - 節點唯一識別碼
@@ -143,7 +143,7 @@ function buildTree(data, depth = 0, bounds = { minX: 0, maxX: CONFIG.CANVAS_WIDT
 }
 
 /**
- * 尋找最佳切分特徵與分割閾值 (遍歷所有點的特徵值中點)
+ * 尋找最佳切分特徵與分割門檻 (遍歷所有點的特徵值中點)
  */
 function findBestSplit(data) {
     let bestGain = -Infinity; // 我們希望最大化不純度下降 (Information Gain)
@@ -354,7 +354,7 @@ function predict(node, point) {
 document.addEventListener('DOMContentLoaded', () => {
     initCanvas();
     initControls();
-    // 預設生成 Clusters 聚類資料
+    // 預設生成 Clusters 分群資料
     generateTemplateData('clusters');
     updateModel();
 });
@@ -363,19 +363,7 @@ function initCanvas() {
     state.canvas = document.getElementById('treeCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    // 處理 Retina 螢幕高分率模糊問題
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.scale(dpr, dpr);
-
-    // 記錄畫布實際寬高
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
-
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
+    fitState();
 }
 
 function initControls() {
@@ -565,7 +553,7 @@ function generateTemplateData(templateType) {
     }
 
     if (templateType === 'clusters') {
-        // 1. 隨機聚類：二維空間中的經典四個群聚
+        // 1. 隨機分群：二維空間中的經典四個群聚
         const centersA = [
             { x: W * 0.3, y: H * 0.3 },
             { x: W * 0.8, y: H * 0.8 }
@@ -617,7 +605,7 @@ function generateTemplateData(templateType) {
             });
         }
     } else if (templateType === 'chessboard') {
-        // 3. 棋盤格：3x3 的交錯網格，極適合展示過度擬合 (Overfitting)
+        // 3. 棋盤格：3x3 的交錯網格，極適合展示過擬合 (Overfitting)
         const cols = 3;
         const rows = 3;
         const colW = W / cols;
@@ -1123,3 +1111,30 @@ function updateMathPanel(node) {
 
     mathContent.innerHTML = html;
 }
+
+// ===========================
+// 視窗大小調整
+// ===========================
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
+
+/**
+ * 版面寬度改變時，重設畫布並等比例移動資料點
+ */
+function resizeCanvas() {
+    const { CANVAS_WIDTH: oldWidth, CANVAS_HEIGHT: oldHeight } = CONFIG;
+    fitState();
+    const scaleX = CONFIG.CANVAS_WIDTH / oldWidth;
+    const scaleY = CONFIG.CANVAS_HEIGHT / oldHeight;
+    for (const point of state.data) {
+        point.x *= scaleX;
+        point.y *= scaleY;
+    }
+
+    updateModel();
+}
+
+onLayoutResize(resizeCanvas);

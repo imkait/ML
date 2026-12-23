@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>正規化 (Regularization) - 互動教學</title>
-    <meta name="description" content="互動式展示 L1 (Lasso) 與 L2 (Ridge) 正規化如何抑制過擬合">
+    <title>正則化 (Regularization) - 互動教學</title>
+    <meta name="description" content="互動式展示 L1 (Lasso) 與 L2 (Ridge) 正則化如何抑制過擬合">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../lesson-assets/vendor/chart.umd.min.js"></script>
   <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
@@ -17,7 +17,7 @@
     <div class="container">
         <header class="topic-hero">
           <span class="topic-hero__eyebrow" lang="en">Interactive lesson / L1 &amp; L2 Regularization</span>
-          <h1>正規化 (Regularization)</h1>
+          <h1>正則化 (Regularization)</h1>
           <p class="topic-hero__lead">馴服狂野的模型：L1 (Lasso) vs. L2 (Ridge)</p>
         </header>
 
@@ -46,7 +46,7 @@
                     <div class="control-group">
                         <label>多項式特徵階數 (Degree): <span id="degreeVal">6</span></label>
                         <input type="range" id="degreeSlider" min="1" max="8" value="6" step="1">
-                        <p class="hint">1 階是線性模型；6 階適合觀察正規化；8 階可探索較複雜的曲線。階數 d 會使用 x、x²、…、x<sup>d</sup> 共 d 個特徵。</p>
+                        <p class="hint">1 階是線性模型；6 階適合觀察正則化；8 階可探索較複雜的曲線。階數 d 會使用 x、x²、…、x<sup>d</sup> 共 d 個特徵。</p>
                     </div>
 
                     <div class="control-group">
@@ -59,12 +59,12 @@
                         <input type="range" id="noiseSlider" min="0" max="50" value="20">
                     </div>
 
-                    <button id="resetDataBtn" class="btn-secondary">🎲 重新生成數據</button>
+                    <button id="resetDataBtn" class="btn-secondary">🎲 重新生成資料</button>
                 </div>
 
-                <!-- 正規化控制 -->
+                <!-- 正則化控制 -->
                 <div class="card highlight-card">
-                    <h3>🛡️ 正規化設定</h3>
+                    <h3>🛡️ 正則化設定</h3>
 
                     <div class="reg-type-selector">
                         <label class="radio-label">
@@ -84,7 +84,7 @@
                     <div class="control-group">
                         <label>懲罰強度 (&lambda;): <span id="lambdaVal">0.025</span></label>
                         <input type="range" id="lambdaSlider" min="0" max="100" value="5" step="1">
-                        <p class="hint" id="regHint">目前未啟用正規化，模型將盡力擬合所有噪聲。</p>
+                        <p class="hint" id="regHint">目前未啟用正則化，模型將盡力擬合所有雜訊。</p>
                         <p class="hint">切換 None、L1、L2 會從相同的零權重重新訓練；資料點保持不變，方便比較。</p>
                     </div>
                 </div>
@@ -120,8 +120,8 @@
         <section class="info-section">
             <div class="info-grid">
                 <div class="card info-card">
-                    <h3>🔍 什麼是正規化？</h3>
-                    <p>正規化是在訓練目標中加入「懲罰項 (Penalty)」，限制權重大小，降低過擬合的風險。</p>
+                    <h3>🔍 什麼是正則化？</h3>
+                    <p>正則化是在訓練目標中加入「懲罰項 (Penalty)」，限制權重大小，降低過擬合的風險。</p>
                     <div class="formula-box">訓練目標 = MSE + &lambda; &times; Penalty</div>
                     <p class="hint">此示範只懲罰特徵權重 w<sub>1</sub>、w<sub>2</sub>…，不懲罰截距 w<sub>0</sub>（Bias）。</p>
                 </div>
@@ -133,8 +133,8 @@
                     <ul class="feature-list">
                         <li>特點：傾向產生<strong>稀疏解 (Sparse Solution)</strong>。</li>
                         <li>效果：可讓部分特徵權重<strong>恰好變成 0</strong>，相當於自動排除這些特徵。</li>
-                        <li>幾何意義：解空間是菱形，容易在座標軸上相切。</li>
-                        <li>使用時機：希望模型自動挑選重要特徵 (Model Selection)，或希望模型解更稀疏 (Interpretability) 時。</li>
+                        <li>幾何意義：限制區域是菱形，最佳解容易落在頂點，使某些權重恰好為 0。</li>
+                        <li>使用時機：希望模型自動挑選重要特徵 (Feature Selection)，或希望模型解更稀疏 (Interpretability) 時。</li>
 
                     </ul>
                     <div class="img-container">
@@ -149,7 +149,7 @@
                     <ul class="feature-list">
                         <li>特點：傾向產生<strong>小數值權重</strong>。</li>
                         <li>效果：通常讓權重一起縮小，減少模型對單一特徵的過度依賴；一般不會像 L1 那樣產生大量恰好為 0 的權重。</li>
-                        <li>幾何意義：解空間是圓形。</li>
+                        <li>幾何意義：限制區域是圓形，沒有頂點，權重通常會變小但不為 0。</li>
                         <li>使用時機：特徵之間可能互相關聯 (共線性)，或希望保留所有特徵但減少過擬合時。</li>
 
                     </ul>

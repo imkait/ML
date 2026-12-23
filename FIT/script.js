@@ -172,7 +172,7 @@ function initChart() {
     });
 }
 
-// 生成數據
+// 生成資料
 function generateData() {
     const n = parseInt(document.getElementById('sampleSizeSlider').value);
     const testSize = parseInt(document.getElementById('testSizeSlider').value);
@@ -189,7 +189,7 @@ function generateData() {
         trainData.push({ x, y });
     }
 
-    // 生成測試數據 (使用可調整的數量)
+    // 生成測試資料 (使用可調整的數量)
     for (let i = 0; i < testSize; i++) {
         const x = 5 + Math.random() * 50;
         const noise = (Math.random() - 0.5) * noiseLevel * 2;
@@ -200,57 +200,40 @@ function generateData() {
     updateChart();
 }
 
+// 把 x 轉成 0 到 degree 階的勒讓德多項式值。
+// 它和 1, x, x², … 能組出相同的曲線，但高階時數值穩定得多。
+function polynomialFeatures(x, degree) {
+    const t = (x - 30) / 25; // 資料範圍 5–55 對應到 -1–1
+    const features = [1, t];
+    for (let k = 2; k <= degree; k++) {
+        features.push(((2 * k - 1) * t * features[k - 1] - (k - 1) * features[k - 2]) / k);
+    }
+    return features.slice(0, degree + 1);
+}
+
 // 計算多項式回歸
 function solvePolynomialRegression(data, degree) {
     const m = data.length;
-    if (m === 0) return [];
+    if (m === 0) return null;
 
     const n = degree + 1; // 係數個數 (含常數項)
-
-    // 建構 X 矩陣 (Vandermonde Matrix)
-    const X = new Matrix(m, n);
-    const Y = new Matrix(m, 1);
-
-    // 正規化 X 以避免數值不穩定 (Feature Scaling)
-    // 這裡簡單做：將 x 除以 60
-    const scale = 60;
-
-    for (let i = 0; i < m; i++) {
-        const xVal = data[i].x / scale;
-        Y.set(i, 0, data[i].y);
-        for (let j = 0; j < n; j++) {
-            X.set(i, j, Math.pow(xVal, j));
-        }
-    }
+    const X = new Matrix(m, n, data.flatMap(point => polynomialFeatures(point.x, degree)));
+    const Y = new Matrix(m, 1, data.map(point => point.y));
 
     // Normal Equation: w = (X^T * X)^-1 * X^T * Y
-    try {
-        const XT = X.transpose();
-        const XTX = XT.multiply(X);
+    const XT = X.transpose();
+    const XTX = XT.multiply(X);
 
-        // 加上一點點 Ridge Regularization (L2) 避免奇異矩陣，提升穩定性 (lambda * I)
-        // 特別是在高階數且點很少時
-        const lambda = 0.0001;
-        for (let i = 0; i < n; i++) XTX.set(i, i, XTX.get(i, i) + lambda);
+    // 只加極小的值，避免樣本比係數少時無法求逆。
+    // 這個值不能調大，否則會變成 L2 正則化，看不到過擬合。
+    const stabilizer = 0.001;
+    for (let i = 0; i < n; i++) XTX.set(i, i, XTX.get(i, i) + stabilizer);
 
-        const XTX_inv = XTX.inverse();
-        const W = XTX_inv.multiply(XT).multiply(Y);
-
-        return {
-            predict: (x) => {
-                let y_pred = 0;
-                const x_scaled = x / scale;
-                for (let j = 0; j < n; j++) {
-                    y_pred += W.get(j, 0) * Math.pow(x_scaled, j);
-                }
-                return y_pred;
-            },
-            coefficients: W
-        };
-    } catch (e) {
-        console.error("Matrix inversion failed", e);
-        return null; // Should fall back or show error
-    }
+    const W = XTX.inverse().multiply(XT).multiply(Y);
+    return {
+        predict: x => polynomialFeatures(x, degree).reduce((sum, value, i) => sum + value * W.get(i, 0), 0),
+        coefficients: W
+    };
 }
 
 // 損失函數 (MSE)
@@ -344,7 +327,7 @@ function updateChart() {
     const overfitWarning = document.getElementById('overfitWarning');
     const underfitWarning = document.getElementById('underfitWarning');
 
-    // 定義閾值
+    // 定義門檻
     const highLossThreshold = 15; // RMSE 高於此值視為高誤差
 
     if (lossRatio > 1.8 && trainLossNum < highLossThreshold) {

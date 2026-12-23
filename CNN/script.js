@@ -103,7 +103,7 @@ function init() {
     // 繪製 15x15 像素網格圖案
     drawPixelGrid();
 
-    // 取得影像數據 (每個像素的中心值)
+    // 取得影像資料 (每個像素的中心值)
     originImageData = getGridData();
     applyConvolution();
     drawGridLines(ctxInput);
@@ -204,7 +204,7 @@ function drawPixelGrid() {
         [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255],
     ];
 
-    // 儲存像素數據
+    // 儲存像素資料
     window.pixelData = pattern;
 
     // 繪製到畫布
@@ -255,7 +255,7 @@ function drawOutputGridLines(validSize, offset) {
     }
 }
 
-// 取得網格數據
+// 取得網格資料
 function getGridData() {
     return window.pixelData;
 }
@@ -301,7 +301,7 @@ function applyConvolution() {
     const outputData = [];
     const halfK = Math.floor(currentKernelSize / 2);
 
-    // 初始化輸出數據
+    // 初始化輸出資料
     for (let y = 0; y < gridSize; y++) {
         outputData[y] = [];
         for (let x = 0; x < gridSize; x++) {

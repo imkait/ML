@@ -45,6 +45,8 @@ assert.ok(!html.includes('id="method"'));
 assert.ok(!html.includes('completed-count'));
 assert.ok(!route.innerHTML.includes('stage-check'));
 const stages = [...route.innerHTML.matchAll(/<article[^>]*id="(stage-\d+)"[^>]*>([\s\S]*?)<\/article>/g)];
+const order = links.map(link => link.split('/')[1]);
+const labels = [...route.innerHTML.matchAll(/<a href="[^"]+">([^<]+) ↗<\/a>/g)].map(match => match[1]);
 for (const [, stageId, content] of stages) {
   for (const [, link] of content.matchAll(/href="([^"]+)"/g)) {
     const lessonPath = path.join(root, 'aimap', link);
@@ -62,11 +64,12 @@ for (const [, stageId, content] of stages) {
       assert.deepEqual([...block.matchAll(/(href="https:\/\/www\.youtube\.com\/watch\?v=[\w-]+") target="_blank" rel="noopener noreferrer"/g)].map(match => match[1]), videoLinks, link);
     }
     const anchors = [{}, {}];
+    let footerHtml;
     vm.runInNewContext(footerScript, {
       URL,
       window: { location: { href: new URL(link, 'https://example.com/ML/aimap/index.html').href } },
       HTMLElement: class {
-        attachShadow() { return (this.shadowRoot = { querySelectorAll: () => anchors }); }
+        attachShadow() { return (this.shadowRoot = { set innerHTML(value) { footerHtml = value; }, querySelectorAll: () => anchors }); }
       },
       customElements: { define(name, Footer) {
         assert.equal(name, 'topic-footer');
@@ -74,6 +77,12 @@ for (const [, stageId, content] of stages) {
       } }
     });
     assert.equal(anchors[1].href, 'https://example.com/ML/index.html#course-index');
+    const position = order.indexOf(link.split('/')[1]);
+    for (const [rel, neighbour] of [['prev', position - 1], ['next', position + 1]]) {
+      const sequenceLink = footerHtml.match(new RegExp(`<a rel="${rel}" href="([^"]+)"><small>[^<]+</small>([^<]+)</a>`));
+      assert.equal(sequenceLink?.[1], links[neighbour], `${link}: ${rel}`);
+      assert.equal(sequenceLink?.[2], labels[neighbour], `${link}: ${rel} title`);
+    }
     const mapUrl = new URL(anchors[0].href);
     assert.equal(mapUrl.pathname, '/ML/aimap/index.html');
     renderMap(mapUrl.search);

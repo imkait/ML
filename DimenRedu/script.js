@@ -239,7 +239,7 @@ function normalize(v) {
  *
  * 步驟：
  * 1. 計算共變異矩陣 Σ = XᵀX / (n-1)
- * 2. 用冪次迭代法找第一個特徵向量（方差最大的方向）
+ * 2. 用冪次迭代法找第一個特徵向量（變異數最大的方向）
  * 3. 從 X 中移除該方向的投影（deflation），再求第二個
  *
  * @param {number[][]} X - 已中心化的矩陣 (n×d)
@@ -253,7 +253,7 @@ function runPCA(X, k) {
     // ① 計算共變異矩陣 (d×d)
     const cov = matMul(Xt, X).map(row => row.map(v => v / (n - 1)));
 
-    const totalVar = cov.reduce((s, row, i) => s + row[i], 0);  // trace = 總方差
+    const totalVar = cov.reduce((s, row, i) => s + row[i], 0);  // trace = 總變異數
 
     // ② 用冪次迭代法求前 k 個特徵向量
     const eigenvectors = [];
@@ -275,7 +275,7 @@ function runPCA(X, k) {
         }
         v = normalize(v);
 
-        // 對應的特徵值（方差）= vᵀ · cov · v
+        // 對應的特徵值（變異數）= vᵀ · cov · v
         const Av = covDeflated.map(row => row.reduce((s, c, j) => s + c * v[j], 0));
         const lambda = v.reduce((s, x, i) => s + x * Av[i], 0);
 
@@ -548,7 +548,7 @@ function runLDA(X, labels, C) {
     // ⑤ 投影到 k 維
     const coords = X.map(row => vecs.map(v => row.reduce((s, x, j) => s + x * v[j], 0)));
 
-    // ⑥ Fisher 準則分數 = 類別間方差 / 類別內方差
+    // ⑥ Fisher 準則分數 = 類別間變異數 / 類別內變異數
     const fisherScore = computeFisherScore(coords, labels, C);
 
     return { coords, fisherScore };
@@ -604,14 +604,14 @@ function computeFisherScore(coords, labels, C) {
     const globalMean = Array(k).fill(0);
     classMeans.forEach((m, c) => m.forEach((v, j) => (globalMean[j] += v * classCounts[c] / n)));
 
-    // 類別間方差
+    // 類別間變異數
     let SB = 0;
     classMeans.forEach((m, c) => {
         const d2 = m.reduce((s, v, j) => s + (v - globalMean[j]) ** 2, 0);
         SB += classCounts[c] * d2;
     });
 
-    // 類別內方差
+    // 類別內變異數
     let SW = 0;
     coords.forEach((row, i) => {
         const c = labels[i];
@@ -811,7 +811,7 @@ function renderVarianceChart(varRatios) {
     // 更新說明文字
     const totalVar = (cumulative[cumulative.length - 1] * 100).toFixed(1);
     document.getElementById('varianceNote').textContent =
-        `前 2 個主成分合計解釋了原始資料 ${totalVar}% 的方差。` +
+        `前 2 個主成分合計解釋了原始資料 ${totalVar}% 的變異數。` +
         (parseFloat(totalVar) >= 85
             ? '✅ 已達到 85% 的建議門檻，保留 2 個主成分是合適的。'
             : '⚠️ 低於 85% 門檻，實際應用中可能需要保留更多主成分。');

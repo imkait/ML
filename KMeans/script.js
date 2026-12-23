@@ -1,5 +1,5 @@
 /**
- * K-Means 聚類演算法互動教學 - JavaScript 邏輯
+ * K-Means 分群演算法互動教學 - JavaScript 邏輯
  */
 
 // ===========================
@@ -59,18 +59,7 @@ function initCanvas() {
     state.canvas = document.getElementById('kmeansCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.scale(dpr, dpr);
-
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
-
-    // 確保 CSS 顯示正確
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
+    fitState();
 
     render();
 }
@@ -478,3 +467,30 @@ function drawConnectionLines() {
         }
     });
 }
+
+// ===========================
+// 視窗大小調整
+// ===========================
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
+
+/**
+ * 版面寬度改變時，重設畫布並等比例移動資料點
+ */
+function resizeCanvas() {
+    const { CANVAS_WIDTH: oldWidth, CANVAS_HEIGHT: oldHeight } = CONFIG;
+    fitState();
+    const scaleX = CONFIG.CANVAS_WIDTH / oldWidth;
+    const scaleY = CONFIG.CANVAS_HEIGHT / oldHeight;
+    for (const point of [...state.data, ...state.centroids]) {
+        point.x *= scaleX;
+        point.y *= scaleY;
+    }
+
+    render();
+}
+
+onLayoutResize(resizeCanvas);

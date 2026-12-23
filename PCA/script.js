@@ -13,7 +13,7 @@ const CONFIG = {
 };
 
 let state = {
-    // 數據生成參數
+    // 資料生成參數
     distribution: 'pancake', // cigar, pancake, spherical, helix
     pointCount: 150,
     noise: 15,
@@ -39,7 +39,7 @@ let state = {
 // 2. Three.js 場景變數
 // ==========================================
 let scene, camera, renderer, controls;
-let pointsMesh;          // 原始數據點 (3D 空間點雲)
+let pointsMesh;          // 原始資料點 (3D 空間點雲)
 let projectedPointsMesh; // 投影後的靜態點雲 (幫助對比)
 let errorLinesMesh;      // 連接原始點與投影點的誤差線 (LineSegments)
 let pcArrows = [];       // PC1, PC2, PC3 的 ArrowHelper
@@ -154,7 +154,7 @@ function eigenSolve3x3(cov) {
 }
 
 // ==========================================
-// 4. 3D 數據生成器
+// 4. 3D 資料生成器
 // ==========================================
 class DataGenerator {
     static generate(count, type, noise) {
@@ -225,7 +225,7 @@ class DataGenerator {
             rawPoints.push(rotated);
         }
 
-        // 中心化數據 (去均值化，使重心為原點 0,0,0)
+        // 中心化資料 (去均值化，使重心為原點 0,0,0)
         let sumX = 0, sumY = 0, sumZ = 0;
         rawPoints.forEach(p => {
             sumX += p.x;
@@ -577,7 +577,7 @@ function setupRenderObjects() {
 // 10. UI 控制元件與事件監聽
 // ==========================================
 function initControls() {
-    // (A) 數據分佈下拉選單
+    // (A) 資料分佈下拉選單
     const distSelect = document.getElementById('distSelect');
     distSelect.addEventListener('change', (e) => {
         state.distribution = e.target.value;
@@ -731,7 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. 初始化控制面板監聽
     initControls();
 
-    // 3. 首度生成數據與 PCA
+    // 3. 首度生成資料與 PCA
     regenerateData();
 
     // 4. 啟動動畫迴圈

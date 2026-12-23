@@ -19,7 +19,7 @@ const cellSizeInput = 20; // 輸入畫布格子大小 20px -> 20*20 = 400
 const cellSizeOutput = 20; // 輸出畫布格子大小 20px -> 10*20 = 200 (保持像素大小一致，視覺上變小)
 // 註：inputCanvas width=400, outputCanvas width=200
 
-// 數據
+// 資料
 let originImageData = null;
 let outputData = null;
 
@@ -34,7 +34,7 @@ function init() {
     bindEvents();
 }
 
-// 產生模擬圖像數據 (20x20) - 數字 5
+// 產生模擬圖像資料 (20x20) - 數字 5
 function createImageData() {
     const data = [];
     for (let y = 0; y < gridSize; y++) {

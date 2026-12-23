@@ -309,7 +309,7 @@
                         </div>
                         <div class="method-pros-cons">
                             <div class="pros"><span>✅</span> 簡單快速，不需要目標值，可有效處理高基數類別</div>
-                            <div class="cons"><span>⚠️</span> 若多個類別頻率相同，編碼後無法區分（信息部分遺失）</div>
+                            <div class="cons"><span>⚠️</span> 若多個類別頻率相同，編碼後無法區分（資訊部分遺失）</div>
                         </div>
                     </div>
                     <div class="method-result">
@@ -367,11 +367,11 @@
                         </div>
                         <div class="method-pros-cons">
                             <div class="pros"><span>✅</span> 能捕捉類別與目標的關聯，高基數類別也只需一欄</div>
-                            <div class="cons"><span>⚠️</span> 有<strong>資料洩漏</strong>風險！必須搭配 K-Fold 等策略避免過度擬合</div>
+                            <div class="cons"><span>⚠️</span> 有<strong>資料洩漏</strong>風險！必須搭配 K-Fold 等策略避免過擬合</div>
                         </div>
                         <div class="method-target-info">
                             <span>📊</span>
-                            <p>公式：編碼值 = 該類別對應的所有 y 值的<strong>算術平均數</strong>。若數據量少，可加入「全局平均」作為平滑處理以減少變異。</p>
+                            <p>公式：編碼值 = 該類別對應的所有 y 值的<strong>算術平均數</strong>。若資料量少，可加入「全局平均」作為平滑處理以減少變異。</p>
                         </div>
                     </div>
                     <div class="method-result">
@@ -496,20 +496,8 @@
                         <div class="fc-branch">
                             <div class="fc-label no-label">❌ 沒有（如：紅、藍、綠）</div>
                             <div class="fc-arrow">↓</div>
-                            <div class="fc-node fc-question fc-sub">有目標值 y 嗎？</div>
+                            <div class="fc-node fc-question fc-sub">類別數量多嗎？</div>
                             <div class="fc-sub-branches">
-                                <div class="fc-sub-branch">
-                                    <span class="fc-sub-label">有 y</span>
-                                    <span class="fc-arrow">→</span>
-                                    <span class="fc-node fc-answer target-answer">Target Encoding</span>
-                                </div>
-                                <div class="fc-sub-branch">
-                                    <span class="fc-sub-label">沒有 y</span>
-                                    <span class="fc-arrow">→</span>
-                                    <span class="fc-node fc-question fc-sub" style="font-size:0.78rem; padding:0.35rem 0.75rem;">類別數量多嗎？</span>
-                                </div>
-                            </div>
-                            <div class="fc-sub-branches" style="margin-top:0.25rem; padding-left:2rem;">
                                 <div class="fc-sub-branch">
                                     <span class="fc-sub-label">少（&lt; 10）</span>
                                     <span class="fc-arrow">→</span>
@@ -517,6 +505,18 @@
                                 </div>
                                 <div class="fc-sub-branch">
                                     <span class="fc-sub-label">多（≥ 10）</span>
+                                    <span class="fc-arrow">→</span>
+                                    <span class="fc-node fc-question fc-sub" style="font-size:0.78rem; padding:0.35rem 0.75rem;">有目標值 y 嗎？</span>
+                                </div>
+                            </div>
+                            <div class="fc-sub-branches" style="margin-top:0.25rem; padding-left:2rem;">
+                                <div class="fc-sub-branch">
+                                    <span class="fc-sub-label">有 y</span>
+                                    <span class="fc-arrow">→</span>
+                                    <span class="fc-node fc-answer target-answer">Target Encoding（搭配 K-Fold）</span>
+                                </div>
+                                <div class="fc-sub-branch">
+                                    <span class="fc-sub-label">沒有 y</span>
                                     <span class="fc-arrow">→</span>
                                     <span class="fc-node fc-answer freq-answer">Frequency Encoding</span>
                                 </div>

@@ -11,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- 引入 Three.js 與 OrbitControls -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="../lesson-assets/vendor/three.min.js"></script>
+    <script src="../lesson-assets/vendor/OrbitControls.js"></script>
   <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
@@ -45,7 +45,7 @@
                         <span class="status-value status-highlight" id="trainStatus">等待訓練</span>
                     </div>
                     <div class="status-item">
-                        <span class="status-label">支持向量數:</span>
+                        <span class="status-label">支援向量數:</span>
                         <span class="status-value" id="svCount">0</span>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                         </div>
                         <div class="legend-item">
                             <span class="dot sv-indicator"></span>
-                            <span>支持向量 (Support Vector)</span>
+                            <span>支援向量 (Support Vector)</span>
                         </div>
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                 <div class="card info-card">
                     <h3>🧠 什麼是 SVM？</h3>
                     <p>支援向量機是一種試圖找到<strong>「最寬街道」</strong>(最大邊距) 來區分不同類別資料的演算法。</p>
-                    <p>決定邊界位置的訓練點稱為<strong>「支持向量」</strong>；在軟邊界模型中，也可能位於邊界內或被錯分。</p>
+                    <p>決定邊界位置的訓練點稱為<strong>「支援向量」</strong>；在軟邊界模型中，也可能位於邊界內或被錯分。</p>
                 </div>
 
                 <!-- 核函數技巧 -->
@@ -159,6 +159,7 @@
         <topic-footer></topic-footer>
     </div>
 
+    <script src="../lesson-assets/canvas-fit.js"></script>
     <script src="script.js"></script>
   <script src="../lesson-assets/topic-videos.js" defer></script>
   <script src="../lesson-assets/topic-footer.js" defer></script>

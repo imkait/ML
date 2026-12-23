@@ -232,20 +232,7 @@ function initCanvas() {
     state.canvas = document.getElementById('activationCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    // 處理高 DPI 螢幕
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
-
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.scale(dpr, dpr);
-
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
-
-    // 儲存實際繪圖尺寸
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
+    fitState();
 
     // 滑鼠事件
     state.canvas.addEventListener('mousemove', handleMouseMove);
@@ -710,10 +697,13 @@ function drawLegend() {
 // ===========================
 // 視窗大小調整
 // ===========================
-window.addEventListener('resize', () => {
-    clearTimeout(window.resizeTimeout);
-    window.resizeTimeout = setTimeout(() => {
-        initCanvas();
-        render();
-    }, 250);
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
+
+onLayoutResize(() => {
+    fitState();
+    render();
 });

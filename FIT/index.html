@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- Chart.js for visualization -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../lesson-assets/vendor/chart.umd.min.js"></script>
   <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
@@ -63,7 +63,7 @@
 
                     <div class="slider-container">
                         <label for="noiseSlider">
-                            <span>數據雜訊 (Noise)</span>
+                            <span>資料雜訊 (Noise)</span>
                             <span id="noiseValue" class="value-display">20</span>
                         </label>
                         <input type="range" id="noiseSlider" min="0" max="50" value="20">
@@ -93,7 +93,7 @@
                         </label>
                     </div>
 
-                    <button id="regenerateBtn" class="btn-primary">🔄 重新生成數據</button>
+                    <button id="regenerateBtn" class="btn-primary">🔄 重新生成資料</button>
                 </div>
 
                 <!-- 誤差指標 -->
@@ -118,7 +118,7 @@
                         <div class="warning-icon">⚠️</div>
                         <div class="warning-text">
                             <strong>過擬合警告！</strong>
-                            <p>測試誤差顯著高於訓練誤差，模型可能過度擬合訓練數據。</p>
+                            <p>測試誤差顯著高於訓練誤差，模型可能過擬合訓練資料。</p>
                         </div>
                     </div>
                     <!-- 欠擬合警示區 -->
@@ -182,7 +182,7 @@
                     <ul class="tips-list">
                         <li><strong>增加資料量</strong>：若能取得有代表性的資料，通常有幫助。</li>
                         <li><strong>特徵選取</strong>：移除不重要的輸入特徵。</li>
-                        <li><strong>正規化 (Regularization)</strong>：限制權重的大小 (L1/L2)。</li>
+                        <li><strong>正則化 (Regularization)</strong>：限制權重的大小 (L1/L2)。</li>
                         <li><strong>早停法 (Early Stopping)</strong>：以驗證集誤差決定何時停止訓練；測試集留待最後評估。</li>
                     </ul>
                 </div>

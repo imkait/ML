@@ -24,10 +24,10 @@
         <main class="main-content">
             <!-- 左側：視覺化區域 -->
             <section class="visualization-section">
-                <!-- 畫布：顯示正負樣本分佈與閾值 -->
+                <!-- 畫布：顯示正負樣本分佈與門檻 -->
                 <div class="canvas-container">
                     <canvas id="matrixCanvas" width="800" height="320"></canvas>
-                    <div class="canvas-hint">↔️ 拖曳垂直線調整分類閾值 (Threshold)</div>
+                    <div class="canvas-hint">↔️ 拖曳垂直線調整分類門檻 (Threshold)</div>
                 </div>
 
                 <!-- 評估指標顯示 -->
@@ -39,7 +39,7 @@
                             <div class="stat-desc">(TP + TN) / Total</div>
                         </div>
                         <div class="stat-card precision" title="TP / (TP + FP)">
-                            <div class="stat-label">精確度(Precision)</div>
+                            <div class="stat-label">精確率(Precision)</div>
                             <div class="stat-value" id="valPrec">0.00</div>
                             <div class="stat-desc">TP / (TP + FP)</div>
                         </div>
@@ -111,7 +111,7 @@
                 <div class="control-panel">
                     <div class="control-item">
                         <div class="control-label">
-                            <span>閾值 (Threshold)</span>
+                            <span>門檻 (Threshold)</span>
                             <span id="threshValue">0.50</span>
                         </div>
                         <input type="range" id="threshSlider" min="0" max="100" value="50">
@@ -155,7 +155,7 @@
                     <h3>📚 評估指標定義</h3>
                     <ul class="info-list">
                         <li><strong>準確率 (Accuracy)</strong>：所有預測正確的比例。</li>
-                        <li><strong>精確度 (Precision)</strong>：預測為正樣本中，真正的正樣本比例。</li>
+                        <li><strong>精確率 (Precision)</strong>：預測為正樣本中，真正的正樣本比例。</li>
                         <li><strong>召回率 (Recall)</strong>：真正的正樣本中，被正確預測的比例。</li>
                         <li><strong>F1-Score</strong>：Precision 與 Recall 的調和平均數。</li>
                     </ul>
@@ -164,10 +164,10 @@
                 <!-- Precision vs Recall -->
                 <div class="info-card">
                     <h3>⚖️ Precision 與 Recall 的權衡</h3>
-                    <p>調整分類閾值時，兩者常有取捨，但並非互斥，也不保證每次都一升一降：</p>
+                    <p>調整分類門檻時，兩者常有取捨，但並非互斥，也不保證每次都一升一降：</p>
                     <ul class="info-list">
-                        <li><strong>提高閾值</strong>：模型更謹慎 ➝ 通常 Precision 較高、Recall 較低（易漏報）。</li>
-                        <li><strong>降低閾值</strong>：模型更寬鬆 ➝ 通常 Recall 較高、Precision 較低（易誤報）。</li>
+                        <li><strong>提高門檻</strong>：模型更謹慎 ➝ 通常 Precision 較高、Recall 較低（易漏報）。</li>
+                        <li><strong>降低門檻</strong>：模型更寬鬆 ➝ 通常 Recall 較高、Precision 較低（易誤報）。</li>
                     </ul>
                     <h3>⚠️ Accuracy 的陷阱</h3>
                     <p>當資料<strong>不平衡</strong>時（例如：癌症發生率僅 0.1%），Accuracy 可能會誤導我們。</p>

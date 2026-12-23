@@ -38,6 +38,7 @@ let state = {
 
     // Three.js
     three: null,
+    trainingRun: 0,   // 每次訓練或重置加 1，用來停止舊的訓練動畫
 };
 
 // ===========================
@@ -49,9 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
     generateRandomData('linear'); // 預設生成線性可分資料
     render();
 
-    window.addEventListener('resize', () => {
+    onLayoutResize(() => {
         if (state.viewMode === '2d') {
-            initCanvas();
+            resizeCanvas();
         } else {
             updateThreeSize();
         }
@@ -63,18 +64,40 @@ function initCanvas() {
     state.canvas = document.getElementById('svmCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.setTransform(1, 0, 0, 1, 0, 0);
-    state.ctx.scale(dpr, dpr);
+    fitState();
+}
 
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
 
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
+/**
+ * 版面寬度改變時，重設畫布並等比例移動資料點
+ */
+function resizeCanvas() {
+    const { CANVAS_WIDTH: oldWidth, CANVAS_HEIGHT: oldHeight } = CONFIG;
+    fitState();
+    const scaleX = CONFIG.CANVAS_WIDTH / oldWidth;
+    const scaleY = CONFIG.CANVAS_HEIGHT / oldHeight;
+    for (const point of state.data) {
+        point.x *= scaleX;
+        point.y *= scaleY;
+    }
+
+    // 長寬比改變後距離也會改變，舊模型不再適用
+    if (state.isTrained) cancelTraining('版面已改變 (請重新訓練)');
+}
+
+// 停止進行中的訓練，並捨棄目前模型
+function cancelTraining(status) {
+    state.trainingRun++;
+    state.alphas = [];
+    state.b = 0;
+    state.isTrained = false;
+    updateStatus(status);
+    countSupportVectors();
 }
 
 function initControls() {
@@ -91,8 +114,7 @@ function initControls() {
         state.kernel = e.target.value;
         // 切換 kernel 時，建議重新生成適合的資料
         generateRandomData(state.kernel);
-        state.isTrained = false;
-        updateStatus('等待訓練');
+        cancelTraining('等待訓練');
         render();
     });
 
@@ -100,8 +122,8 @@ function initControls() {
         state.C = parseFloat(e.target.value);
         cValue.textContent = state.C;
         // C 值改變不自動重訓，等待用戶點擊
-        state.isTrained = false;
-        updateStatus('參數已變更 (請重新訓練)');
+        cancelTraining('參數已變更 (請重新訓練)');
+        render();
     });
 
     trainBtn.addEventListener('click', () => {
@@ -112,17 +134,13 @@ function initControls() {
     randomBtn.addEventListener('click', () => {
         console.log('Random button clicked');
         generateRandomData(state.kernel);
-        state.isTrained = false;
-        updateStatus('等待訓練');
+        cancelTraining('等待訓練');
         render();
     });
 
     resetBtn.addEventListener('click', () => {
         state.data = [];
-        state.alphas = [];
-        state.b = 0;
-        state.isTrained = false;
-        updateStatus('已重置');
+        cancelTraining('已重置');
         render();
     });
 
@@ -259,6 +277,11 @@ function decisionFunction(point) {
 }
 
 function trainSVM() {
+    if (state.data.length < 2) {
+        updateStatus('請先產生資料');
+        return;
+    }
+    const run = ++state.trainingRun;
     updateStatus('訓練中...');
 
     // 簡單的 SMO 實現 (簡化版，非完整 Platt SMO)
@@ -279,6 +302,7 @@ function trainSVM() {
 
     // 使用動畫形式進行訓練，以便觀察決策邊界變化
     function trainStep() {
+        if (run !== state.trainingRun) return; // 已重置或重新訓練
         // 每個動畫幀執行多次迭代（加快訓練但仍可見變化）
         const iterationsPerFrame = 5;
 
@@ -373,7 +397,7 @@ function trainSVM() {
     requestAnimationFrame(trainStep);
 }
 
-// 輔助函式：計算支持向量數量（回傳值）
+// 輔助函式：計算支援向量數量（回傳值）
 function countSupportVectorsValue() {
     let count = 0;
     const threshold = 1e-4;
@@ -622,7 +646,7 @@ function drawDecisionBoundary() {
             }
 
             // 2. 線條繪製
-            // 閾值決定線條粗細
+            // 門檻決定線條粗細
             const lineThreshold = 0.15;
 
             if (Math.abs(val) < lineThreshold) {
@@ -660,7 +684,7 @@ function drawDecisionBoundary() {
 
 function drawPoints() {
     state.data.forEach((p, i) => {
-        // 檢查是否為支持向量
+        // 檢查是否為支援向量
         const isSV = state.isTrained && state.alphas[i] > 1e-4;
 
         if (isSV) {

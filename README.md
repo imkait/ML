@@ -33,13 +33,13 @@
 
 ### 4. 非監督式學習與降維 (Unsupervised Learning)
 - **[K-Means 分群](KMeans/index.html)** - 無監督式學習經典算法，自動將資料分成 K 個不同的群集。
-- **[主成分分析 (PCA)](PCA/index.html)** - 透過旋轉與投影，找出數據變異數最大的方向進行降維。
+- **[主成分分析 (PCA)](PCA/index.html)** - 透過旋轉與投影，找出資料變異數最大的方向進行降維。
 
 ### 5. 模型評估與概念 (Model Evaluation)
-- **[類別不平衡與分類閾值](Imbalance/index.html)** - 調整正樣本比例與閾值，觀察分類指標變化。
+- **[類別不平衡與分類門檻](Imbalance/index.html)** - 調整正樣本比例與門檻，觀察分類指標變化。
 - **[資料偏差與模型公平性](Fairness/index.html)** - 比較整體準確率與不同群組的漏報率。
 - **[過擬合與欠擬合 (Overfitting & Underfitting)](FIT/index.html)** - 探索模型複雜度與泛化能力的平衡點。
-- **[正規化 (L1/L2 Regularization)](L1L2/index.html)** - 透過懲罰項抑制模型複雜度，藉此解決過擬合問題。
+- **[正則化 (L1/L2 Regularization)](L1L2/index.html)** - 透過懲罰項抑制模型複雜度，藉此解決過擬合問題。
 - **[混淆矩陣與指標 (Confusion Matrix)](Matrix/index.html)** - 深入理解評估模型常用的 Accuracy, Precision, Recall 與 F1-Score 指標。
 
 ### 6. 深度學習基礎 (Deep Learning Foundations)

@@ -191,7 +191,7 @@ function initFairness() {
         const a=groupRows(nA,0,13),b=groupRows(nB,shift,29);
         const ca=confusion(a,threshold),cb=confusion(b,threshold),all=confusion([...a,...b],threshold);
         $('stage').innerHTML=`<div class="results">${metric('整體 Accuracy',percent(all.accuracy))}${metric('A 組樣本',nA)}${metric('B 組樣本',nB)}</div><div class="steps"><div class="step"><b>A 組</b>Recall：${percent(ca.recall)}<br>漏報 FN：${ca.fn}<br>誤報 FP：${ca.fp}</div><div class="step"><b>B 組</b>Recall：${percent(cb.recall)}<br>漏報 FN：${cb.fn}<br>誤報 FP：${cb.fp}</div></div><div class="bars" style="margin-top:18px">${bar('A 組漏報率',(1-ca.recall)*100)}${bar('B 組漏報率',(1-cb.recall)*100)}${bar('整體準確率',all.accuracy*100)}</div>`;
-        $('insight').textContent=`同一閾值 ${Math.round(threshold*100)}% 下，A、B 組漏報率相差 ${Math.abs(ca.recall-cb.recall)*100<.05?'不到 0.1':(Math.abs(ca.recall-cb.recall)*100).toFixed(1)} 個百分點。調整 B 組樣本比例，觀察整體 Accuracy 如何改變。`;
+        $('insight').textContent=`同一門檻 ${Math.round(threshold*100)}% 下，A、B 組漏報率相差 ${Math.abs(ca.recall-cb.recall)*100<.05?'不到 0.1':(Math.abs(ca.recall-cb.recall)*100).toFixed(1)} 個百分點。調整 B 組樣本比例，觀察整體 Accuracy 如何改變。`;
     }
     for(const id of ['groupB','shift','fairThreshold'])watchRange(id,render);
     render();

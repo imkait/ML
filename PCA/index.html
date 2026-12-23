@@ -9,8 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- 引入 Three.js 與 OrbitControls -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="../lesson-assets/vendor/three.min.js"></script>
+    <script src="../lesson-assets/vendor/OrbitControls.js"></script>
   <link rel="stylesheet" href="../lesson-assets/topic-header.css">
 </head>
 
@@ -33,7 +33,7 @@
                     <div class="canvas-tooltip">🖱️ 拖拽以旋轉視角 | 滾輪縮放 | 右鍵平移</div>
                 </div>
 
-                <!-- 統計數據 -->
+                <!-- 統計資料 -->
                 <div class="stats-panel">
                     <div class="stats-grid">
                         <div class="stat-card" id="cardPC1">
@@ -57,13 +57,13 @@
 
             <!-- 右側：控制面板 -->
             <aside class="control-section">
-                <!-- 數據生成控制 -->
+                <!-- 資料生成控制 -->
                 <div class="control-panel">
                     <h3>🎲 示範資料設定</h3>
                     <br>
                     <div class="control-item">
                         <label class="control-label" for="distSelect">
-                            <span>數據分佈類型 (Distribution)</span>
+                            <span>資料分佈類型 (Distribution)</span>
                         </label>
                         <select id="distSelect" class="form-select">
                             <option value="cigar">拉長線狀 (Cigar-shaped / PC1 強顯著)</option>
@@ -75,7 +75,7 @@
 
                     <div class="control-item">
                         <div class="control-label">
-                            <span>數據點數量 (Points)</span>
+                            <span>資料點數量 (Points)</span>
                             <span id="pointCountValue">150</span>
                         </div>
                         <input type="range" id="pointCountSlider" min="50" max="300" step="10" value="150">
@@ -90,7 +90,7 @@
                     </div>
 
                     <button id="btnRegenerate" class="btn btn-secondary" style="width: 100%">
-                        🔄 重新生成數據
+                        🔄 重新生成資料
                     </button>
                 </div>
 
@@ -159,7 +159,7 @@
                     <h3>📐 投影與降維原理</h3>
                     <p>指定保留幾個維度後，PCA 會選擇變異量最大的前幾個主成分。操作上方示範，看看同一組三特徵資料投影到平面或直線後有什麼變化。</p>
                     <ul class="info-list">
-                        <li><strong>降維至 2D 平面</strong>：捨棄 <strong class="text-accent">PC3</strong> 軸，將所有數據垂直投影至由 <strong class="text-success">PC1</strong> 與 <strong class="text-primary">PC2</strong> 構成的超平面上。此時，數據點到平面的垂直距離即為<strong>重建誤差 (Reconstruction Error)</strong>。</li>
+                        <li><strong>降維至 2D 平面</strong>：捨棄 <strong class="text-accent">PC3</strong> 軸，將所有資料垂直投影至由 <strong class="text-success">PC1</strong> 與 <strong class="text-primary">PC2</strong> 構成的超平面上。此時，資料點到平面的垂直距離即為<strong>重建誤差 (Reconstruction Error)</strong>。</li>
                         <li><strong>降維至 1D 軸線</strong>：同時捨棄 <strong class="text-primary">PC2</strong> 與 <strong class="text-accent">PC3</strong>，只保留 <strong class="text-success">PC1</strong>。這是最大程度的壓縮。</li>
                         <li><strong>解釋變異數比例 (Explained Variance Ratio)</strong>：特徵值佔總特徵值和的比例，表示該主成分解釋了多少原始資料的總變異；不等同於任務所需資訊。</li>
                     </ul>
@@ -168,10 +168,10 @@
                 <!-- 局限性 -->
                 <div class="info-card">
                     <h3>⚠️ PCA 的線性局限性</h3>
-                    <p>PCA 是一種<strong>線性降維方法</strong>，當面對呈現彎曲或扭曲特徵的非線性結構（如「螺旋線」數據）時，其效果會打折扣：</p>
+                    <p>PCA 是一種<strong>線性降維方法</strong>，當面對呈現彎曲或扭曲特徵的非線性結構（如「螺旋線」資料）時，其效果會打折扣：</p>
                     <ul class="info-list">
-                        <li><strong>非線性數據</strong>：對於螺旋狀數據，即便降維到 PC1-PC2 平面，仍會因為「強制線性投影」而使螺旋的序列關係被混淆。</li>
-                        <li><strong>解決方案</strong>：遇到這類數據時，通常需要使用非線性降維技術（如 Kernel PCA, t-SNE, UMAP 或流形學習）。</li>
+                        <li><strong>非線性資料</strong>：對於螺旋狀資料，即便降維到 PC1-PC2 平面，仍會因為「強制線性投影」而使螺旋的序列關係被混淆。</li>
+                        <li><strong>解決方案</strong>：遇到這類資料時，通常需要使用非線性降維技術（如 Kernel PCA, t-SNE, UMAP 或流形學習）。</li>
                     </ul>
                 </div>
             </div>

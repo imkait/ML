@@ -11,7 +11,7 @@ const CONFIG = {
     CANVAS_HEIGHT: 500,
     POINT_RADIUS: 10,
     DEFAULT_LEARNING_RATE: 0.1,
-    DEFAULT_EPOCHS: 100,
+    DEFAULT_EPOCHS: 1000,
     TRAINING_POINTS_PER_CLASS: 12,
     GRID_RESOLUTION: 20, // 機率背景網格解析度
 };
@@ -34,6 +34,8 @@ let state = {
     dispersion: 70, // New: Data Dispersion
     trainingData: [],
     weights: [], // New: Array of weights, size depends on degree
+    trainingRun: 0, // 每次訓練或取消加 1，用來停止舊的訓練
+    brush: 0, // 點擊畫布時新增的類別標籤
     isTraining: false,
     isTrained: false,
     canvas: null,
@@ -59,22 +61,9 @@ function initCanvas() {
     state.canvas = document.getElementById('lrCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    // 處理高 DPI 螢幕
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
+    fitState();
 
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.scale(dpr, dpr);
-
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
-
-    // 儲存實際繪圖尺寸
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
-
-    // 點擊事件（左鍵類別 A，右鍵類別 B）
+    // 點擊新增目前選取的類別；滑鼠右鍵固定新增類別 B
     state.canvas.addEventListener('click', handleCanvasClick);
     state.canvas.addEventListener('contextmenu', handleCanvasRightClick);
 }
@@ -110,7 +99,7 @@ function initControls() {
         state.degree = parseInt(e.target.value);
         degreeValue.textContent = state.degree;
         // Reset model when degree changes
-        state.isTrained = false;
+        cancelTraining();
         state.weights = [];
         state.lossHistory = [];
         render();
@@ -124,11 +113,21 @@ function initControls() {
         state.dispersion = parseInt(e.target.value);
         dispersionValue.textContent = state.dispersion;
         generateRandomData();
-        state.isTrained = false;
+        cancelTraining();
         state.weights = [];
         state.lossHistory = [];
         render();
         resetResultPanel();
+    });
+
+    // 新增資料的類別（觸控裝置沒有右鍵）
+    document.querySelectorAll('[data-brush]').forEach(button => {
+        button.addEventListener('click', () => {
+            state.brush = Number(button.dataset.brush);
+            document.querySelectorAll('[data-brush]').forEach(item => {
+                item.setAttribute('aria-pressed', String(item === button));
+            });
+        });
     });
 
     // 訓練按鈕
@@ -146,7 +145,7 @@ function initControls() {
     // 隨機資料按鈕
     randomBtn.addEventListener('click', () => {
         generateRandomData();
-        state.isTrained = false;
+        cancelTraining();
         state.weights = [];
         state.lossHistory = [];
         render();
@@ -271,6 +270,7 @@ function calculateLoss() {
  * 梯度下降訓練
  */
 async function trainModel() {
+    const run = ++state.trainingRun;
     state.isTraining = true;
     state.isTrained = false;
     state.lossHistory = [];
@@ -288,6 +288,7 @@ async function trainModel() {
     state.weights = new Array(dummyFeatures.length).fill(0);
 
     const n = state.trainingData.length;
+    const renderInterval = Math.max(10, Math.ceil(state.epochs / 100));
 
     for (let epoch = 0; epoch < state.epochs; epoch++) {
         // Init gradients
@@ -313,14 +314,15 @@ async function trainModel() {
         const loss = calculateLoss();
         state.lossHistory.push(loss);
 
-        // 每 10 個 epoch 更新視覺化
-        if (epoch % 10 === 0 || epoch === state.epochs - 1) {
+        // 定期更新視覺化，整段訓練最多約 100 個畫面
+        if (epoch % renderInterval === 0 || epoch === state.epochs - 1) {
             render();
             updateResultPanel();
             updateProgress(epoch + 1, state.epochs);
             drawLossCurve();
             // 給瀏覽器渲染時間
             await new Promise(resolve => setTimeout(resolve, 20));
+            if (run !== state.trainingRun) return; // 訓練中途被重置
         }
     }
 
@@ -335,6 +337,19 @@ async function trainModel() {
 
     render();
     updateResultPanel();
+}
+
+/**
+ * 停止進行中的訓練並恢復按鈕
+ */
+function cancelTraining() {
+    state.trainingRun++;
+    state.isTraining = false;
+    state.isTrained = false;
+    const trainBtn = document.getElementById('trainBtn');
+    trainBtn.disabled = false;
+    trainBtn.textContent = '🚀 開始訓練';
+    hideProgressPanel();
 }
 
 /**
@@ -355,7 +370,7 @@ function calculateAccuracy() {
 // ===========================
 
 /**
- * 處理畫布左鍵點擊（新增類別 A）
+ * 處理畫布點擊（新增目前選取的類別）
  */
 function handleCanvasClick(event) {
     if (state.isTraining) return;
@@ -366,7 +381,7 @@ function handleCanvasClick(event) {
 
     if (x < 0 || x > CONFIG.CANVAS_WIDTH || y < 0 || y > CONFIG.CANVAS_HEIGHT) return;
 
-    state.trainingData.push({ x, y, label: 0 });
+    state.trainingData.push({ x, y, label: state.brush });
     state.isTrained = false;
     render();
 }
@@ -395,7 +410,7 @@ function handleCanvasRightClick(event) {
 function resetAll() {
     state.trainingData = [];
     state.weights = [];
-    state.isTrained = false;
+    cancelTraining();
     state.lossHistory = [];
     render();
     resetResultPanel();
@@ -895,13 +910,30 @@ function resetResultPanel() {
 // ===========================
 // 視窗大小調整
 // ===========================
-window.addEventListener('resize', () => {
-    clearTimeout(window.resizeTimeout);
-    window.resizeTimeout = setTimeout(() => {
-        initCanvas();
-        render();
-    }, 250);
-});
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
+
+/**
+ * 版面寬度改變時，重設畫布並等比例移動資料點
+ */
+function resizeCanvas() {
+    const { CANVAS_WIDTH: oldWidth, CANVAS_HEIGHT: oldHeight } = CONFIG;
+    fitState();
+    const scaleX = CONFIG.CANVAS_WIDTH / oldWidth;
+    const scaleY = CONFIG.CANVAS_HEIGHT / oldHeight;
+    for (const point of state.trainingData) {
+        point.x *= scaleX;
+        point.y *= scaleY;
+    }
+
+    render();
+    if (state.lossHistory.length > 0) drawLossCurve();
+}
+
+onLayoutResize(resizeCanvas);
 
 // ===========================
 // 損失曲線與進度顯示

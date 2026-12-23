@@ -291,10 +291,10 @@ function executeScaling() {
 /**
  * Min-Max Scaling（最小最大標準化）
  * 公式：X' = (X - Xmin) / (Xmax - Xmin)
- * 將數據線性縮放到 [0, 1] 範圍
+ * 將資料線性縮放到 [0, 1] 範圍
  * 
- * @param {number[]} data - 原始數據陣列
- * @returns {number[]} 縮放後的數據陣列
+ * @param {number[]} data - 原始資料陣列
+ * @returns {number[]} 縮放後的資料陣列
  */
 function minMaxScale(data) {
     const min = Math.min(...data);
@@ -310,10 +310,10 @@ function minMaxScale(data) {
 /**
  * Z-Score Standardization（Z 分數標準化）
  * 公式：X' = (X - μ) / σ
- * 將數據轉換為均值 0、標準差 1 的分佈
+ * 將資料轉換為均值 0、標準差 1 的分佈
  * 
- * @param {number[]} data - 原始數據陣列
- * @returns {number[]} 標準化後的數據陣列
+ * @param {number[]} data - 原始資料陣列
+ * @returns {number[]} 標準化後的資料陣列
  */
 function zScoreScale(data) {
     const mean = data.reduce((sum, x) => sum + x, 0) / data.length;
@@ -331,10 +331,10 @@ function zScoreScale(data) {
 /**
  * MaxAbs Scaling（最大絕對值縮放）
  * 公式：X' = X / |Xmax|
- * 將數據縮放到 [-1, 1] 範圍，保留零值特性
+ * 將資料縮放到 [-1, 1] 範圍，保留零值特性
  * 
- * @param {number[]} data - 原始數據陣列
- * @returns {number[]} 縮放後的數據陣列
+ * @param {number[]} data - 原始資料陣列
+ * @returns {number[]} 縮放後的資料陣列
  */
 function maxAbsScale(data) {
     const maxAbs = Math.max(...data.map(x => Math.abs(x)));
@@ -347,7 +347,7 @@ function maxAbsScale(data) {
 
 /**
  * 計算統計資訊
- * @param {number[]} data - 數據陣列
+ * @param {number[]} data - 資料陣列
  * @returns {Object} 包含最小值、最大值、平均值、標準差的統計資訊
  */
 function calculateStats(data) {
@@ -680,7 +680,7 @@ function clearAll() {
 
     // 重置統計資訊
     document.getElementById('statsDisplay').innerHTML =
-        '<div class="placeholder-text">執行縮放後顯示統計數據</div>';
+        '<div class="placeholder-text">執行縮放後顯示統計資料</div>';
 
     // 重置標籤頁
     document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));

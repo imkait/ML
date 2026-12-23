@@ -96,7 +96,7 @@ function initControls() {
 }
 
 // ===========================
-// 數據生成 logic
+// 資料生成 logic
 // ===========================
 function generateData() {
     state.data = [];

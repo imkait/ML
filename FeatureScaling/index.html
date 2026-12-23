@@ -105,7 +105,7 @@
                                 X' = (X − X<sub>min</sub>) / (X<sub>max</sub> − X<sub>min</sub>)
                             </div>
                         </div>
-                        <p class="formula-desc">將數據線性縮放至 <strong>[0, 1]</strong> 範圍</p>
+                        <p class="formula-desc">將資料線性縮放至 <strong>[0, 1]</strong> 範圍</p>
                     </div>
 
                     <!-- Z-Score Standardization -->
@@ -124,10 +124,10 @@
                         <h4 class="formula-title maxabs-color">MaxAbs Scaling</h4>
                         <div class="formula-box">
                             <div class="formula">
-                                X' = X / |X<sub>max</sub>|
+                                X' = X / max(|X|)
                             </div>
                         </div>
-                        <p class="formula-desc">將數據縮放至 <strong>[-1, 1]</strong> 範圍</p>
+                        <p class="formula-desc">將資料縮放至 <strong>[-1, 1]</strong> 範圍</p>
                     </div>
                 </div>
 
@@ -135,7 +135,7 @@
                 <div class="card value-panel">
                     <h3>📊 統計資訊</h3>
                     <div id="statsDisplay" class="stats-display">
-                        <div class="placeholder-text">執行縮放後顯示統計數據</div>
+                        <div class="placeholder-text">執行縮放後顯示統計資料</div>
                     </div>
                 </div>
 

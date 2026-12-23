@@ -6,7 +6,8 @@ const path = require('node:path');
 function loadScript(name) {
     const context = vm.createContext({
         document: { addEventListener() {} },
-        window: { addEventListener() {} }
+        window: { addEventListener() {} },
+        onLayoutResize() {} // 由 lesson-assets/canvas-fit.js 提供
     });
     const source = fs.readFileSync(path.join(__dirname, '..', name, 'script.js'), 'utf8');
     vm.runInContext(source, context);

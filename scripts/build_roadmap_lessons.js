@@ -10,7 +10,7 @@ const highlight = (value, keywords = {}) => escape(value).replace(/\*\*([^*]+)\*
 const legacyControls = {
   Fairness: `<div class="control"><label for="groupB">B 組樣本比例 (%)<output id="groupBValue">30</output></label><input id="groupB" type="range" min="10" max="80" value="30"></div>
 <div class="control"><label for="shift">B 組分數偏移 (%)<output id="shiftValue">-15</output></label><input id="shift" type="range" min="-30" max="20" value="-15"></div>
-<div class="control"><label for="fairThreshold">分類閾值 (%)<output id="fairThresholdValue">50</output></label><input id="fairThreshold" type="range" min="10" max="90" value="50"></div>`
+<div class="control"><label for="fairThreshold">分類門檻 (%)<output id="fairThresholdValue">50</output></label><input id="fairThreshold" type="range" min="10" max="90" value="50"></div>`
 };
 
 function renderPipeline(phases) {

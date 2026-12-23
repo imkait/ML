@@ -3,7 +3,7 @@
 // 全域狀態 (State Management)
 // ===========================
 const state = {
-    // 數據相關
+    // 資料相關
     points: [],
     trueFunc: null, // 真實函數 (如 sin(x) 等) 
     
@@ -14,14 +14,14 @@ const state = {
     // 訓練相關
     isTraining: false,
     learningRate: 0.01,
-    lambda: 0.025, // 正規化強度
+    lambda: 0.025, // 正則化強度
     regType: 'none', // 'none', 'l1', 'l2'
     
     // 狀態計數
     epoch: 0,
     animationId: null,
     
-    // 數據生成設定
+    // 資料生成設定
     numPoints: 15,
     noiseLevel: 20,
     
@@ -36,7 +36,7 @@ const state = {
 document.addEventListener('DOMContentLoaded', () => {
     initCharts();
     initControls();
-    resetData(); // 初始化數據與模型
+    resetData(); // 初始化資料與模型
 });
 
 function initCharts() {
@@ -50,7 +50,7 @@ function initCharts() {
         data: {
             datasets: [
                 {
-                    label: '訓練數據 (Points)',
+                    label: '訓練資料 (Points)',
                     data: [],
                     backgroundColor: '#f59e0b', // Amber
                     pointRadius: 6,
@@ -207,7 +207,7 @@ function updateRegHint() {
     const lam = state.lambda;
     
     if (type === 'none') {
-        hint.textContent = "未啟用正規化。模型會盡力擬合每一個數據點。";
+        hint.textContent = "未啟用正則化。模型會盡力擬合每一個資料點。";
     } else if (lam === 0) {
         hint.textContent = `已選擇 ${type.toUpperCase()}，但強度為 0 (效果同 None)。`;
     } else if (type === 'l1') {
@@ -229,7 +229,7 @@ function resetData() {
     // y = 0.5 * sin(2 * PI * x) + 0.1
     state.trueFunc = (x) => 0.8 * Math.sin(3 * Math.PI * x) + Math.cos(5 * x)*0.2;
     
-    // 生成數據
+    // 生成資料
     for(let i=0; i<state.numPoints; i++) {
         // x 分佈: 0.1 ~ 0.9 避免邊界極端值
         const x = 0.05 + Math.random() * 0.9; 
@@ -251,7 +251,7 @@ function resetModel() {
     document.getElementById('trainBtn').textContent = '▶ 開始訓練';
     state.epoch = 0;
     
-    // 使用相同起點，切換正規化方式時可比較同一組資料的訓練結果。
+    // 使用相同起點，切換正則化方式時可比較同一組資料的訓練結果。
     state.weights = new Array(state.degree + 1).fill(0);
 
     updateLoop(false); // 更新一次畫面
@@ -263,7 +263,7 @@ function predict(x) {
         // Feature Scaling: x^i
         // 由於我們 x 在 0~1 之間，高階項會變得很小，導致高階權重需要很大才能起作用
         // 這在數值上會有問題 (Gradient Exploding/Vanishing)。
-        // 簡單解法：這裡不做特別正規化，依賴數據範圍 0-1 對多項式回歸尚可接受。
+        // 簡單解法：這裡不做特別正則化，依賴資料範圍 0-1 對多項式回歸尚可接受。
         // 但為了讓 Regularization 效果在不同 degree 下均勻，通常建議對 feature 做 scaling。
         // 為簡化教學程式碼，暫不引入複雜 scaling。
         y += state.weights[i] * Math.pow(x, i);
@@ -335,13 +335,13 @@ function gdStep() {
         // 更新基礎梯度
         let newW = w[i] - lr * gradients[i];
         
-        // 我們通常不對 Bias (w0) 進行正規化
+        // 我們通常不對 Bias (w0) 進行正則化
         if (i === 0) {
             w[i] = newW;
             continue;
         }
         
-        // 應用正規化
+        // 應用正則化
         if (type === 'l2') {
             // L2 Ridge: Penalty = lambda * w^2
             // Gradient = 2 * lambda * w

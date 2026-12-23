@@ -69,20 +69,7 @@ function initCanvas() {
     state.canvas = document.getElementById('regressionCanvas');
     state.ctx = state.canvas.getContext('2d');
 
-    // 處理高 DPI 螢幕
-    const dpr = window.devicePixelRatio || 1;
-    const rect = state.canvas.getBoundingClientRect();
-
-    state.canvas.width = rect.width * dpr;
-    state.canvas.height = rect.height * dpr;
-    state.ctx.scale(dpr, dpr);
-
-    // 設定樣式寬高
-    state.canvas.style.width = rect.width + 'px';
-    state.canvas.style.height = rect.height + 'px';
-
-    CONFIG.CANVAS_WIDTH = rect.width;
-    CONFIG.CANVAS_HEIGHT = rect.height;
+    fitState();
 
     // 事件
     state.canvas.addEventListener('click', handleCanvasClick);
@@ -674,3 +661,15 @@ function updateEquationDisplay() {
     equation += terms.join('');
     equationEl.textContent = equation;
 }
+
+// 資料點以 0–1 儲存，版面改變時重畫即可
+function fitState() {
+    const { width, height } = fitCanvas(state.canvas);
+    CONFIG.CANVAS_WIDTH = width;
+    CONFIG.CANVAS_HEIGHT = height;
+}
+
+onLayoutResize(() => {
+    fitState();
+    render();
+});

@@ -873,3 +873,36 @@ input[type="range"]::-moz-range-thumb {
         flex-direction: column;
     }
 }
+
+/* 新增資料的類別選擇 */
+.brush-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.brush-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--glass-border);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.brush-button[aria-pressed="true"] {
+    border-color: currentColor;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.brush-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
